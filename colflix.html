@@ -474,8 +474,21 @@
       .spotlight-inner::before { right: 0; }
       .category-rail { margin: 20px 0 38px; }
       .section { padding-bottom: 36px; }
-      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-      .product-card { min-height: 310px; padding: 15px; border-radius: 17px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+      .product-card { min-height: 0; padding: 13px; border-radius: 17px; }
+      .card-photo { width: calc(100% + 26px); height: auto; aspect-ratio: 16 / 10; margin: -13px -13px 11px; object-position: center; }
+      .card-top { min-height: 0; gap: 7px; align-items: center; }
+      .service-icon { width: 36px; height: 36px; border-radius: 11px; font-size: .82rem; }
+      .combo-icons .service-icon { width: 31px; height: 31px; border-radius: 9px; font-size: .64rem; }
+      .tag { padding: 3px 7px; font-size: .55rem; letter-spacing: .04em; }
+      .product-card h3 { min-height: 2.5em; margin: 9px 0 5px; font-size: .92rem; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .product-card p { min-height: 2.8em; margin-bottom: 9px; font-size: .72rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .card-divider { margin-bottom: 8px; }
+      .card-price-row { gap: 4px; margin-bottom: 9px; }
+      .card-price { font-size: 1.15rem; }
+      .price-period { font-size: .6rem; }
+      .product-card .button { min-height: 38px; padding: 0 8px; border-radius: 11px; gap: 4px; font-size: .72rem; white-space: nowrap; }
+      .product-card .button span[aria-hidden="true"] { display: none; }
       .section-heading { align-items: flex-start; flex-direction: column; gap: 14px; }
       .heading-line { display: none; }
       .why-grid { grid-template-columns: 1fr; }
@@ -517,14 +530,21 @@
       .hero { padding-inline: 20px; }
       .hero-actions .button { flex: 1 1 auto; padding-inline: 15px; }
       .benefit { padding: 8px 10px; font-size: .71rem; }
-      .grid { grid-template-columns: 1fr; }
-      .product-card { min-height: 292px; }
-      .product-card p { min-height: 0; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      .product-card { padding: 10px; border-radius: 15px; }
+      .card-photo { width: calc(100% + 20px); margin: -10px -10px 9px; }
+      .service-icon { width: 32px; height: 32px; border-radius: 10px; font-size: .74rem; }
+      .tag { padding: 3px 6px; font-size: .5rem; }
+      .product-card h3 { margin: 8px 0 4px; font-size: .82rem; }
+      .product-card p { min-height: 2.8em; margin-bottom: 8px; font-size: .67rem; }
+      .card-price-row { margin-bottom: 8px; }
+      .card-price { font-size: 1.02rem; }
+      .price-period { font-size: .54rem; }
+      .product-card .button { min-height: 36px; padding: 0 6px; border-radius: 10px; font-size: .64rem; }
       .support-banner { align-items: flex-start; flex-direction: column; }
       .support-banner .button { width: 100%; }
       .theme-options { grid-template-columns: 1fr; }
       .theme-choice { min-height: 106px; }
-      .card-photo { width: calc(100% + 30px); margin: -15px -15px 14px; }
       .admin-form-row { grid-template-columns: 1fr; }
       .admin-search { max-width: none; }
       .admin-filter { width: 100%; }
@@ -534,6 +554,15 @@
       .admin-stat { padding: 10px 11px; }
       .admin-stat span { font-size: .66rem; }
       .admin-stat strong { font-size: 1.2rem; }
+    }
+    @media (max-width: 360px) {
+      .header-inner { gap: 8px; }
+      .header-inner .brand-logo { width: 44px; height: 44px; border-radius: 12px; }
+      .social-links { gap: 6px; }
+      .social-link { width: 34px; height: 34px; border-radius: 10px; }
+      .social-link svg { width: 18px; height: 18px; }
+      .cart-trigger { gap: 6px; padding: 8px 9px; font-size: .76rem; }
+      .cart-count { min-width: 21px; height: 21px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
