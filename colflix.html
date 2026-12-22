@@ -735,7 +735,7 @@
   <aside class="cart-panel" id="cartPanel" role="dialog" aria-modal="false" aria-labelledby="cartTitle" aria-hidden="true">
     <div class="cart-head"><h2 id="cartTitle">Tu carrito</h2><button class="close-cart" id="closeCart" type="button" aria-label="Cerrar carrito">✕</button></div>
     <div class="cart-list" id="cartList"></div>
-    <div class="cart-summary"><div class="cart-total"><span>Total</span><strong id="cartTotal">$0</strong></div><p class="cart-hint">Al continuar, se abrirá WhatsApp. Comparte allí los planes que aparecen en esta lista.</p><button class="button" id="sendOrder" type="button">Continuar por WhatsApp ↗</button><button class="clear-cart" id="clearCart" type="button">Vaciar carrito</button></div>
+    <div class="cart-summary"><div class="cart-total"><span>Total</span><strong id="cartTotal">$0</strong></div><p class="cart-hint">Al continuar se abrirá WhatsApp con el resumen de tu pedido ya escrito. Solo pulsa Enviar.</p><button class="button" id="sendOrder" type="button">Continuar por WhatsApp ↗</button><button class="clear-cart" id="clearCart" type="button">Vaciar carrito</button></div>
   </aside>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -865,6 +865,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     const WHATSAPP_URL = "https://page.wa.link/colflixoficial?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAacmAXd0O3zqayGWy5bhCXsiR68bpbsmmb5bYohxML4AmqtHh3MmL8OI_5hehQ_aem_RMhP1BJlW6C8BzgRUB9PZg";
+    const WHATSAPP_NUMBER = "573115414768";
     const SUPABASE_URL = "https://nlxfkpppqrfeysndjogn.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable__nDm6T0oAvBAeDEybiCecA_iosmPd_q";
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
@@ -1015,6 +1016,22 @@
       $("cartList").innerHTML = cart.length
         ? cart.map((item, index) => `<div class="cart-row"><div><strong>${escapeHTML(item.name)}</strong><small>${money(item.price)} COP</small></div><button class="remove-item" type="button" data-remove="${index}">Quitar</button></div>`).join("")
         : `<p class="cart-empty">Tu carrito está vacío.<br>Agrega un plan para empezar.</p>`;
+    }
+    function buildOrderMessage() {
+      const lines = cart.map(item => `• ${item.name} — ${money(item.price)} COP`);
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      return [
+        "Hola Colflix 👋, quiero hacer este pedido:",
+        "",
+        ...lines,
+        "",
+        `Total: ${money(total)} COP`,
+        "",
+        "¿Me ayudan a continuar?"
+      ].join("\n");
+    }
+    function buildOrderWhatsAppUrl() {
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildOrderMessage())}`;
     }
     function openCart() {
       $("cartPanel").classList.add("open");
@@ -1545,7 +1562,7 @@
     });
     $("sendOrder").addEventListener("click", () => {
       if (!cart.length) { showToast("Agrega un plan al carrito para continuar"); return; }
-      window.open(WHATSAPP_URL, "_blank", "noopener,noreferrer");
+      window.open(buildOrderWhatsAppUrl(), "_blank", "noopener,noreferrer");
     });
     const customerTrack = $("customerTrack");
     $("customersPrev").addEventListener("click", () => customerTrack.scrollBy({ left: -customerTrack.clientWidth * .82, behavior: "smooth" }));
