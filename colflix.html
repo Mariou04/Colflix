@@ -208,10 +208,10 @@
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
     [hidden] { display: none !important; }
     .snow-layer { position: fixed; z-index: 9; inset: 0; overflow: hidden; pointer-events: none; }
-    .snowflake { position: absolute; top: -30px; left: var(--left, 0); color: #F2FAFF; opacity: var(--flake-opacity, .85); text-shadow: 0 0 9px #B8D9FF, 0 0 18px #7FC0FF88; animation: snow-fall var(--snow-duration, 14s) linear var(--snow-delay, 0s) infinite; will-change: transform; }
-    .snow-core { display: inline-block; font-size: var(--flake-size, 14px); line-height: 1; animation: snow-sway var(--sway-duration, 3s) ease-in-out var(--sway-delay, 0s) infinite alternate; will-change: transform; }
+    .snowflake { position: absolute; top: -20px; left: var(--left, 0); opacity: var(--flake-opacity, .6); animation: snow-fall var(--snow-duration, 14s) linear var(--snow-delay, 0s) infinite; will-change: transform; }
+    .snow-core { display: block; width: var(--flake-size, 3px); height: var(--flake-size, 3px); border-radius: 50%; background: radial-gradient(circle at 35% 35%, #FFFFFF, #DCEFFF 60%, #A9D2FF); box-shadow: 0 0 3px #CFE8FF99; animation: snow-sway var(--sway-duration, 3s) ease-in-out var(--sway-delay, 0s) infinite alternate; will-change: transform; }
     @keyframes snow-fall { 0% { transform: translate3d(0, -10vh, 0) rotate(0deg); } 50% { transform: translate3d(calc(var(--drift, 30px) * .55), 50vh, 0) rotate(calc(var(--spin, 360deg) * .5)); } 100% { transform: translate3d(var(--drift, 30px), 112vh, 0) rotate(var(--spin, 360deg)); } }
-    @keyframes snow-sway { from { transform: translateX(-10px) rotate(-12deg); } to { transform: translateX(10px) rotate(12deg); } }
+    @keyframes snow-sway { from { transform: translateX(-5px); } to { transform: translateX(5px); } }
     body[data-theme="normal"] .hero::before { opacity: .12; }
     body[data-theme="normal"] .hero-script { display: none; }
     body[data-theme="halloween"] { --gold: #FF9A55; background: radial-gradient(ellipse at 18% 10%, #5C2B2355, transparent 34rem), radial-gradient(ellipse at 90% 30%, #38214255, transparent 38rem), var(--bg); }
@@ -993,23 +993,21 @@
       layer.replaceChildren();
       if (state.theme !== "christmas") { layer.hidden = true; return; }
       layer.hidden = false;
-      const glyphs = ["❄", "❅", "❆", "✻", "✦", "•"];
       const total = 58;
       for (let i = 0; i < total; i++) {
         const flake = document.createElement("span");
         flake.className = "snowflake";
         const core = document.createElement("span");
         core.className = "snow-core";
-        core.textContent = glyphs[i % glyphs.length];
         flake.style.left = `${Math.random() * 100}%`;
-        flake.style.setProperty("--flake-size", `${(8 + Math.random() * 16).toFixed(1)}px`);
+        flake.style.setProperty("--flake-size", `${(1.8 + Math.random() * 2.6).toFixed(1)}px`);
         flake.style.setProperty("--snow-duration", `${(9 + Math.random() * 15).toFixed(2)}s`);
         flake.style.setProperty("--snow-delay", `${(-Math.random() * 24).toFixed(2)}s`);
         flake.style.setProperty("--drift", `${((Math.random() * 2 - 1) * 90).toFixed(1)}px`);
         flake.style.setProperty("--spin", `${(Math.random() > 0.5 ? 1 : -1) * (180 + Math.random() * 360)}deg`);
         flake.style.setProperty("--sway-duration", `${(2.4 + Math.random() * 3.2).toFixed(2)}s`);
         flake.style.setProperty("--sway-delay", `${(-Math.random() * 3).toFixed(2)}s`);
-        flake.style.setProperty("--flake-opacity", `${(0.45 + Math.random() * 0.5).toFixed(2)}`);
+        flake.style.setProperty("--flake-opacity", `${(0.3 + Math.random() * 0.5).toFixed(2)}`);
         flake.append(core);
         layer.append(flake);
       }
