@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#111B2C"/><stop offset="1" stop-color="#080D17"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#E50914" stop-opacity=".58"/><stop offset="1" stop-color="#E50914" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <circle cx="935" cy="210" r="385" fill="url(#glow)"/>
+  <rect x="28" y="28" width="1144" height="694" rx="48" fill="none" stroke="#E50914" stroke-opacity=".38" stroke-width="3"/>
+  <circle cx="600" cy="310" r="142" fill="#E50914" fill-opacity=".16" stroke="#E50914" stroke-opacity=".7" stroke-width="3"/>
+  <path d="M566 244v132l112-66z" fill="#E50914"/>
+  <text x="600" y="535" text-anchor="middle" fill="#F6F8FC" font-family="Arial, sans-serif" font-size="86" font-weight="700" letter-spacing="1">NETFLIX</text>
+  <path d="M390 592h420" stroke="#E50914" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+  <text x="600" y="650" text-anchor="middle" fill="#9BAAC0" font-family="Arial, sans-serif" font-size="27" font-weight="600" letter-spacing="6">COLFLIX · STREAMING</text>
+</svg>

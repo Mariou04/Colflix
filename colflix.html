@@ -3,359 +3,302 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080F17">
+  <meta name="theme-color" content="#05080F">
   <meta name="description" content="Encuentra tus plataformas favoritas y arma tu combo de entretenimiento con Colflix.">
   <title>Colflix | Tu entretenimiento, a tu manera</title>
-  <link rel="icon" type="image/png" href="logo.png">
-  <link rel="apple-touch-icon" href="logo.png">
-  <link rel="icon" type="image/png" href="logo.png">
-  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <link rel="preload" as="image" href="logo-colflix.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://nlxfkpppqrfeysndjogn.supabase.co">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Creepster&family=DM+Sans:wght@400;500;600;700;800&family=Lobster&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
+      --wire: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22280%22 height=%2244%22%3E%3Cpath d=%22M0 3Q70 34 140 3Q210 34 280 3%22 fill=%22none%22 stroke=%22%233B5682%22 stroke-width=%222%22/%3E%3Crect x=%2218.5%22 y=%2210%22 width=%225%22 height=%226%22 rx=%221.5%22 fill=%22%2333496B%22/%3E%3Cellipse cx=%2221%22 cy=%2223%22 rx=%225%22 ry=%227.5%22 fill=%22%23FFD067%22 opacity=%22.45%22/%3E%3Crect x=%2267.5%22 y=%2217%22 width=%225%22 height=%226%22 rx=%221.5%22 fill=%22%2333496B%22/%3E%3Cellipse cx=%2270%22 cy=%2230%22 rx=%225%22 ry=%227.5%22 fill=%22%234FA3FF%22 opacity=%22.45%22/%3E%3Crect x=%22116.5%22 y=%2210%22 width=%225%22 height=%226%22 rx=%221.5%22 fill=%22%2333496B%22/%3E%3Cellipse cx=%22119%22 cy=%2223%22 rx=%225%22 ry=%227.5%22 fill=%22%23FF6370%22 opacity=%22.45%22/%3E%3Crect x=%22158.5%22 y=%2210%22 width=%225%22 height=%226%22 rx=%221.5%22 fill=%22%2333496B%22/%3E%3Cellipse cx=%22161%22 cy=%2223%22 rx=%225%22 ry=%227.5%22 fill=%22%235FE0A0%22 opacity=%22.45%22/%3E%3Crect x=%22207.5%22 y=%2217%22 width=%225%22 height=%226%22 rx=%221.5%22 fill=%22%2333496B%22/%3E%3Cellipse cx=%22210%22 cy=%2230%22 rx=%225%22 ry=%227.5%22 fill=%22%23FFD067%22 opacity=%22.45%22/%3E%3Crect x=%22256.5%22 y=%2210%22 width=%225%22 height=%226%22 rx=%221.5%22 fill=%22%2333496B%22/%3E%3Cellipse cx=%22259%22 cy=%2223%22 rx=%225%22 ry=%227.5%22 fill=%22%234FA3FF%22 opacity=%22.45%22/%3E%3C/svg%3E");
+      --bulbs-a: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22280%22 height=%2244%22%3E%3Crect x=%2218.5%22 y=%2210%22 width=%225%22 height=%226%22 rx=%221.5%22 fill=%22%2333496B%22/%3E%3Cellipse cx=%2221%22 cy=%2223%22 rx=%2211%22 ry=%2213%22 fill=%22%23FFD067%22 opacity=%22.22%22/%3E%3Cellipse cx=%2221%22 cy=%2223%22 rx=%225%22 ry=%227.5%22 fill=%22%23FFD067%22/%3E%3Crect x=%22116.5%22 y=%2210%22 width=%225%22 height=%226%22 rx=%221.5%22 fill=%22%2333496B%22/%3E%3Cellipse cx=%22119%22 cy=%2223%22 rx=%2211%22 ry=%2213%22 fill=%22%23FF6370%22 opacity=%22.22%22/%3E%3Cellipse cx=%22119%22 cy=%2223%22 rx=%225%22 ry=%227.5%22 fill=%22%23FF6370%22/%3E%3Crect x=%22207.5%22 y=%2217%22 width=%225%22 height=%226%22 rx=%221.5%22 fill=%22%2333496B%22/%3E%3Cellipse cx=%22210%22 cy=%2230%22 rx=%2211%22 ry=%2213%22 fill=%22%23FFD067%22 opacity=%22.22%22/%3E%3Cellipse cx=%22210%22 cy=%2230%22 rx=%225%22 ry=%227.5%22 fill=%22%23FFD067%22/%3E%3C/svg%3E");
+      --bulbs-b: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22280%22 height=%2244%22%3E%3Crect x=%2267.5%22 y=%2217%22 width=%225%22 height=%226%22 rx=%221.5%22 fill=%22%2333496B%22/%3E%3Cellipse cx=%2270%22 cy=%2230%22 rx=%2211%22 ry=%2213%22 fill=%22%234FA3FF%22 opacity=%22.22%22/%3E%3Cellipse cx=%2270%22 cy=%2230%22 rx=%225%22 ry=%227.5%22 fill=%22%234FA3FF%22/%3E%3Crect x=%22158.5%22 y=%2210%22 width=%225%22 height=%226%22 rx=%221.5%22 fill=%22%2333496B%22/%3E%3Cellipse cx=%22161%22 cy=%2223%22 rx=%2211%22 ry=%2213%22 fill=%22%235FE0A0%22 opacity=%22.22%22/%3E%3Cellipse cx=%22161%22 cy=%2223%22 rx=%225%22 ry=%227.5%22 fill=%22%235FE0A0%22/%3E%3Crect x=%22256.5%22 y=%2210%22 width=%225%22 height=%226%22 rx=%221.5%22 fill=%22%2333496B%22/%3E%3Cellipse cx=%22259%22 cy=%2223%22 rx=%2211%22 ry=%2213%22 fill=%22%234FA3FF%22 opacity=%22.22%22/%3E%3Cellipse cx=%22259%22 cy=%2223%22 rx=%225%22 ry=%227.5%22 fill=%22%234FA3FF%22/%3E%3C/svg%3E");
+      --snowcap: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22180%22 height=%2216%22%3E%3Cpath d=%22M0 5Q22 0 48 3T104 2T150 3T180 5V8C172 8 170 14 162 14S152 8 142 8 134 11 126 11 116 7 106 8 96 16 86 16 76 8 66 8 56 12 48 12 38 8 28 8 20 13 12 13 6 8 0 8Z%22 fill=%22%23EAF4FF%22/%3E%3C/svg%3E");
+      --slime: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%2220%22%3E%3Cpath d=%22M0 0H200V4C190 4 190 14 184 14S178 5 168 5 160 9 154 9 146 5 138 5 132 19 126 19 120 5 110 5 100 11 94 11 86 5 76 5 70 16 64 16 58 5 48 5 40 9 34 9 28 5 18 5 12 13 8 13 4 4 0 4Z%22 fill=%22%23FF8A2B%22/%3E%3C/svg%3E");
+    }
+    :root {
       color-scheme: dark;
-      --bg: #080F17;
-      --surface: #11171F;
-      --surface-2: #161F2B;
-      --line: #253244;
-      --text: #F9FBFF;
-      --muted: #b8aabd;
-      --soft: #806f87;
-      --purple: #559EFF;
-      --pink: #4A7FF2;
-      --gold: #ffd68a;
-      --gradient: linear-gradient(115deg, #4C94F4 0%, #2576DB 55%, #2169BD 100%);
-      --width: 1220px;
+      --bg: #05080F;
+      --surface: #0B111C;
+      --surface-2: #111A29;
+      --line: #1D2A40;
+      --text: #F5F9FF;
+      --muted: #9FB0C8;
+      --soft: #6F819B;
+      --blue: #2F8BFF;
+      --sky: #7CC4FF;
+      --accent: #7CC4FF;
+      --gold: #FFD98A;
+      --glow: #1C6BFF;
+      --gradient: linear-gradient(180deg, #3E97FF, #1766E8);
+      --display: "Outfit", system-ui, sans-serif;
+      --body: "DM Sans", system-ui, sans-serif;
+      --script: "Lobster", cursive;
+      --ease: cubic-bezier(.2, .8, .2, 1);
+      --width: 1200px;
     }
+    body[data-theme="christmas"] { --accent: #FFD98A; }
+    body[data-theme="halloween"] { --accent: #FF9A3D; --glow: #6A3CFF; --gradient: linear-gradient(180deg, #FF9A3D, #E8620F); --script: "Creepster", cursive; }
+
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 96px; }
-    body {
-      margin: 0;
-      overflow-x: hidden;
-      color: var(--text);
-      background:
-        radial-gradient(ellipse at 18% 10%, #203F6B55, transparent 34rem),
-        radial-gradient(ellipse at 90% 30%, #172F5044, transparent 38rem),
-        radial-gradient(ellipse at 55% 75%, #101D2F66, transparent 45rem),
-        var(--bg);
-      font-family: "DM Sans", system-ui, sans-serif;
-      line-height: 1.55;
-    }
-    body::before {
-      position: fixed;
-      z-index: -1;
-      inset: 0;
-      pointer-events: none;
-      content: "";
-      opacity: .36;
-      background-image:
-        radial-gradient(1px 1px at 15% 24%, #fff 99%, transparent),
-        radial-gradient(1px 1px at 78% 16%, #C8E0FF 99%, transparent),
-        radial-gradient(1.5px 1.5px at 35% 72%, #fff 99%, transparent),
-        radial-gradient(1px 1px at 90% 63%, #ffe3b0 99%, transparent),
-        radial-gradient(1px 1px at 61% 44%, #fff 99%, transparent),
-        radial-gradient(1px 1px at 8% 88%, #C8E0FF 99%, transparent);
-      background-size: 280px 260px, 360px 320px, 420px 380px, 330px 290px, 500px 420px, 390px 340px;
-    }
+    html { scroll-behavior: smooth; scroll-padding-top: 192px; background: var(--bg); }
+    body { margin: 0; overflow-x: clip; color: var(--text); background: var(--bg); font-family: var(--body); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    /* Resplandor fijo del fondo: una sola capa, no se repinta al hacer scroll */
+    body::before { position: fixed; z-index: -1; inset: 0; pointer-events: none; content: ""; background: radial-gradient(60rem 34rem at 80% -8%, color-mix(in srgb, var(--glow) 26%, transparent), transparent 70%), radial-gradient(46rem 30rem at -8% 60%, color-mix(in srgb, var(--glow) 13%, transparent), transparent 70%); }
     a { color: inherit; }
     button { font: inherit; }
-    .wrap { width: min(var(--width), calc(100% - 56px)); margin-inline: auto; }
-    .ticker { overflow: hidden; border-bottom: 1px solid #222F41; background: #0C131Dd9; }
-    .ticker-track { display: flex; width: max-content; animation: ticker 36s linear infinite; }
-    .ticker-copy { display: flex; align-items: center; gap: 34px; padding: 9px 18px; color: #B8C2CF; font-size: .72rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; white-space: nowrap; }
-    .ticker-copy span::first-letter { color: var(--gold); }
-    @keyframes ticker { to { transform: translateX(-50%); } }
-    .site-header { position: sticky; top: 0; z-index: 15; border-bottom: 1px solid #ffffff12; background: #080F17eF; backdrop-filter: blur(18px); }
-    .header-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--text); text-decoration: none; }
-    .brand-logo { width: 54px; height: 54px; display: block; border: 1px solid #87B9FF88; border-radius: 14px; object-fit: cover; box-shadow: 0 4px 16px #0004; }
-    .brand-name { font: 800 1.42rem/1 "Manrope", sans-serif; letter-spacing: -.07em; }
-    .brand-name span { color: #6CA9FF; }
-    .main-nav { display: flex; align-items: center; gap: clamp(18px, 3vw, 39px); }
-    .main-nav a { color: #C4CCD7; font-size: .88rem; font-weight: 700; text-decoration: none; transition: color .2s; }
-    .main-nav a:hover { color: #9CC5FF; }
-    .social-links { display: flex; align-items: center; gap: 8px; }
-    .social-link { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid #ffffff20; border-radius: 12px; color: #D7E1EF; background: #ffffff08; transition: .2s; }
-    .social-link:hover { border-color: #8CBDFF; color: white; background: #203147; transform: translateY(-2px); }
-    .social-link svg { width: 20px; height: 20px; fill: currentColor; }
-    .cart-trigger { display: inline-flex; align-items: center; gap: 9px; padding: 10px 15px; border: 1px solid #3B5880; border-radius: 13px; color: var(--text); background: #131D2A; cursor: pointer; font-weight: 800; transition: .2s; }
-    .cart-trigger:hover { border-color: #7BB4FF; background: #182638; }
-    .cart-count { min-width: 23px; height: 23px; display: inline-grid; place-items: center; border-radius: 50%; color: #fff; background: var(--gradient); font-size: .72rem; }
-
-    .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(340px, .86fr); gap: clamp(36px, 7vw, 94px); align-items: center; min-height: 620px; margin-top: 30px; padding: clamp(38px, 6vw, 78px); overflow: hidden; border: 1px solid #5270998c; border-radius: 32px; background: radial-gradient(ellipse at 74% 6%, #26487880, transparent 36%), linear-gradient(130deg, #101925f5 0%, #0B1420f5 57%, #101D2Ff0 100%); box-shadow: 0 30px 100px #0008, inset 0 1px #ffffff15; }
-    .hero::before { position: absolute; inset: 0 0 auto; height: 36px; content: ""; opacity: .9; background: radial-gradient(ellipse at 2% 0%, #f7c979 0 2px, transparent 3px), radial-gradient(ellipse at 12% 0%, #589DFF 0 3px, transparent 4px), radial-gradient(ellipse at 24% 0%, #ff637c 0 3px, transparent 4px), radial-gradient(ellipse at 36% 0%, #f7c979 0 3px, transparent 4px), radial-gradient(ellipse at 48% 0%, #589DFF 0 3px, transparent 4px), radial-gradient(ellipse at 60% 0%, #ff637c 0 3px, transparent 4px), radial-gradient(ellipse at 72% 0%, #f7c979 0 3px, transparent 4px), radial-gradient(ellipse at 84% 0%, #589DFF 0 3px, transparent 4px), radial-gradient(ellipse at 96% 0%, #ff637c 0 3px, transparent 4px); }
-    .hero::after { position: absolute; right: -8%; bottom: -80px; width: 65%; height: 180px; content: ""; opacity: .45; background: linear-gradient(150deg, transparent 49%, #2A4569 50% 53%, transparent 54%) 0 0/100px 150px repeat-x; mask-image: linear-gradient(0deg, black, transparent); pointer-events: none; }
-    .hero-copy, .spotlight { position: relative; z-index: 1; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 9px; padding: 7px 13px; border: 1px solid #7A98C36b; border-radius: 99px; color: #D8E5F8; background: #283A556e; font-size: .7rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
-    .eyebrow .spark { color: var(--gold); }
-    .hero-script { margin: 27px 0 -16px; color: var(--gold); font: italic 500 clamp(2.4rem, 5vw, 4.3rem)/.95 Georgia, serif; transform: rotate(-4deg); transform-origin: left center; }
+    img { max-width: 100%; }
     h1, h2, h3, p { margin-top: 0; }
-    h1 { max-width: 690px; margin-bottom: 18px; font: 800 clamp(2.7rem, 6vw, 5.5rem)/.99 "Manrope", sans-serif; letter-spacing: -.075em; }
-    .gradient-text { color: #94C1FF; background: linear-gradient(100deg, #D4E5FF, #68A6FF 52%, #448FF1); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-    .hero-lede { max-width: 610px; margin-bottom: 12px; color: #D8DFE8; font: 700 clamp(1.1rem, 2vw, 1.35rem)/1.5 "Manrope", sans-serif; letter-spacing: -.025em; }
-    .hero-support { max-width: 565px; color: var(--muted); font-size: .98rem; }
+    :focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    .wrap { width: min(var(--width), calc(100% - 48px)); margin-inline: auto; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+    .ic { width: 1.15em; height: 1.15em; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .only-christmas, .only-halloween { display: none; }
+    body[data-theme="christmas"] .only-christmas, body[data-theme="halloween"] .only-halloween { display: block; }
+
+    /* Logo con gorro: el gorro se ubica en % sobre la cabeza del personaje */
+    .logo { position: relative; display: block; width: var(--logo, 92px); aspect-ratio: 640 / 595; }
+    .logo img { display: block; width: 100%; height: 100%; }
+    .logo .hat { position: absolute; overflow: visible; pointer-events: none; }
+    .logo .hat-santa { left: 34.5%; top: -7.5%; width: 37%; transform: rotate(5deg); }
+    .logo .hat-witch { left: 29%; top: -18%; width: 46%; transform: rotate(6deg); }
+
+    /* Pantalla de carga */
+    .loader { position: fixed; z-index: 100; inset: 0; display: grid; place-items: center; align-content: center; background: radial-gradient(42rem 26rem at 50% 50%, color-mix(in srgb, var(--glow) 24%, #03060C), #03060C 75%); transition: opacity .5s ease, visibility .5s; animation: loader-failsafe .5s 7s forwards; }
+    .loader.done { visibility: hidden; opacity: 0; }
+    @keyframes loader-failsafe { to { visibility: hidden; opacity: 0; } }
+    .loader-word { position: relative; font: 400 clamp(4.2rem, 17vw, 10rem)/1 "Anton", Impact, sans-serif; letter-spacing: .02em; transform: rotate(-4deg) skewX(-4deg); transition: transform .6s var(--ease); }
+    .loader.done .loader-word { transform: rotate(-4deg) skewX(-4deg) scale(1.12); }
+    .loader-base { color: transparent; -webkit-text-stroke: 1.5px #2B4A7A; }
+    .loader-fill { position: absolute; inset: 0; color: #fff; text-shadow: .012em .012em 0 #2F6BFF, .024em .024em 0 #2459E6, .036em .036em 0 #1C49CC, .048em .048em 0 #153AAD, .06em .06em 0 #0F2C8C; clip-path: inset(-20% 100% -20% -5%); animation: loader-fill 1.15s cubic-bezier(.6, 0, .2, 1) .1s forwards; }
+    @keyframes loader-fill { to { clip-path: inset(-20% -10% -20% -5%); } }
+    .loader-word .hat { position: absolute; overflow: visible; animation: hat-drop .55s var(--ease) .75s both; }
+    .loader-word .hat-santa { left: -4%; top: -23%; width: 25%; }
+    .loader-word .hat-witch { left: -8%; top: -37%; width: 31%; }
+    @keyframes hat-drop { from { opacity: 0; transform: translateY(-70%) rotate(-28deg); } to { opacity: 1; transform: rotate(-9deg); } }
+
+    /* Encabezado */
+    .site-header { position: sticky; top: 16px; z-index: 15; margin-top: 16px; }
+    .header-inner { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 14px 0 20px; border: 1px solid var(--line); border-radius: 22px; background: #080D17f2; box-shadow: 0 12px 34px #0007; }
+    .brand { display: block; flex: 0 0 auto; text-decoration: none; }
+    .brand-logo { display: block; object-fit: cover; }
+    .site-header .logo { transform: translateY(6px); }
+    .main-nav { display: flex; align-items: center; gap: clamp(18px, 2.6vw, 34px); margin-left: auto; }
+    .social-links { display: flex; align-items: center; gap: 4px; padding-left: 14px; }
+    .social-link { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; color: #B6C5DA; transition: color .2s, background .2s; }
+    .social-link:hover { color: #fff; background: #16233A; }
+    .social-link svg { width: 20px; height: 20px; fill: currentColor; }
+    .cart-trigger { display: inline-flex; align-items: center; gap: 9px; height: 46px; padding: 0 14px; border: 1px solid #28405F; border-radius: 14px; color: var(--text); background: #101B2C; cursor: pointer; font-weight: 700; font-size: .92rem; transition: border-color .2s, background .2s; }
+    .cart-trigger:hover { border-color: var(--blue); background: #15243B; }
+    .cart-count { min-width: 23px; height: 23px; display: inline-grid; place-items: center; padding: 0 6px; border-radius: 99px; color: #fff; background: var(--gradient); font-size: .74rem; font-weight: 800; }
+    .cart-count.bump { animation: bump .35s var(--ease); }
+    @keyframes bump { 40% { transform: scale(1.45); } }
+
+    .ticker { overflow: hidden; margin-top: 16px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+    .ticker-track { display: flex; width: max-content; animation: ticker 44s linear infinite; will-change: transform; }
+    .ticker-copy { display: flex; align-items: center; gap: 44px; padding: 8px 22px; color: #93A5BF; font-size: .84rem; font-weight: 600; white-space: nowrap; }
+    .ticker-copy span { display: inline-flex; align-items: center; gap: 9px; }
+    .ticker-copy .ic { color: var(--accent); }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+
+    .button { display: inline-flex; justify-content: center; align-items: center; gap: 10px; min-height: 50px; padding: 0 22px; border: 1px solid transparent; border-radius: 15px; color: white; background: var(--gradient); cursor: pointer; font-weight: 700; text-decoration: none; transition: transform .2s var(--ease), filter .2s, border-color .2s, background .2s; }
+    .button:hover { transform: translateY(-2px); filter: brightness(1.09); }
+    .button:active { transform: scale(.98); }
+    .button-light { color: #07101E; background: #fff; }
+    .button-ghost, .outline-order { border-color: #2A4366; color: #E3EDFB; background: #101B2D; }
+    .button-ghost:hover, .outline-order:hover { border-color: var(--accent); background: #15243B; }
+    .button-small { min-height: 44px; padding-inline: 16px; border-radius: 13px; font-size: .9rem; }
+
+    /* Portada */
+    .hero { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr); gap: clamp(32px, 5vw, 72px); align-items: center; margin-top: 14px; padding: clamp(40px, 5vw, 64px) clamp(28px, 5vw, 64px); overflow: hidden; border: 1px solid #22375A; border-radius: 34px; background: radial-gradient(40rem 30rem at 82% 30%, color-mix(in srgb, var(--glow) 42%, transparent), transparent 70%), linear-gradient(160deg, #0C1629, #070C17 70%); }
+    body[data-theme="christmas"] .hero { padding-top: 78px; padding-bottom: 84px; }
+    body[data-theme="halloween"] .hero { padding-bottom: 92px; border-color: #3A2B66; background: radial-gradient(34rem 26rem at 84% 26%, #FF8A2B2e, transparent 70%), radial-gradient(44rem 34rem at 70% 60%, #4B2BB855, transparent 72%), linear-gradient(160deg, #110F26, #080816 70%); }
+    .hero-copy, .spotlight { position: relative; z-index: 2; min-width: 0; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; padding: 8px 15px; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 99px; color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, transparent); font-size: .86rem; font-weight: 700; }
+    .hero-script { width: max-content; max-width: 100%; margin: 22px 0 2px; color: var(--accent); font: 400 clamp(2.5rem, 5vw, 3.7rem)/1.05 var(--script); }
+    body[data-theme="halloween"] .hero-script { letter-spacing: .03em; }
+    h1 { max-width: 13ch; margin: 0 0 18px; color: #fff; font: 800 clamp(2.6rem, 5.4vw, 4.5rem)/1.02 var(--display); letter-spacing: -.035em; text-wrap: balance; }
+    body[data-theme="normal"] h1 { margin-top: 22px; }
+    .hero-lede { max-width: 34ch; margin-bottom: 10px; color: #E2ECFA; font: 600 clamp(1.1rem, 1.7vw, 1.3rem)/1.4 var(--display); }
+    .hero-support { max-width: 54ch; margin-bottom: 0; color: var(--muted); }
     .hero-support strong { color: #fff; }
-    .hero-inline-link { color: #A5C9FA; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-    .benefits { display: flex; flex-wrap: wrap; gap: 10px; margin: 25px 0 29px; }
-    .benefit { display: inline-flex; align-items: center; gap: 9px; padding: 9px 13px; border: 1px solid #ffffff18; border-radius: 13px; background: #ffffff08; color: #D5DDE8; font-size: .77rem; font-weight: 700; }
-    .benefit-icon { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 9px; color: #B4D3FF; background: #4D93F22b; }
+    .hero-inline-link { color: var(--sky); font-weight: 600; text-underline-offset: 3px; }
+    .benefits { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 24px 0 28px; }
+    .benefit { display: inline-flex; align-items: center; gap: 9px; color: #D3DFEF; font-size: .92rem; font-weight: 600; text-decoration: none; }
+    .benefit .ic { color: var(--accent); }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .button { display: inline-flex; justify-content: center; align-items: center; gap: 10px; min-height: 49px; padding: 0 21px; border: 1px solid transparent; border-radius: 14px; color: white; background: var(--gradient); box-shadow: 0 9px 30px #2C7DE94a; cursor: pointer; font-weight: 800; text-decoration: none; transition: transform .2s, box-shadow .2s, border-color .2s; }
-    .button:hover { transform: translateY(-2px); box-shadow: 0 13px 35px #2C7DE96b; }
-    .button-light { color: #131E2E; background: #F7FAFF; box-shadow: 0 8px 24px #ffffff1a; }
-    .button-ghost { border-color: #6487B966; color: #E7ECF4; background: #ffffff08; box-shadow: none; }
-    .button-small { min-height: 42px; padding-inline: 15px; border-radius: 12px; font-size: .86rem; }
 
-    .spotlight { position: relative; justify-self: end; width: min(100%, 410px); padding: 10px; border: 1px solid #76A0DB73; border-radius: 28px; background: linear-gradient(145deg, #4877BA66, #1724364a 54%, #080F17b8); box-shadow: 0 22px 65px #0009, 0 0 50px #569FFF1b; transform: rotate(1deg); }
-    .spotlight-inner { position: relative; min-height: 420px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; padding: 23px; border: 1px solid #ffffff1d; border-radius: 20px; background: radial-gradient(ellipse at 64% 30%, #426EAD 0%, transparent 36%), radial-gradient(ellipse at 28% 67%, #32547D 0%, transparent 45%), linear-gradient(150deg, #18273B, #0C1117 80%); }
-    .spotlight-inner::before { position: absolute; right: -25px; top: 55px; width: 250px; height: 280px; border-radius: 50% 50% 12px 12px; content: ""; opacity: .88; background: radial-gradient(ellipse at 50% 18%, #f8d4ba 0 9%, transparent 10%), radial-gradient(ellipse at 50% 8%, #1C2330 0 13%, transparent 14%), radial-gradient(ellipse at 50% 54%, #171F28 0 26%, transparent 27%), radial-gradient(ellipse at 48% 62%, #A2C2EF 0 30%, transparent 31%), linear-gradient(145deg, transparent 40%, #5594EC 41% 43%, transparent 44%); filter: drop-shadow(0 0 28px #7BB0FF65); }
-    .spotlight-inner::after { position: absolute; inset: 0; content: ""; opacity: .32; background: linear-gradient(180deg, transparent 35%, #080F17 88%); pointer-events: none; }
-    .spotlight-top, .spotlight-bottom { position: relative; z-index: 1; }
-    .spotlight-top { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
-    .spotlight-label { padding: 7px 11px; border: 1px solid #ffffff1c; border-radius: 99px; color: #E5F0FF; background: #121A24db; font-size: .67rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
-    .spotlight-bow { color: var(--gold); font-size: 2rem; filter: drop-shadow(0 0 12px #ffca70aa); }
-    .poster-kicker { margin-bottom: 5px; color: #B5C1D4; font-size: .68rem; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
-    .poster-title { margin-bottom: 5px; font: 800 clamp(1.8rem, 3vw, 2.5rem)/1.05 "Manrope", sans-serif; letter-spacing: -.06em; }
-    .poster-copy { margin-bottom: 17px; color: #b8aabd; font-size: .86rem; }
-    .poster-platforms { display: flex; align-items: center; margin-bottom: 18px; }
-    .platform-token { width: 34px; height: 34px; display: grid; place-items: center; margin-right: -6px; border: 2px solid #151F2D; border-radius: 11px; color: white; background: #2B4870; font-size: .7rem; font-weight: 900; }
-    .platform-token:nth-child(2) { background: #245a73; }
-    .platform-token:nth-child(3) { background: #233A6B; }
+    .spotlight { justify-self: end; width: min(100%, 384px); }
+    .spotlight-inner { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 500px; overflow: hidden; padding: 24px; border: 1px solid #35568A; border-radius: 28px; background: linear-gradient(180deg, #16294A, #080E1A 72%); box-shadow: 0 30px 70px #000a, 0 0 0 9px #7CC4FF12; }
+    body[data-theme="halloween"] .spotlight-inner { border-color: #6B4A8F; background: linear-gradient(180deg, #2A1B52, #0A0916 72%); box-shadow: 0 30px 70px #000a, 0 0 0 9px #FF9A3D12; }
+    .spotlight-photo { position: absolute; inset: 0 0 auto; width: 100%; height: 68%; object-fit: cover; -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
+    .spotlight-photo.poster { height: 100%; -webkit-mask-image: linear-gradient(#000 45%, #0003 82%); mask-image: linear-gradient(#000 45%, #0003 82%); }
+    .spotlight-label { position: relative; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 9px; color: var(--accent); font-size: .82rem; font-weight: 700; }
+    .spotlight-label .ic { color: var(--accent); }
+    .spotlight-bottom { position: relative; }
+    .poster-title { margin-bottom: 5px; font: 700 clamp(1.6rem, 2.4vw, 2rem)/1.1 var(--display); letter-spacing: -.02em; }
+    .poster-copy { margin-bottom: 18px; color: #B7C6DB; font-size: .95rem; }
     .spotlight .button { width: 100%; }
-    .spotlight .price { margin-left: auto; color: white; }
+    .spotlight .price { margin-left: auto; font-weight: 800; }
+    .spotlight-bow { position: absolute; z-index: 3; top: -29px; left: 50%; width: 104px; transform: translateX(-50%); }
+    .spotlight-spider { position: absolute; z-index: 3; top: -120px; right: 34px; width: 44px; height: 210px; transform-origin: 50% 0; animation: spider 6s ease-in-out infinite; }
+    @keyframes spider { 0%, 100% { transform: translateY(-16px) rotate(-2deg); } 50% { transform: translateY(12px) rotate(2deg); } }
 
-    .category-rail { position: relative; z-index: 2; display: flex; gap: 9px; margin: 32px 0 48px; padding: 10px; overflow-x: auto; border: 1px solid #ffffff19; border-radius: 19px; background: #10161Ddd; scrollbar-width: thin; scrollbar-color: #344A69 transparent; }
-    .category-rail a { flex: 0 0 auto; padding: 11px 16px; border: 1px solid transparent; border-radius: 13px; color: #C1C9D4; background: transparent; font-size: .78rem; font-weight: 800; text-decoration: none; white-space: nowrap; transition: .2s; }
-    .category-rail a:first-child, .category-rail a:hover { border-color: #60A0F766; color: #fff; background: var(--gradient); box-shadow: 0 7px 22px #2C7DE933; }
+    /* Decoración de temporada de la portada */
+    .garland { position: absolute; z-index: 1; inset: 0 0 auto; height: 44px; background: var(--wire) 50% 0 / 280px 44px repeat-x; }
+    .garland i { position: absolute; inset: 0; background: var(--bulbs-a) 50% 0 / 280px 44px repeat-x; animation: twinkle 2.4s ease-in-out infinite alternate; }
+    .garland i + i { background-image: var(--bulbs-b); animation-delay: -2.4s; }
+    @keyframes twinkle { from { opacity: .3; } to { opacity: 1; } }
+    .scene { position: absolute; z-index: 0; left: 0; right: 0; bottom: 0; width: 100%; height: 190px; pointer-events: none; }
+    .web { position: absolute; z-index: 1; top: 0; left: 0; width: 170px; opacity: .55; }
+    .moon { position: absolute; z-index: 0; top: 34px; left: 47%; width: 118px; opacity: .9; }
+    .bats { position: absolute; z-index: 1; top: 44px; left: 42%; width: 230px; overflow: visible; }
+    .bats g { animation: bat 5s ease-in-out infinite alternate; }
+    .bats g:nth-child(2) { animation-duration: 6.5s; animation-delay: -2s; }
+    .bats g:nth-child(3) { animation-duration: 4.4s; animation-delay: -3s; }
+    @keyframes bat { from { transform: translate(-8px, 7px); } to { transform: translate(12px, -8px); } }
+    .candle { animation: candle 2.8s ease-in-out infinite alternate; }
+    @keyframes candle { 0% { opacity: .75; } 40% { opacity: 1; } 65% { opacity: .82; } 100% { opacity: 1; } }
 
-    .section { padding: 13px 0 48px; }
-    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 22px; margin-bottom: 22px; }
-    .section-title { display: flex; align-items: center; gap: 12px; margin: 0; font: 800 clamp(1.55rem, 3vw, 2rem)/1.2 "Manrope", sans-serif; letter-spacing: -.055em; }
-    .section-title .section-icon { font-size: 1.25em; }
-    .section-caption { margin: 7px 0 0 42px; color: var(--muted); font-size: .9rem; }
-    .heading-line { flex: 1; height: 1px; min-width: 36px; margin: 0 0 13px 10px; background: linear-gradient(90deg, #5B97E899, #678BD744, transparent); }
-    .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-    .product-card { --accent: #5596EF; position: relative; display: flex; flex-direction: column; min-height: 318px; padding: 19px; overflow: hidden; border: 1px solid #ffffff1b; border-radius: 20px; background: linear-gradient(150deg, #141920, #0D1218 82%); box-shadow: 0 12px 32px #0003; transition: transform .22s, border-color .22s, box-shadow .22s; }
-    .product-card::before { position: absolute; inset: 0 auto auto 0; width: 100%; height: 2px; content: ""; opacity: .78; background: linear-gradient(90deg, transparent, var(--accent), transparent); }
-    .product-card:hover { transform: translateY(-5px); border-color: color-mix(in srgb, var(--accent), transparent 40%); box-shadow: 0 19px 42px #0007, 0 0 24px color-mix(in srgb, var(--accent), transparent 88%); }
-    .product-card.combo-card { border-color: #4C81CC66; background: radial-gradient(ellipse at 100% 0%, #2E538A38, transparent 45%), linear-gradient(150deg, #141E2A, #0D1218 82%); }
-    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; min-height: 62px; }
-    .service-icon { width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid #ffffff20; border-radius: 14px; color: white; background: linear-gradient(145deg, color-mix(in srgb, var(--accent), #fff 12%), color-mix(in srgb, var(--accent), #000 32%)); box-shadow: 0 8px 18px color-mix(in srgb, var(--accent), transparent 78%); font: 900 1rem "Manrope", sans-serif; }
-    .tag { padding: 5px 8px; border: 1px solid #B8D6FF32; border-radius: 99px; color: #CBE0FF; background: #3E7AD01c; font-size: .62rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
-    .combo-icons { display: flex; padding-left: 1px; }
-    .combo-icons .service-icon { width: 39px; height: 39px; margin-right: -8px; border: 2px solid #101822; border-radius: 12px; font-size: .76rem; }
-    .product-card h3 { margin: 15px 0 7px; font: 800 1rem/1.25 "Manrope", sans-serif; letter-spacing: -.03em; }
-    .card-photo { display: block; width: calc(100% + 38px); height: 148px; margin: -19px -19px 16px; object-fit: cover; border-bottom: 1px solid #ffffff14; }
-    .product-card p { min-height: 57px; margin-bottom: 12px; color: #b5a8ba; font-size: .78rem; line-height: 1.5; }
-    .card-divider { height: 1px; margin-top: auto; margin-bottom: 12px; background: #ffffff12; }
-    .card-price-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 12px; }
-    .card-price { color: #fff; font: 800 1.55rem/1 "Manrope", sans-serif; letter-spacing: -.06em; }
-    .price-period { color: #9c8ca3; font-size: .68rem; font-weight: 700; }
+    /* Navegación por secciones */
+    .rail-shell { position: sticky; top: 101px; z-index: 10; margin: 26px 0 44px; }
+    .category-rail { display: flex; gap: 6px; padding: 8px; overflow-x: auto; border: 1px solid var(--line); border-radius: 20px; background: #080D17f2; scrollbar-width: none; }
+    .category-rail::-webkit-scrollbar { display: none; }
+    .category-rail a { display: inline-flex; align-items: center; gap: 9px; flex: 1 0 auto; justify-content: center; min-height: 44px; padding: 0 17px; border-radius: 14px; color: #B4C3D8; font-size: .92rem; font-weight: 600; text-decoration: none; white-space: nowrap; transition: color .2s, background .2s; }
+    .category-rail a:hover { color: #fff; background: #121E31; }
+    .category-rail a[aria-current="true"] { color: #fff; background: var(--gradient); }
+    .rail-trim { position: absolute; z-index: 1; top: -5px; left: 16px; right: 16px; height: 16px; pointer-events: none; background: var(--snowcap) 0 0 / 180px 16px repeat-x; }
+    .rail-trim.only-halloween { top: 0; background-image: var(--slime); height: 20px; background-size: 200px 20px; }
+
+    /* Secciones y tarjetas */
+    .section { padding: 0 0 72px; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 22px; margin-bottom: 24px; }
+    .section-title { margin: 0; font: 700 clamp(1.7rem, 3vw, 2.3rem)/1.1 var(--display); letter-spacing: -.025em; text-wrap: balance; }
+    .section-caption { margin: 8px 0 0; color: var(--muted); }
+    .section-count { color: var(--soft); font-size: .92rem; white-space: nowrap; }
+    .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .product-card { position: relative; display: flex; flex-direction: column; overflow: hidden; padding: 20px; border: 1px solid var(--line); border-radius: 24px; background: linear-gradient(180deg, #101929, #0A101B); transition: transform .3s var(--ease), border-color .3s; }
+    .product-card:hover { transform: translateY(-5px); border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+    .card-photo { display: block; width: calc(100% + 40px); max-width: none; aspect-ratio: 16 / 10; margin: -20px -20px 18px; object-fit: cover; }
+    .service-icon { width: 54px; height: 54px; display: grid; place-items: center; margin-bottom: 16px; border-radius: 16px; color: white; background: var(--gradient); font: 800 1.3rem var(--display); }
+    .tag { align-self: flex-start; padding: 4px 10px; border-radius: 99px; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); font-size: .78rem; font-weight: 700; }
+    .product-card h3 { margin: 11px 0 6px; font: 700 1.14rem/1.25 var(--display); letter-spacing: -.01em; }
+    .product-card p { margin-bottom: 18px; color: var(--muted); font-size: .92rem; line-height: 1.5; }
+    .card-price { display: flex; align-items: baseline; gap: 7px; margin: auto 0 14px; padding-top: 14px; border-top: 1px solid var(--line); font: 800 1.6rem/1 var(--display); letter-spacing: -.02em; }
+    .card-price small { color: var(--soft); font: 600 .78rem var(--body); letter-spacing: 0; }
     .product-card .button { width: 100%; }
-    .outline-order { border-color: #4E70A0a8; color: #D8E5F7; background: #1D2D42; box-shadow: none; }
-    .outline-order:hover { border-color: #8ABCFF; background: #243B5A; }
-    .empty-filter { grid-column: 1/-1; padding: 28px; border: 1px dashed #47576D; border-radius: 16px; color: var(--muted); text-align: center; }
+    /* Con pocos productos las tarjetas se acuestan para no dejar un hueco */
+    @media (min-width: 761px) {
+      .grid.few { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid.few .product-card.has-photo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); column-gap: 22px; grid-template-rows: auto auto 1fr auto auto; }
+      .grid.few .has-photo .card-photo { grid-row: 1 / -1; width: calc(100% + 20px); height: calc(100% + 40px); min-height: 262px; aspect-ratio: auto; margin: -20px 0 -20px -20px; }
+      .grid.few .has-photo > :not(.card-photo) { grid-column: 2; }
+      .grid.few .has-photo .tag { justify-self: start; }
+    }
+    .empty-filter { grid-column: 1/-1; margin: 0; padding: 34px; border: 1px dashed #2A3E5C; border-radius: 22px; color: var(--muted); text-align: center; }
+    .skeleton { height: 330px; border-radius: 24px; background: linear-gradient(100deg, #0C1422 30%, #16233A 50%, #0C1422 70%) 0 0 / 250% 100%; animation: shimmer 1.4s linear infinite; }
+    @keyframes shimmer { from { background-position: 125% 0; } to { background-position: -125% 0; } }
 
-    .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .why-card { display: flex; gap: 15px; padding: 22px; border: 1px solid #ffffff16; border-radius: 18px; background: linear-gradient(145deg, #141A21, #0E1218); }
-    .why-icon { flex: 0 0 42px; width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid #5F9DF346; border-radius: 13px; color: #AACEFF; background: #3772C629; font-size: 1.1rem; }
-    .why-card h3 { margin: 1px 0 5px; font: 800 .95rem "Manrope", sans-serif; }
-    .why-card p { margin: 0; color: var(--muted); font-size: .8rem; }
-    .support-banner { display: flex; justify-content: space-between; align-items: center; gap: 22px; margin-top: 17px; padding: 22px 25px; border: 1px solid #415E877a; border-radius: 19px; background: linear-gradient(110deg, #18273D, #131C29 68%, #111925); }
-    .support-banner h3 { margin: 0 0 3px; font: 800 1rem "Manrope", sans-serif; }
-    .support-banner p { margin: 0; color: var(--muted); font-size: .84rem; }
-    .faq-list { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
-    details { border: 1px solid #ffffff1c; border-radius: 15px; background: #11171F; }
-    details[open] { border-color: #4C6FA2; background: #141D29; }
-    summary { position: relative; padding: 17px 45px 17px 18px; cursor: pointer; list-style: none; font-size: .88rem; font-weight: 800; }
+    /* Recomendaciones */
+    .rec-tabs { display: flex; gap: 8px; margin-bottom: 20px; overflow-x: auto; scrollbar-width: none; }
+    .rec-tabs::-webkit-scrollbar { display: none; }
+    .rec-tab { display: inline-flex; align-items: center; gap: 8px; flex: 0 0 auto; min-height: 44px; padding: 0 17px; border: 1px solid var(--line); border-radius: 99px; color: #B4C3D8; background: #0B1220; cursor: pointer; font-size: .92rem; font-weight: 600; transition: color .2s, background .2s, border-color .2s; }
+    .rec-tab:hover { color: #fff; border-color: #35568A; }
+    .rec-tab[aria-pressed="true"] { border-color: transparent; color: #07101E; background: #fff; }
+    .rec-track, .customer-track { display: flex; gap: 18px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+    .rec-track::-webkit-scrollbar, .customer-track::-webkit-scrollbar { display: none; }
+    .rec-card { position: relative; flex: 0 0 calc((100% - 54px) / 4); display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 24px; background: #0A101B; scroll-snap-align: start; transition: border-color .3s; }
+    .rec-card:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+    .rec-poster { overflow: hidden; aspect-ratio: 2 / 3; background: #101929; }
+    .rec-poster img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+    .rec-card:hover .rec-poster img { transform: scale(1.045); }
+    .rec-platform { position: absolute; top: 13px; left: 13px; padding: 5px 11px; border-radius: 99px; color: #fff; background: #050912e6; font-size: .8rem; font-weight: 700; }
+    .rec-platform::before { display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: var(--platform, var(--blue)); content: ""; }
+    .rec-body { position: relative; display: flex; flex: 1; flex-direction: column; margin-top: -84px; padding: 84px 18px 18px; background: linear-gradient(transparent, #0A101B 80px); }
+    .rec-body h3 { margin: 0 0 5px; font: 700 1.16rem/1.2 var(--display); }
+    .rec-body p { margin-bottom: 16px; color: var(--muted); font-size: .9rem; line-height: 1.45; }
+    .rec-body .button { width: 100%; margin-top: auto; }
+    .carousel-controls { display: flex; gap: 8px; }
+    .carousel-control { width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 14px; color: #E3EAF3; background: #0D1524; cursor: pointer; transition: .2s; }
+    .carousel-control:hover { border-color: var(--accent); background: #16243B; }
+
+    .customer-card { flex: 0 0 calc((100% - 54px) / 4); overflow: hidden; border: 1px solid var(--line); border-radius: 24px; scroll-snap-align: start; }
+    .customer-card img { display: block; width: 100%; aspect-ratio: 1320/2346; object-fit: cover; background: #0B1017; }
+
+    .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .why-card .ic { width: 30px; height: 30px; margin-bottom: 14px; color: var(--accent); }
+    .why-card h3 { margin: 0 0 5px; font: 700 1.15rem var(--display); }
+    .why-card p { margin: 0; color: var(--muted); }
+    .support-banner { display: flex; justify-content: space-between; align-items: center; gap: 22px; margin-top: 34px; padding: 26px 30px; border: 1px solid #22375A; border-radius: 24px; background: linear-gradient(110deg, #13233F, #0B1220); }
+    .support-banner h3 { margin: 0 0 3px; font: 700 1.2rem var(--display); }
+    .support-banner p { margin: 0; color: var(--muted); }
+    .faq-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+    details { border: 1px solid var(--line); border-radius: 18px; background: #0B1220; transition: border-color .2s; }
+    details[open] { border-color: #35568A; }
+    summary { position: relative; padding: 18px 52px 18px 20px; cursor: pointer; list-style: none; font-weight: 600; }
     summary::-webkit-details-marker { display: none; }
-    summary::after { position: absolute; right: 18px; top: 50%; content: "+"; color: #94C2FF; font-size: 1.3rem; transform: translateY(-54%); }
-    details[open] summary::after { content: "−"; }
-    details p { margin: 0; padding: 0 18px 18px; color: var(--muted); font-size: .84rem; }
-    footer { margin-top: 34px; border-top: 1px solid #ffffff16; background: #060A10; }
-    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 22px; padding-block: 29px; }
-    .footer-copy { margin: 0; color: #95869a; font-size: .75rem; }
-    .footer-note { color: #A7B1BF; font-size: .77rem; text-decoration: none; }
-    .float-cart { position: fixed; right: 21px; bottom: 20px; z-index: 12; display: none; box-shadow: 0 12px 38px #0009; }
-    .cart-panel { position: fixed; z-index: 20; top: 88px; right: 22px; width: min(390px, calc(100vw - 28px)); max-height: min(680px, calc(100vh - 112px)); display: flex; flex-direction: column; padding: 20px; border: 1px solid #405B82; border-radius: 22px; background: linear-gradient(155deg, #141D29, #0A0F15 70%); box-shadow: 0 22px 70px #000a, 0 0 30px #4273B52b; transform: translateY(12px) scale(.97); transform-origin: top right; visibility: hidden; opacity: 0; transition: transform .22s ease, opacity .22s ease, visibility .22s; }
+    summary::after { position: absolute; right: 20px; top: 50%; content: "+"; color: var(--accent); font-size: 1.5rem; line-height: 1; transform: translateY(-50%); transition: transform .25s var(--ease); }
+    details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+    details p { margin: 0; padding: 0 20px 20px; color: var(--muted); }
+    footer { border-top: 1px solid var(--line); background: #03060C; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 22px; padding-block: 32px; }
+    .footer-copy { margin: 0; color: var(--soft); font-size: .88rem; }
+    .footer-note { display: inline-flex; align-items: center; gap: 8px; color: #B4C3D8; font-size: .92rem; text-decoration: none; }
+    .footer-note:hover { color: #fff; }
+
+    /* Carrito y avisos */
+    .float-cart { position: fixed; right: 16px; bottom: 16px; z-index: 12; display: none; box-shadow: 0 12px 38px #000b; }
+    .float-cart .cart-count { color: #07101E; background: #fff; }
+    .cart-panel { position: fixed; z-index: 20; top: 96px; right: max(24px, calc((100vw - var(--width)) / 2)); width: min(390px, calc(100vw - 28px)); max-height: min(680px, calc(100vh - 112px)); display: flex; flex-direction: column; padding: 22px; border: 1px solid #28405F; border-radius: 26px; background: #0B1220; box-shadow: 0 26px 80px #000c; transform: translateY(12px) scale(.97); transform-origin: top right; visibility: hidden; opacity: 0; transition: transform .25s var(--ease), opacity .2s ease, visibility .25s; }
     .cart-panel.open { transform: none; visibility: visible; opacity: 1; }
-    .cart-head { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding-bottom: 18px; border-bottom: 1px solid #ffffff18; }
-    .cart-head h2 { margin: 0; font: 800 1.35rem "Manrope", sans-serif; letter-spacing: -.04em; }
-    .close-cart { width: 39px; height: 39px; border: 1px solid #ffffff20; border-radius: 12px; color: white; background: #ffffff0a; cursor: pointer; font-size: 1rem; }
+    .cart-head { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+    .cart-head h2 { margin: 0; font: 700 1.4rem var(--display); }
+    .close-cart { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 13px; color: white; background: #111B2C; cursor: pointer; }
     .cart-list { flex: 1; overflow: auto; padding: 8px 0; }
     .cart-empty { padding: 30px 6px; color: var(--muted); text-align: center; }
-    .cart-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 14px 2px; border-bottom: 1px solid #ffffff12; }
-    .cart-row strong { display: block; font-size: .9rem; }
+    .cart-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 14px 2px; border-bottom: 1px solid var(--line); }
+    .cart-row strong { display: block; }
     .cart-row small { color: var(--muted); }
-    .remove-item { border: 0; color: #9CC0F4; background: transparent; cursor: pointer; font-size: .8rem; text-decoration: underline; }
-    .cart-summary { padding-top: 16px; border-top: 1px solid #ffffff20; }
-    .cart-total { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 15px; font-weight: 700; }
-    .cart-total strong { font: 800 1.65rem "Manrope", sans-serif; }
-    .cart-hint { margin: -3px 0 13px; color: #aab8c9; font-size: .75rem; line-height: 1.45; }
-    .cart-summary .button { width: 100%; margin-bottom: 9px; }
-    .clear-cart { width: 100%; padding: 9px; border: 0; color: #ad9db4; background: none; cursor: pointer; font-size: .8rem; }
-    .toast { position: fixed; z-index: 30; left: 50%; bottom: 24px; padding: 12px 18px; border: 1px solid #5A82BB; border-radius: 13px; color: #fff; background: #141F2D; box-shadow: 0 12px 35px #0009; opacity: 0; pointer-events: none; transform: translate(-50%, 15px); transition: .25s; }
+    .remove-item { min-height: 40px; border: 0; color: var(--sky); background: transparent; cursor: pointer; font-size: .88rem; text-decoration: underline; }
+    .cart-summary { padding-top: 16px; }
+    .cart-total { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; font-weight: 700; }
+    .cart-total strong { font: 800 1.7rem var(--display); }
+    .cart-hint { margin: 0 0 14px; color: var(--muted); font-size: .86rem; line-height: 1.45; }
+    .cart-summary .button { width: 100%; margin-bottom: 6px; }
+    .clear-cart { width: 100%; min-height: 42px; border: 0; color: var(--muted); background: none; cursor: pointer; font-size: .88rem; }
+    .toast { position: fixed; z-index: 90; left: 50%; bottom: 24px; padding: 13px 19px; border: 1px solid #35568A; border-radius: 15px; color: #fff; background: #111C2E; box-shadow: 0 12px 35px #000a; opacity: 0; pointer-events: none; transform: translate(-50%, 15px); transition: .25s var(--ease); }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
-    .customer-carousel { position: relative; }
-    .customer-track { display: flex; gap: 15px; overflow-x: auto; padding: 3px 2px 15px; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: #395c86 transparent; }
-    .customer-card { flex: 0 0 calc((100% - 30px)/3); min-width: 0; overflow: hidden; border: 1px solid #ffffff20; border-radius: 18px; background: linear-gradient(150deg, #141920, #0D1218 82%); box-shadow: 0 12px 32px #0003; scroll-snap-align: start; }
-    .customer-card img { display: block; width: 100%; aspect-ratio: 1320/2346; object-fit: contain; background: #0B1017; }
-    .carousel-controls { display: flex; gap: 8px; }
-    .carousel-control { width: 40px; height: 40px; border: 1px solid #40526C; border-radius: 12px; color: #E3EAF3; background: #111821; cursor: pointer; font-size: 1rem; transition: .2s; }
-    .carousel-control:hover { border-color: #60A0F7; color: white; background: #23416A; }
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-    [hidden] { display: none !important; }
+
+    /* Nieve */
     .snow-layer { position: fixed; z-index: 9; inset: 0; overflow: hidden; pointer-events: none; }
-    .snowflake { position: absolute; top: -20px; left: var(--left, 0); opacity: var(--flake-opacity, .6); animation: snow-fall var(--snow-duration, 14s) linear var(--snow-delay, 0s) infinite; will-change: transform; }
-    .snow-core { display: block; width: var(--flake-size, 3px); height: var(--flake-size, 3px); border-radius: 50%; background: radial-gradient(circle at 35% 35%, #FFFFFF, #DCEFFF 60%, #A9D2FF); box-shadow: 0 0 3px #CFE8FF99; animation: snow-sway var(--sway-duration, 3s) ease-in-out var(--sway-delay, 0s) infinite alternate; will-change: transform; }
-    @keyframes snow-fall { 0% { transform: translate3d(0, -10vh, 0) rotate(0deg); } 50% { transform: translate3d(calc(var(--drift, 30px) * .55), 50vh, 0) rotate(calc(var(--spin, 360deg) * .5)); } 100% { transform: translate3d(var(--drift, 30px), 112vh, 0) rotate(var(--spin, 360deg)); } }
-    @keyframes snow-sway { from { transform: translateX(-5px); } to { transform: translateX(5px); } }
-    body[data-theme="normal"] .hero::before { opacity: .12; }
-    body[data-theme="normal"] .hero-script { display: none; }
-    body[data-theme="halloween"] { --gold: #FF9A55; background: radial-gradient(ellipse at 18% 10%, #5C2B2355, transparent 34rem), radial-gradient(ellipse at 90% 30%, #38214255, transparent 38rem), var(--bg); }
-    body[data-theme="halloween"] .hero { border-color: #A6514B; background: radial-gradient(ellipse at 74% 6%, #67352F80, transparent 36%), linear-gradient(130deg, #21151Af5 0%, #15121Af5 57%, #241722f0 100%); }
-    body[data-theme="halloween"] .hero::before { filter: hue-rotate(125deg) saturate(1.25); }
-    body[data-theme="halloween"] .spotlight { border-color: #A65B4E; background: linear-gradient(145deg, #643C4A66, #271D2C 54%, #100E14b8); }
-    body[data-theme="halloween"] .spotlight-inner { background: radial-gradient(ellipse at 64% 30%, #75452F, transparent 36%), radial-gradient(ellipse at 28% 67%, #49263E, transparent 45%), linear-gradient(150deg, #261A20, #110F15 80%); }
-    body[data-theme="halloween"] .button { background: linear-gradient(115deg, #D77032, #AA4B2E 55%, #763451); box-shadow: 0 9px 30px #C456354a; }
-    body[data-theme="halloween"] .button-light { color: #24151C; background: #FFF5EC; }
-    body[data-theme="halloween"] .button-ghost, body[data-theme="halloween"] .outline-order { border-color: #9D5A5B; background: #342231; }
-    body[data-theme="halloween"] .category-rail a:first-child, body[data-theme="halloween"] .category-rail a:hover { background: linear-gradient(115deg, #D77032, #763451); }
-    body[data-theme="halloween"] .product-card.combo-card { border-color: #804553; background: radial-gradient(ellipse at 100% 0%, #65324A38, transparent 45%), linear-gradient(150deg, #201923, #100F15 82%); }
-    body[data-theme="halloween"] .cart-count { background: linear-gradient(115deg, #D77032, #763451); }
-    body[data-theme="halloween"] .tag { border-color: #CB845032; color: #FFD4B6; background: #A94F301c; }
-    body[data-theme="halloween"] .why-icon { border-color: #B5634A46; color: #FFC19D; background: #A94C3029; }
-    body[data-theme="halloween"] .support-banner { border-color: #794B5D; background: linear-gradient(110deg, #2C1E2A, #211823 68%, #17121A); }
-    .spotlight-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .48; }
-    .spotlight.has-photo .spotlight-inner::before { display: none; }
-    .spotlight-empty { position: relative; z-index: 1; display: grid; flex: 1; place-items: center; align-content: center; padding: 34px 5px; text-align: center; }
-    .spotlight-empty .spotlight-empty-icon { display: grid; width: 72px; height: 72px; place-items: center; margin-bottom: 19px; border: 1px solid #ffffff30; border-radius: 23px; color: #D7E8FF; background: #ffffff10; font-size: 2rem; }
-    .spotlight-empty p { max-width: 260px; margin: 0; color: #D1D9E5; }
-    @keyframes decor-swing { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
+    .snowflake { position: absolute; top: -20px; opacity: var(--flake-opacity, .6); animation: snow-fall var(--snow-duration, 14s) linear var(--snow-delay, 0s) infinite; will-change: transform; }
+    .snow-core { display: block; width: var(--flake-size, 3px); height: var(--flake-size, 3px); border-radius: 50%; background: #EAF5FF; }
+    @keyframes snow-fall { from { transform: translate3d(0, -5vh, 0); } to { transform: translate3d(var(--drift, 30px), 108vh, 0); } }
 
-    body[data-theme="christmas"] {
-      --gold: #FFD98A;
-      background:
-        radial-gradient(ellipse at 14% 8%, #A9D8FF26, transparent 32rem),
-        radial-gradient(ellipse at 88% 12%, #FFE3A01f, transparent 28rem),
-        radial-gradient(ellipse at 50% 100%, #DDF1FF16, transparent 42rem),
-        linear-gradient(180deg, #071019, #08111B 55%, #0A1320);
-    }
-    body[data-theme="christmas"]::before {
-      opacity: .58;
-      background-image:
-        radial-gradient(1.7px 1.7px at 15% 24%, #fff 99%, transparent),
-        radial-gradient(1.2px 1.2px at 78% 16%, #D7ECFF 99%, transparent),
-        radial-gradient(1.5px 1.5px at 35% 72%, #fff 99%, transparent),
-        radial-gradient(1.2px 1.2px at 90% 63%, #FFE7B5 99%, transparent),
-        radial-gradient(1px 1px at 61% 44%, #fff 99%, transparent),
-        radial-gradient(1.3px 1.3px at 8% 88%, #D7ECFF 99%, transparent);
-      background-size: 280px 260px, 360px 320px, 420px 380px, 330px 290px, 500px 420px, 390px 340px;
-      animation: background-snow 38s linear infinite;
-    }
-    @keyframes background-snow { from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; } to { background-position: 46px 190px, -34px 160px, 28px 140px, -24px 200px, 38px 120px, -32px 170px; } }
-    body[data-theme="christmas"] .site-header { border-bottom-color: #FFE6A044; background: #081321f0; }
-    body[data-theme="christmas"] .site-header::after {
-      position: absolute; left: 0; right: 0; bottom: -6px; height: 13px; content: ""; pointer-events: none;
-      background:
-        radial-gradient(circle at 6px 3px, #FFE7A8 0 2.7px, transparent 3.6px) 0 0 / 28px 13px repeat-x,
-        radial-gradient(circle at 20px 3px, #FF7B7B 0 2.5px, transparent 3.4px) 0 0 / 28px 13px repeat-x,
-        radial-gradient(circle at 6px 3px, #7EE0A0 0 1.9px, transparent 2.7px) 14px 0 / 56px 13px repeat-x;
-      filter: drop-shadow(0 0 5px #FFD98A) drop-shadow(0 0 10px #FFB75C88);
-      animation: xmas-lights 1.9s ease-in-out infinite alternate;
-    }
-    @keyframes xmas-lights { from { opacity: .7; filter: drop-shadow(0 0 4px #FFD98A) drop-shadow(0 0 8px #FFB75C66); } to { opacity: 1; filter: drop-shadow(0 0 7px #FFF0C4) drop-shadow(0 0 16px #FFB75Ccc); } }
-    body[data-theme="christmas"] .hero {
-      border-color: #A6CDF288;
-      background:
-        radial-gradient(ellipse at 78% 4%, #FFE7B03d, transparent 30%),
-        radial-gradient(ellipse at 18% 88%, #BFE3FF30, transparent 45%),
-        linear-gradient(130deg, #132235f5 0%, #0B1626f5 57%, #112338f0 100%);
-    }
-    body[data-theme="christmas"] .hero::before { opacity: 1; animation: xmas-lights 2.1s ease-in-out infinite alternate; }
-    body[data-theme="christmas"] .hero::after {
-      opacity: .7; height: 210px;
-      background:
-        linear-gradient(150deg, transparent 49%, #7CA9D5 50% 53%, transparent 54%) 0 0 / 110px 150px repeat-x,
-        linear-gradient(150deg, transparent 49%, #D8ECFF 50% 53%, transparent 54%) 40px 20px / 140px 160px repeat-x;
-      mask-image: linear-gradient(0deg, black, transparent);
-    }
-    body[data-theme="christmas"] .spotlight { border-color: #A6CDF2a6; background: linear-gradient(145deg, #6DA3E266, #1B33524a 54%, #08101cb8); box-shadow: 0 22px 65px #0009, 0 0 55px #FFE6A033; }
-    body[data-theme="christmas"] .spotlight::after { position: absolute; top: -20px; right: 16px; z-index: 3; content: "🎅"; font-size: 2.2rem; filter: drop-shadow(0 6px 12px #0008); animation: decor-swing 3.2s ease-in-out infinite; transform-origin: 50% 10%; pointer-events: none; }
-    body[data-theme="christmas"] .button { background: linear-gradient(115deg, #F06565, #D24757 52%, #B9374F); box-shadow: 0 9px 30px #C0394B5c; }
-    body[data-theme="christmas"] .button-light { color: #2A1620; background: #FFF7E8; }
-    body[data-theme="christmas"] .cart-count { background: linear-gradient(115deg, #F06565, #B9374F); }
-    body[data-theme="christmas"] .category-rail a:first-child, body[data-theme="christmas"] .category-rail a:hover { background: linear-gradient(115deg, #E25555, #B9374F); border-color: #FFD98A55; box-shadow: 0 7px 22px #C0394B40; }
-    body[data-theme="christmas"] .tag { border-color: #FFE2A044; color: #FFEFC7; background: #B8862B26; }
-    body[data-theme="christmas"] .why-icon { border-color: #FFE2A046; color: #FFE7B5; background: #B8862B26; }
-    body[data-theme="christmas"] .support-banner { border-color: #C99A5C66; background: linear-gradient(110deg, #1F2A3A, #162130 68%, #121A27); }
-    body[data-theme="christmas"] .section-title .section-icon { filter: drop-shadow(0 0 10px #FFE4A0aa); }
-    body[data-theme="christmas"] .product-card.combo-card { border-color: #FFD98A44; background: radial-gradient(ellipse at 100% 0%, #C0394B2e, transparent 45%), linear-gradient(150deg, #182333, #0D1520 82%); }
-    body[data-theme="christmas"] .brand-name span { color: #FF9A9A; }
+    /* Entradas suaves: solo se activan si el script corre */
+    .reveal { opacity: 0; transform: translateY(26px); }
+    .reveal.in { opacity: 1; transform: none; transition: opacity .6s ease var(--d, 0ms), transform .7s var(--ease) var(--d, 0ms); }
+    body.booting .hero-copy > *, body.booting .spotlight { opacity: 0; transform: translateY(24px); }
+    .hero-copy > *, .spotlight { transition: opacity .6s ease, transform .8s var(--ease); }
+    .hero-copy > :nth-child(2) { transition-delay: .06s; } .hero-copy > :nth-child(3) { transition-delay: .12s; } .hero-copy > :nth-child(4) { transition-delay: .18s; } .hero-copy > :nth-child(n+5) { transition-delay: .24s; } .spotlight { transition-delay: .16s; }
 
-    /* Halloween */
-    body[data-theme="halloween"] {
-      background:
-        radial-gradient(ellipse at 18% 10%, #5C2B2355, transparent 34rem),
-        radial-gradient(ellipse at 90% 30%, #38214255, transparent 38rem),
-        radial-gradient(ellipse at 50% 100%, #341A2B66, transparent 42rem),
-        var(--bg);
-    }
-    body[data-theme="halloween"]::before {
-      opacity: .5;
-      background-image:
-        radial-gradient(1.5px 1.5px at 15% 24%, #FFB066 99%, transparent),
-        radial-gradient(1.1px 1.1px at 78% 16%, #FF8A3D 99%, transparent),
-        radial-gradient(1.6px 1.6px at 35% 72%, #FFD08A 99%, transparent),
-        radial-gradient(1.2px 1.2px at 90% 63%, #D18CFF 99%, transparent),
-        radial-gradient(1px 1px at 61% 44%, #FF8A3D 99%, transparent),
-        radial-gradient(1.3px 1.3px at 8% 88%, #FFB066 99%, transparent);
-      animation: ember-drift 34s linear infinite;
-    }
-    @keyframes ember-drift { from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; } to { background-position: 34px -150px, -26px -120px, 22px -170px, -18px -130px, 28px -110px, -22px -160px; } }
-    body[data-theme="halloween"] .site-header { border-bottom-color: #B85A3a9; background: #0D0B12f2; }
-    body[data-theme="halloween"] .site-header::after {
-      position: absolute; left: 0; right: 0; bottom: -2px; height: 3px; content: ""; pointer-events: none;
-      background: linear-gradient(90deg, transparent, #FF8A3D, #C23B57, #FF8A3D, transparent);
-      box-shadow: 0 0 14px #FF7A1Acc;
-      animation: hw-flicker 2.6s ease-in-out infinite alternate;
-    }
-    @keyframes hw-flicker { 0% { opacity: .5; } 35% { opacity: .95; } 60% { opacity: .64; } 100% { opacity: 1; } }
-    body[data-theme="halloween"] .hero {
-      border-color: #A6514B;
-      background:
-        radial-gradient(circle at 82% 20%, #FFB35A4d 0 5.5rem, #FF9A3D1f 5.6rem 9rem, transparent 9.2rem),
-        radial-gradient(ellipse at 74% 6%, #67352F80, transparent 36%),
-        linear-gradient(130deg, #21151Af5 0%, #15121Af5 57%, #241722f0 100%);
-    }
-    body[data-theme="halloween"] .hero::before { filter: hue-rotate(125deg) saturate(1.25); }
-    body[data-theme="halloween"] .hero::after {
-      height: 230px; opacity: .55;
-      background:
-        radial-gradient(ellipse at 20% 100%, #FF7A1A33, transparent 55%),
-        radial-gradient(ellipse at 70% 100%, #9B4DFF22, transparent 55%),
-        linear-gradient(150deg, transparent 49%, #4A2A3F 50% 53%, transparent 54%) 0 0 / 120px 150px repeat-x;
-      mask-image: linear-gradient(0deg, black, transparent);
-      animation: hw-fog 9s ease-in-out infinite alternate;
-    }
-    @keyframes hw-fog { from { transform: translateX(-10px); opacity: .42; } to { transform: translateX(10px); opacity: .66; } }
-    body[data-theme="halloween"] .spotlight { border-color: #A65B4E; background: linear-gradient(145deg, #643C4A66, #271D2C 54%, #100E14b8); }
-    body[data-theme="halloween"] .spotlight::after { position: absolute; top: -8px; left: 26px; z-index: 3; content: "🕷️"; font-size: 1.6rem; filter: drop-shadow(0 0 8px #FF8A3Daa); animation: spider-drop 4s ease-in-out infinite; transform-origin: 50% 0; pointer-events: none; }
-    @keyframes spider-drop { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(22px) rotate(5deg); } }
-    body[data-theme="halloween"] .spotlight-inner { background: radial-gradient(ellipse at 64% 30%, #75452F, transparent 36%), radial-gradient(ellipse at 28% 67%, #49263E, transparent 45%), linear-gradient(150deg, #261A20, #110F15 80%); }
     /* Acceso de administración */
     .admin-overlay { position: fixed; z-index: 60; inset: 0; display: grid; place-items: center; padding: 18px; background: #05080dcc; backdrop-filter: blur(13px); }
     .admin-gate-dialog { position: relative; width: min(440px, 100%); max-height: min(94dvh, 720px); overflow-y: auto; padding: 30px; border: 1px solid #45668F; border-radius: 26px; background: linear-gradient(155deg, #172333, #0C1118 72%); box-shadow: 0 25px 100px #000b, inset 0 1px #ffffff10; }
     .gate-close { position: absolute; top: 14px; right: 14px; }
     .gate-brand { display: flex; align-items: center; gap: 13px; margin-bottom: 20px; padding-right: 42px; }
     .gate-brand img { width: 50px; height: 50px; flex: 0 0 auto; border: 1px solid #87B9FF88; border-radius: 14px; object-fit: cover; }
-    .gate-brand h2 { margin: 0; font: 800 1.38rem/1.15 "Manrope", sans-serif; letter-spacing: -.045em; }
+    .gate-brand h2 { margin: 0; font: 800 1.38rem/1.15 var(--display); letter-spacing: -.045em; }
     .gate-brand p { margin: 4px 0 0; color: var(--muted); font-size: .76rem; }
     .gate-copy { margin: 0; color: #C9D5E5; font-size: .86rem; line-height: 1.55; }
     .admin-head { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin-bottom: 22px; }
-    .admin-head h2 { margin: 0; font: 800 1.55rem/1.2 "Manrope", sans-serif; letter-spacing: -.04em; }
+    .admin-head h2 { margin: 0; font: 800 1.55rem/1.2 var(--display); letter-spacing: -.04em; }
     .admin-head p { margin: 5px 0 0; color: var(--muted); font-size: .83rem; }
     .admin-close { flex: 0 0 auto; width: 39px; height: 39px; display: grid; place-items: center; padding: 0; border: 1px solid #ffffff22; border-radius: 12px; color: white; background: #ffffff0a; cursor: pointer; font-size: .95rem; transition: .2s; }
     .admin-close:hover { border-color: #78AEF4; background: #1A2A3F; }
@@ -379,7 +322,7 @@
     .admin-topbar { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 12px clamp(16px, 3vw, 28px); border-bottom: 1px solid #ffffff16; background: #0B121Bf2; }
     .admin-topbar-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .admin-topbar-brand .brand-logo { width: 44px; height: 44px; border-radius: 12px; }
-    .admin-topbar-brand strong { display: block; font: 800 1.02rem/1.2 "Manrope", sans-serif; letter-spacing: -.03em; }
+    .admin-topbar-brand strong { display: block; font: 800 1.02rem/1.2 var(--display); letter-spacing: -.03em; }
     .admin-topbar-brand span { display: block; margin-top: 3px; color: var(--muted); font-size: .72rem; }
     .admin-topbar-actions { display: flex; align-items: center; gap: 9px; }
     .admin-layout { flex: 1; min-height: 0; display: grid; grid-template-columns: 236px minmax(0, 1fr); }
@@ -394,7 +337,7 @@
     .admin-sidebar-foot p { margin: 0; color: var(--muted); font-size: .73rem; line-height: 1.5; }
     .admin-main { min-width: 0; overflow-y: auto; padding: 28px clamp(16px, 3vw, 38px) 80px; }
     .admin-main-inner { width: min(1120px, 100%); margin-inline: auto; }
-    .admin-panel h3 { margin: 0 0 8px; font: 800 1.5rem/1.2 "Manrope", sans-serif; letter-spacing: -.04em; }
+    .admin-panel h3 { margin: 0 0 8px; font: 800 1.5rem/1.2 var(--display); letter-spacing: -.04em; }
     .admin-panel-intro { margin: 0 0 20px; color: var(--muted); font-size: .88rem; }
     .admin-page-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
     .admin-page-head h3 { margin-bottom: 6px; }
@@ -402,7 +345,7 @@
     .admin-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
     .admin-stat { padding: 15px 18px; border: 1px solid #ffffff17; border-radius: 16px; background: linear-gradient(145deg, #111A26, #0B1119); }
     .admin-stat span { display: block; color: var(--muted); font-size: .74rem; font-weight: 700; letter-spacing: .03em; }
-    .admin-stat strong { display: block; margin-top: 6px; font: 800 1.7rem/1 "Manrope", sans-serif; letter-spacing: -.05em; }
+    .admin-stat strong { display: block; margin-top: 6px; font: 800 1.7rem/1 var(--display); letter-spacing: -.05em; }
     .admin-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
     .admin-search { flex: 1 1 220px; max-width: 340px; min-height: 42px; }
     .admin-filter { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid #27394F; border-radius: 13px; background: #0B1119; }
@@ -422,7 +365,7 @@
     .admin-type-badge { padding: 3px 8px; border: 1px solid #5D8FD733; border-radius: 99px; color: #BFD9FF; background: #2D5B9E2b; font-size: .64rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
     .admin-type-badge.combo { border-color: #D4A25244; color: #FFE0A8; background: #8A5B1F2b; }
     .admin-product-meta { text-align: right; }
-    .admin-product-meta strong { display: block; font: 800 1.02rem/1.2 "Manrope", sans-serif; }
+    .admin-product-meta strong { display: block; font: 800 1.02rem/1.2 var(--display); }
     .admin-product-meta small { display: block; margin-top: 4px; color: #93A2B8; font-size: .7rem; }
     .admin-row-actions { display: flex; justify-content: flex-end; gap: 7px; }
     .admin-edit, .admin-delete { padding: 8px 11px; border-radius: 10px; cursor: pointer; font-size: .74rem; font-weight: 700; transition: .18s; }
@@ -432,7 +375,7 @@
     .admin-delete:hover { border-color: #B5687A; background: #35202C; }
     .admin-edit:disabled, .admin-delete:disabled { opacity: .55; cursor: wait; }
     .admin-empty { display: grid; justify-items: center; gap: 10px; padding: 42px 20px; border: 1px dashed #3E5470; border-radius: 16px; color: var(--muted); background: #0B1119aa; text-align: center; }
-    .admin-empty strong { color: #E7EEF8; font: 800 1rem "Manrope", sans-serif; }
+    .admin-empty strong { color: #E7EEF8; font: 800 1rem var(--display); }
     .admin-empty p { max-width: 390px; margin: 0; font-size: .82rem; }
     .admin-preview { padding: 20px; border: 1px solid #ffffff1b; border-radius: 16px; background: #0A1018; }
     .admin-preview h4 { margin: 0 0 15px; color: #CAD9EC; font-size: .82rem; }
@@ -441,7 +384,7 @@
     .theme-choice { min-height: 150px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding: 17px; border: 1px solid #35485F; border-radius: 16px; color: white; background: #101925; cursor: pointer; text-align: left; transition: .18s; }
     .theme-choice:hover { border-color: #5E87BC; }
     .theme-choice[aria-pressed="true"] { border-color: #80B7FF; box-shadow: inset 0 0 0 1px #80B7FF, 0 8px 25px #3473C62b; }
-    .theme-choice strong { font: 800 1rem "Manrope", sans-serif; }
+    .theme-choice strong { font: 800 1rem var(--display); }
     .theme-choice span { color: #B7C5D7; font-size: .76rem; }
     .theme-choice-icon { font-size: 1.55rem !important; }
     .image-preview { display: flex; align-items: center; gap: 13px; padding: 10px; border: 1px solid #ffffff20; border-radius: 13px; background: #0B1119; }
@@ -451,52 +394,64 @@
     .admin-editor-overlay { position: fixed; z-index: 70; inset: 0; display: flex; justify-content: flex-end; background: #03060bcc; backdrop-filter: blur(6px); }
     .admin-editor { display: flex; flex-direction: column; width: min(570px, 100%); height: 100vh; height: 100dvh; overflow-y: auto; padding: 24px clamp(18px, 3vw, 28px) 28px; border-left: 1px solid #35547B; background: linear-gradient(160deg, #131E2C, #0A1017 75%); box-shadow: -24px 0 70px #000a; }
     .admin-editor-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
-    .admin-editor-head h2 { margin: 0 0 5px; font: 800 1.35rem/1.2 "Manrope", sans-serif; letter-spacing: -.04em; }
+    .admin-editor-head h2 { margin: 0 0 5px; font: 800 1.35rem/1.2 var(--display); letter-spacing: -.04em; }
     .admin-editor-foot { display: flex; gap: 10px; margin-top: 6px; }
     .admin-editor-foot .button { flex: 1 1 auto; }
     .admin-form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+    .admin-app .tag { align-self: auto; }
+    .theme-choice-icon .ic { width: 28px; height: 28px; color: var(--sky); }
 
     @media (max-width: 1000px) {
-      .hero { grid-template-columns: minmax(0, 1fr) minmax(290px, .8fr); gap: 34px; padding: 46px; }
-      .spotlight-inner { min-height: 390px; }
+      .hero { gap: 34px; padding-inline: 38px; }
+      .spotlight-inner { min-height: 440px; }
       .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .rec-card, .customer-card { flex-basis: calc((100% - 36px) / 3); }
+      .social-links { border-left: 0; }
     }
     @media (max-width: 760px) {
-      .wrap { width: min(var(--width), calc(100% - 34px)); }
-      .header-inner { min-height: 67px; }
-      .main-nav { display: flex; gap: 8px; }
-      .main-nav > a { display: none; }
-      .hero { grid-template-columns: 1fr; min-height: auto; gap: 35px; margin-top: 17px; padding: 37px 27px 30px; border-radius: 25px; }
-      .hero-script { margin-top: 20px; }
-      h1 { font-size: clamp(2.7rem, 12vw, 4.4rem); }
-      .spotlight { justify-self: center; width: min(100%, 430px); transform: none; }
-      .spotlight-inner { min-height: 370px; }
-      .spotlight-inner::before { right: 0; }
-      .category-rail { margin: 20px 0 38px; }
-      .section { padding-bottom: 36px; }
+      html { scroll-padding-top: 154px; }
+      .wrap { width: calc(100% - 28px); }
+      .site-header { top: 12px; margin-top: 12px; }
+      .header-inner { height: 62px; gap: 10px; padding: 0 9px 0 14px; border-radius: 19px; }
+      .site-header .logo { --logo: 76px; }
+      .ticker { margin-top: 12px; }
+      .hero { grid-template-columns: minmax(0, 1fr); gap: 38px; margin-top: 10px; padding: 34px 22px 30px; border-radius: 27px; }
+      body[data-theme="christmas"] .hero { padding-top: 62px; padding-bottom: 70px; }
+      body[data-theme="halloween"] .hero { padding-bottom: 76px; }
+      h1 { font-size: clamp(2.5rem, 11.5vw, 3.6rem); }
+      .hero-actions .button { flex: 1 1 auto; padding-inline: 16px; }
+      .spotlight { justify-self: center; width: min(100%, 400px); }
+      .spotlight-inner { min-height: 420px; padding: 20px; }
+      .scene { height: 130px; }
+      .moon { top: 26px; left: auto; right: 24px; width: 84px; }
+      .bats { top: 30px; left: auto; right: 60px; width: 150px; }
+      .web { width: 120px; }
+      .rail-shell { top: 82px; margin: 18px 0 34px; }
+      .category-rail { border-radius: 18px; padding: 6px; }
+      .category-rail a { padding: 0 14px; font-size: .88rem; }
+      .section { padding-bottom: 54px; }
+      .section-heading { align-items: center; margin-bottom: 18px; }
+      .section-count { display: none; }
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
-      .product-card { min-height: 0; padding: 13px; border-radius: 17px; }
-      .card-photo { width: calc(100% + 26px); height: auto; aspect-ratio: 16 / 10; margin: -13px -13px 11px; object-position: center; }
-      .card-top { min-height: 0; gap: 7px; align-items: center; }
-      .service-icon { width: 36px; height: 36px; border-radius: 11px; font-size: .82rem; }
-      .combo-icons .service-icon { width: 31px; height: 31px; border-radius: 9px; font-size: .64rem; }
-      .tag { padding: 3px 7px; font-size: .55rem; letter-spacing: .04em; }
-      .product-card h3 { min-height: 2.5em; margin: 9px 0 5px; font-size: .92rem; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-      .product-card p { min-height: 2.8em; margin-bottom: 9px; font-size: .72rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-      .card-divider { margin-bottom: 8px; }
-      .card-price-row { gap: 4px; margin-bottom: 9px; }
-      .card-price { font-size: 1.15rem; }
-      .price-period { font-size: .6rem; }
-      .product-card .button { min-height: 38px; padding: 0 8px; border-radius: 11px; gap: 4px; font-size: .72rem; white-space: nowrap; }
-      .product-card .button span[aria-hidden="true"] { display: none; }
-      .section-heading { align-items: flex-start; flex-direction: column; gap: 14px; }
-      .heading-line { display: none; }
-      .why-grid { grid-template-columns: 1fr; }
+      .product-card { padding: 13px; border-radius: 20px; }
+      .card-photo { width: calc(100% + 26px); margin: -13px -13px 13px; }
+      .service-icon { width: 44px; height: 44px; margin-bottom: 11px; border-radius: 13px; font-size: 1.1rem; }
+      .tag { font-size: .72rem; }
+      .product-card h3 { margin: 9px 0 4px; font-size: 1rem; }
+      .product-card p { margin-bottom: 12px; font-size: .84rem; line-height: 1.4; }
+      .card-price { margin-bottom: 11px; padding-top: 11px; font-size: 1.3rem; }
+      .product-card .button { padding: 0 8px; font-size: .86rem; }
+      .rec-track, .customer-track { gap: 12px; margin-inline: -14px; padding-inline: 14px; scroll-padding-inline: 14px; }
+      .rec-card { flex-basis: 62%; }
+      .customer-card { flex-basis: 70%; }
+      .rec-tabs { margin-inline: -14px; padding-inline: 14px; }
+      .carousel-control { width: 44px; height: 44px; }
+      .why-grid { grid-template-columns: 1fr; gap: 24px; }
       .faq-list { grid-template-columns: 1fr; }
-      .footer-inner { align-items: flex-start; flex-direction: column; }
-      .cart-panel { top: auto; right: 13px; bottom: 78px; max-height: min(72vh, 620px); transform-origin: bottom right; }
-      .customer-card { flex-basis: 86%; }
-      .float-cart { display: inline-flex; }
+      .support-banner { align-items: stretch; flex-direction: column; padding: 22px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; padding-bottom: 92px; }
+      .cart-panel { top: auto; right: 14px; bottom: 80px; max-height: min(72vh, 620px); transform-origin: bottom right; }
+      .float-cart.has-items { display: inline-flex; }
       .toast { bottom: 83px; width: max-content; max-width: calc(100% - 40px); text-align: center; }
       .admin-overlay { padding: 10px; }
       .admin-gate-dialog { padding: 24px 20px; border-radius: 22px; }
@@ -523,26 +478,13 @@
       .admin-row-actions { grid-column: 2; justify-content: flex-start; }
       .admin-split { grid-template-columns: 1fr; }
     }
+    @media (max-width: 380px) {
+      .social-links { gap: 0; padding-left: 0; }
+      .cart-trigger { padding: 0 11px; }
+      .grid { gap: 9px; }
+      .product-card .button { font-size: .8rem; }
+    }
     @media (max-width: 440px) {
-      .wrap { width: calc(100% - 26px); }
-      .brand-name { font-size: 1.25rem; }
-      .cart-trigger { padding: 9px 11px; font-size: .82rem; }
-      .hero { padding-inline: 20px; }
-      .hero-actions .button { flex: 1 1 auto; padding-inline: 15px; }
-      .benefit { padding: 8px 10px; font-size: .71rem; }
-      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-      .product-card { padding: 10px; border-radius: 15px; }
-      .card-photo { width: calc(100% + 20px); margin: -10px -10px 9px; }
-      .service-icon { width: 32px; height: 32px; border-radius: 10px; font-size: .74rem; }
-      .tag { padding: 3px 6px; font-size: .5rem; }
-      .product-card h3 { margin: 8px 0 4px; font-size: .82rem; }
-      .product-card p { min-height: 2.8em; margin-bottom: 8px; font-size: .67rem; }
-      .card-price-row { margin-bottom: 8px; }
-      .card-price { font-size: 1.02rem; }
-      .price-period { font-size: .54rem; }
-      .product-card .button { min-height: 36px; padding: 0 6px; border-radius: 10px; font-size: .64rem; }
-      .support-banner { align-items: flex-start; flex-direction: column; }
-      .support-banner .button { width: 100%; }
       .theme-options { grid-template-columns: 1fr; }
       .theme-choice { min-height: 106px; }
       .admin-form-row { grid-template-columns: 1fr; }
@@ -555,50 +497,92 @@
       .admin-stat span { font-size: .66rem; }
       .admin-stat strong { font-size: 1.2rem; }
     }
-    @media (max-width: 360px) {
-      .header-inner { gap: 8px; }
-      .header-inner .brand-logo { width: 44px; height: 44px; border-radius: 12px; }
-      .social-links { gap: 6px; }
-      .social-link { width: 34px; height: 34px; border-radius: 10px; }
-      .social-link svg { width: 18px; height: 18px; }
-      .cart-trigger { gap: 6px; padding: 8px 9px; font-size: .76rem; }
-      .cart-count { min-width: 21px; height: 21px; }
-    }
+    /* Con movimiento reducido se quitan los desplazamientos; la decoración suave se mantiene */
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-      .snowflake, .snow-core,
-      body[data-theme="christmas"]::before,
-      body[data-theme="christmas"] .site-header::after,
-      body[data-theme="christmas"] .hero::before,
-      body[data-theme="christmas"] .spotlight::after,
-      body[data-theme="halloween"] .site-header::after,
-      body[data-theme="halloween"] .hero::after,
-      body[data-theme="halloween"] .spotlight::after { animation-iteration-count: infinite !important; }
-      .snowflake { animation-duration: var(--snow-duration, 14s) !important; }
-      .snow-core { animation-duration: var(--sway-duration, 3s) !important; }
-      body[data-theme="christmas"]::before { animation-duration: 38s !important; }
-      body[data-theme="christmas"] .site-header::after, body[data-theme="christmas"] .hero::before { animation-duration: 1.9s !important; }
-      body[data-theme="christmas"] .spotlight::after { animation-duration: 3.2s !important; }
-      body[data-theme="halloween"] .site-header::after { animation-duration: 2.6s !important; }
-      body[data-theme="halloween"] .hero::after { animation-duration: 9s !important; }
-      body[data-theme="halloween"] .spotlight::after { animation-duration: 4s !important; }
+      html { scroll-behavior: auto; }
+      .ticker-track, .bats g, .spotlight-spider, .loader-word .hat { animation: none; }
+      .hero-copy > *, .spotlight, .product-card, .rec-poster img, .button, .loader-word { transition: none; }
     }
   </style>
 </head>
-<body>
-  <div class="snow-layer" id="snowLayer" aria-hidden="true" hidden></div>
-  <div class="ticker" aria-label="Beneficios Colflix">
-    <div class="ticker-track" aria-hidden="true">
-      <div class="ticker-copy"><span>🛡️ Garantía y soporte</span><span>💳 Diferentes medios de pago</span><span>⚡ Activación rápida</span><span>🎬 Combos para tu plan favorito</span><span>✨ Disfruta más, a tu manera</span></div>
-      <div class="ticker-copy"><span>🛡️ Garantía y soporte</span><span>💳 Diferentes medios de pago</span><span>⚡ Activación rápida</span><span>🎬 Combos para tu plan favorito</span><span>✨ Disfruta más, a tu manera</span></div>
+<body data-theme="christmas" class="booting">
+  <script>
+    /* Recuerda el último modo para que la carga ya salga con el gorro correcto */
+    try { const saved = localStorage.getItem("colflix-theme"); if (["christmas", "normal", "halloween"].includes(saved)) document.body.dataset.theme = saved; } catch {}
+    /* Si algo falla más abajo, la portada aparece igual */
+    setTimeout(() => document.body.classList.remove("booting"), 7000);
+  </script>
+  <!-- Iconos: Lucide (licencia ISC) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></symbol>
+      <symbol id="i-credit-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2" /><line x1="2" x2="22" y1="10" y2="10" /><path d="M6 14h2" /></symbol>
+      <symbol id="i-zap" viewBox="0 0 24 24"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></symbol>
+      <symbol id="i-clapperboard" viewBox="0 0 24 24"><path d="m12.296 3.464 3.02 3.956" /><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" /><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="m6.18 5.276 3.1 3.899" /></symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /><path d="M20 2v4" /><path d="M22 4h-4" /><circle cx="4" cy="20" r="2" /></symbol>
+      <symbol id="i-shopping-cart" viewBox="0 0 24 24"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" /><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" /><circle cx="18" cy="20" r="2" /><circle cx="8" cy="20" r="2" /></symbol>
+      <symbol id="i-gift" viewBox="0 0 24 24"><path d="M12 7v14" /><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" /><rect x="3" y="7" width="18" height="4" rx="1" /></symbol>
+      <symbol id="i-tv" viewBox="0 0 24 24"><path d="m17 2-5 5-5-5" /><rect width="20" height="15" x="2" y="7" rx="2" /></symbol>
+      <symbol id="i-popcorn" viewBox="0 0 24 24"><path d="M18 8a2 2 0 0 0 0-4 2 2 0 0 0-4 0 2 2 0 0 0-4 0 2 2 0 0 0-4 0 2 2 0 0 0 0 4" /><path d="M10 22 9 8" /><path d="m14 22 1-14" /><path d="M20 8c.5 0 .9.4.8 1l-2.6 12c-.1.5-.7 1-1.2 1H7c-.6 0-1.1-.4-1.2-1L3.2 9c-.1-.6.3-1 .8-1Z" /></symbol>
+      <symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol>
+      <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" /></symbol>
+      <symbol id="i-snowflake" viewBox="0 0 24 24"><path d="m10 20-1.25-2.5L6 18" /><path d="M10 4 8.75 6.5 6 6" /><path d="m14 20 1.25-2.5L18 18" /><path d="m14 4 1.25 2.5L18 6" /><path d="m17 21-3-6h-4" /><path d="m17 3-3 6 1.5 3" /><path d="M2 12h6.5L10 9" /><path d="m20 10-1.5 2 1.5 2" /><path d="M22 12h-6.5L14 15" /><path d="m4 10 1.5 2L4 14" /><path d="m7 21 3-6-1.5-3" /><path d="m7 3 3 6h4" /></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /><path d="M4 22h16" /><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol>
+      <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" /></symbol>
+      <symbol id="i-circle-question-mark" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /><path d="M12 17h.01" /></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="M12 5v14" /></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></symbol>
+      <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /><circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /><circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /><circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /></symbol>
+      <symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></symbol>
+      <symbol id="i-shopping-bag" viewBox="0 0 24 24"><path d="M16 10a4 4 0 0 1-8 0" /><path d="M3.103 6.034h17.794" /><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" /></symbol>
+      <symbol id="hat-santa" viewBox="0 0 200 150">
+        <path d="M22 116C28 60 62 12 108 8c36-3 62 22 72 64 2 9-8 13-14 7-10-11-20-17-31-17 14 16 24 34 29 54Z" fill="#E3263B"/>
+        <path d="M108 8c36-3 62 22 72 64 2 9-8 13-14 7-10-11-20-17-31-17-10-20-22-38-43-52 5-1 10-2 16-2Z" fill="#B3142B"/>
+        <path d="M44 92C52 62 68 38 92 24" fill="none" stroke="#FF6B78" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+        <circle cx="176" cy="84" r="17" fill="#fff"/><path d="M163 92a17 17 0 0 0 28 0 17 17 0 0 1-28 0Z" fill="#C9DDF2"/>
+        <path d="M18 104c-14 2-17 26-3 31 10 8 24 6 30 2 9 7 24 7 32 1 9 6 24 6 32 0 9 5 24 5 32-1 10 4 24 3 31-6 11-8 5-27-9-28-9-7-22-6-29-1-9-6-23-6-31 0-9-5-22-5-30 1-9-6-22-6-30 0-8-4-18-4-25 1Z" fill="#fff"/>
+        <path d="M12 130c12 10 26 10 33 7 9 7 24 7 32 1 9 6 24 6 32 0 9 5 24 5 32-1 10 4 24 3 31-6-10 3-20 3-30-2-10 6-23 5-32 0-9 6-23 6-32 0-9 6-24 5-32-1-10 5-22 6-34 2Z" fill="#C9DDF2"/>
+      </symbol>
+      <symbol id="hat-witch" viewBox="0 0 240 190">
+        <path d="M64 146C80 98 92 58 122 22c12-14 34-18 56-8 6 3 4 9-2 9-14 0-22 6-22 18 2 38 12 72 26 105Z" fill="#33215E"/>
+        <path d="M122 22c12-14 34-18 56-8 6 3 4 9-2 9-14 0-22 6-22 18 2 38 12 72 26 105h-34c-14-36-24-80-24-124Z" fill="#241645"/>
+        <path d="M70 126c36 14 74 14 104 0l6 20c-36 16-80 16-116 0Z" fill="#FF8A2B"/>
+        <rect x="106" y="129" width="30" height="24" rx="4" fill="none" stroke="#FFD98A" stroke-width="6"/>
+        <ellipse cx="121" cy="154" rx="114" ry="24" fill="#33215E"/>
+        <path d="M64 144c36 16 80 16 116 0l3 8c-38 17-84 17-122 0Z" fill="#160C30"/>
+        <path d="M7 154c4 32 224 32 228 0-20 20-208 20-228 0Z" fill="#1C1038"/>
+      </symbol>
+      <symbol id="bat" viewBox="0 0 64 30"><path d="M32 9l3-5 2 6c6 0 13-4 16-9 4 6 8 12 10 20-5-3-10-2-13 2-4-4-9-3-12 1l-6 5-6-5c-3-4-8-5-12-1-3-4-8-5-13-2C3 13 7 7 11 1c3 5 10 9 16 9l2-6Z"/></symbol>
+      <symbol id="pine" viewBox="0 0 60 100"><path d="M30 0 44 28h-7l13 24h-9l16 30H34v18h-8V82H3l16-30h-9l13-24h-7Z"/></symbol>
+      <symbol id="pumpkin" viewBox="0 0 80 66">
+        <path d="M38 14c-2-7 0-11 6-14l5 4c-4 3-5 6-4 10Z" fill="#4E7A3A"/>
+        <ellipse cx="18" cy="39" rx="17" ry="24" fill="#C9500C"/><ellipse cx="62" cy="39" rx="17" ry="24" fill="#C9500C"/><ellipse cx="29" cy="39" rx="17" ry="26" fill="#E8690F"/><ellipse cx="51" cy="39" rx="17" ry="26" fill="#E8690F"/><ellipse cx="40" cy="39" rx="15" ry="27" fill="#FF8A2B"/>
+        <g class="candle" fill="#FFE59A"><path d="M20 34l9-11 6 12Z"/><path d="M60 34l-9-11-6 12Z"/><path d="M15 43c8 5 14 5 17 4l3 5 5-4 5 4 3-5c3 1 9 1 17-4-4 13-14 18-25 18S19 56 15 43Z"/></g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="loader" id="loader" role="status" aria-label="Cargando Colflix">
+    <div class="loader-word" aria-hidden="true">
+      <span class="loader-base">COLFLIX</span><span class="loader-fill">COLFLIX</span>
+      <svg class="hat hat-santa only-christmas" viewBox="0 0 200 150"><use href="#hat-santa"/></svg>
+      <svg class="hat hat-witch only-halloween" viewBox="0 0 240 190"><use href="#hat-witch"/></svg>
     </div>
   </div>
 
+  <div class="snow-layer" id="snowLayer" aria-hidden="true" hidden></div>
+
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#inicio" aria-label="Colflix, inicio"><img class="brand-logo" src="logo.png" alt="Colflix"></a>
-      <nav class="main-nav" aria-label="Navegación principal">
-        <a href="#catalogo">Catálogo</a><a href="#combos">Combos</a>
+      <a class="brand" href="#inicio" aria-label="Colflix, inicio"><span class="logo"><img src="logo-colflix.webp" alt="Colflix" width="640" height="595"><svg class="hat hat-santa only-christmas" viewBox="0 0 200 150" aria-hidden="true"><use href="#hat-santa"/></svg><svg class="hat hat-witch only-halloween" viewBox="0 0 240 190" aria-hidden="true"><use href="#hat-witch"/></svg></span></a>
+      <nav class="main-nav" aria-label="Redes sociales">
         <span class="social-links">
           <a class="social-link" href="https://page.wa.link/colflixoficial?utm_source=ig&amp;utm_medium=social&amp;utm_content=link_in_bio&amp;fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAacmAXd0O3zqayGWy5bhCXsiR68bpbsmmb5bYohxML4AmqtHh3MmL8OI_5hehQ_aem_RMhP1BJlW6C8BzgRUB9PZg" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Colflix" title="WhatsApp">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.87 11.87 0 0 0 12.06 0C5.45 0 .07 5.37.07 11.99c0 2.11.55 4.17 1.6 5.98L0 24l6.2-1.62a12 12 0 0 0 5.86 1.5h.01c6.61 0 11.99-5.38 11.99-11.99a11.9 11.9 0 0 0-3.54-8.41ZM12.07 21.83h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.68.96.98-3.59-.23-.37a9.86 9.86 0 0 1-1.52-5.25c0-5.45 4.43-9.88 9.88-9.88a9.8 9.8 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.43 9.88-9.89 9.88Zm5.42-7.4c-.3-.15-1.77-.87-2.05-.97-.28-.1-.48-.15-.68.15-.2.3-.78.97-.96 1.17-.18.2-.35.22-.65.07-.3-.15-1.26-.47-2.39-1.49-.88-.79-1.47-1.77-1.64-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.07-.15-.68-1.63-.93-2.23-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.53.08-.81.38-.28.3-1.06 1.03-1.06 2.51s1.09 2.91 1.24 3.11c.15.2 2.14 3.27 5.19 4.59.73.31 1.3.5 1.75.64.74.23 1.41.2 1.94.12.59-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg>
@@ -608,75 +592,113 @@
           </a>
         </span>
       </nav>
-      <button class="cart-trigger" id="cartTrigger" type="button" aria-controls="cartPanel" aria-expanded="false">🛒 <span>Carrito</span><span class="cart-count" id="cartCount">0</span></button>
+      <button class="cart-trigger" id="cartTrigger" type="button" aria-label="Abrir carrito" aria-controls="cartPanel" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-shopping-cart"/></svg><span class="cart-count" id="cartCount">0</span></button>
     </div>
   </header>
+
+  <div class="ticker wrap">
+    <div class="ticker-track">
+      <div class="ticker-copy"><span><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg>Garantía y soporte</span><span><svg class="ic" aria-hidden="true"><use href="#i-credit-card"/></svg>Diferentes medios de pago</span><span><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg>Activación rápida</span><span><svg class="ic" aria-hidden="true"><use href="#i-clapperboard"/></svg>Combos para tu plan favorito</span><span><svg class="ic" aria-hidden="true"><use href="#i-popcorn"/></svg>Disfruta a tu manera</span></div>
+      <div class="ticker-copy" aria-hidden="true"><span><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg>Garantía y soporte</span><span><svg class="ic" aria-hidden="true"><use href="#i-credit-card"/></svg>Diferentes medios de pago</span><span><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg>Activación rápida</span><span><svg class="ic" aria-hidden="true"><use href="#i-clapperboard"/></svg>Combos para tu plan favorito</span><span><svg class="ic" aria-hidden="true"><use href="#i-popcorn"/></svg>Disfruta a tu manera</span></div>
+    </div>
+  </div>
 
   <main>
     <div class="wrap">
       <section class="hero" id="inicio" aria-labelledby="heroTitle">
+        <div class="garland only-christmas" aria-hidden="true"><i></i><i></i></div>
+        <svg class="scene only-christmas" viewBox="0 0 1200 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <g fill="#16345F"><use href="#pine" x="20" y="62" width="60" height="100"/><use href="#pine" x="70" y="84" width="46" height="78"/><use href="#pine" x="520" y="76" width="50" height="84"/><use href="#pine" x="640" y="40" width="72" height="120"/><use href="#pine" x="700" y="74" width="50" height="84"/><use href="#pine" x="1070" y="44" width="70" height="116"/><use href="#pine" x="1130" y="70" width="54" height="90"/></g>
+          <path d="M0 146c160-34 330-22 520 0s420 26 680-14v58H0Z" fill="#1B3B69"/>
+          <path d="M0 168c220-30 420 8 640 2s380-32 560-8v28H0Z" fill="#DCEBFA"/>
+        </svg>
+        <svg class="web only-halloween" viewBox="0 0 170 170" fill="none" stroke="#B9A8E8" stroke-width="1.4" aria-hidden="true"><path d="M0 0l160 26M0 0l134 84M0 0l84 134M0 0l26 160M40 0c1 14-2 24-8 21 0 9-3 13-10 14C24 41 14 42 0 40M84 0c1 28-3 44-17 42 2 16-8 26-24 25 1 14-13 19-43 17M132 0c2 42-4 66-24 66 2 24-16 42-41 40 1 22-22 30-67 26"/></svg>
+        <svg class="moon only-halloween" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#FFB65C" opacity=".12"/><circle cx="60" cy="60" r="46" fill="#FFC87A"/><g fill="#EFA850"><circle cx="46" cy="48" r="9"/><circle cx="74" cy="68" r="12"/><circle cx="50" cy="80" r="6"/><circle cx="76" cy="38" r="5"/></g></svg>
+        <svg class="bats only-halloween" viewBox="0 0 230 130" fill="#0B0820" aria-hidden="true"><g><use href="#bat" x="70" y="34" width="72" height="34"/></g><g><use href="#bat" x="150" y="4" width="46" height="22"/></g><g><use href="#bat" x="10" y="82" width="42" height="20"/></g></svg>
+        <svg class="scene only-halloween" viewBox="0 0 1200 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <path d="M0 132c180-40 360-10 560 4s400 10 640-26v80H0Z" fill="#21174A"/>
+          <g fill="#160F36"><path d="M600 172V112a20 20 0 0 1 40 0v60Z"/><path d="M664 176v-46a16 16 0 0 1 32 0v46Z"/><path d="M1108 170v-58a20 20 0 0 1 40 0v58Z"/></g>
+          <path d="M0 166c220-26 420 4 640 0s380-28 560-6v30H0Z" fill="#0D0923"/>
+          <use href="#pumpkin" x="34" y="112" width="76" height="63"/><use href="#pumpkin" x="104" y="134" width="48" height="40"/><use href="#pumpkin" x="716" y="118" width="64" height="53"/>
+        </svg>
+
         <div class="hero-copy">
-          <span class="eyebrow" id="seasonEyebrow"><span class="spark">✦</span> Temporada de buenos planes</span>
-          <div class="hero-script" id="seasonScript" aria-hidden="true">Felices fiestas</div>
-          <h1 id="heroTitle"><span class="gradient-text" id="heroHeadline">Tu próxima historia empieza aquí.</span></h1>
+          <span class="eyebrow" id="seasonEyebrow"></span>
+          <div class="hero-script" id="seasonScript" aria-hidden="true"></div>
+          <h1 id="heroTitle"><span id="heroHeadline">Tu próxima historia empieza aquí.</span></h1>
           <p class="hero-lede" id="heroDescription">Disfruta tu entretenimiento favorito sin pagar de más.</p>
           <p class="hero-support">Elige tus plataformas, arma un combo y disfruta tranquilo con <strong>30 días de garantía</strong> y <a class="hero-inline-link" href="https://page.wa.link/colflixoficial?utm_source=ig&amp;utm_medium=social&amp;utm_content=link_in_bio&amp;fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAacmAXd0O3zqayGWy5bhCXsiR68bpbsmmb5bYohxML4AmqtHh3MmL8OI_5hehQ_aem_RMhP1BJlW6C8BzgRUB9PZg" target="_blank" rel="noopener noreferrer">soporte por WhatsApp</a>.</p>
           <div class="benefits" aria-label="Beneficios">
-            <span class="benefit"><span class="benefit-icon">✓</span> Servicio confiable</span>
-            <span class="benefit"><span class="benefit-icon">⚡</span> Activación rápida</span>
-            <a class="benefit" href="https://page.wa.link/colflixoficial?utm_source=ig&amp;utm_medium=social&amp;utm_content=link_in_bio&amp;fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAacmAXd0O3zqayGWy5bhCXsiR68bpbsmmb5bYohxML4AmqtHh3MmL8OI_5hehQ_aem_RMhP1BJlW6C8BzgRUB9PZg" target="_blank" rel="noopener noreferrer"><span class="benefit-icon">💬</span> Soporte por WhatsApp</a>
+            <span class="benefit"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg> Servicio confiable</span>
+            <span class="benefit"><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg> Activación rápida</span>
+            <span class="benefit"><svg class="ic" aria-hidden="true"><use href="#i-headphones"/></svg> Soporte siempre contigo</span>
           </div>
-          <div class="hero-actions"><a class="button button-light" href="#catalogo">Ver catálogo <span aria-hidden="true">→</span></a><a class="button button-ghost" href="#combos">Ver combos <span aria-hidden="true">↗</span></a></div>
+          <div class="hero-actions"><a class="button button-light" href="#catalogo">Ver catálogo <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a><a class="button button-ghost" href="#recomendaciones">Ver recomendaciones</a></div>
         </div>
-        <aside class="spotlight" id="spotlight" aria-label="Combo destacado"><div class="spotlight-inner" id="spotlightContent"></div></aside>
+        <aside class="spotlight" aria-label="Combo destacado">
+          <svg class="spotlight-bow only-christmas" viewBox="0 0 104 66" aria-hidden="true"><path d="M48 30 30 64l13-4 7 6 6-32ZM56 30l18 34-13-4-7 6-6-32Z" fill="#D99A2B"/><path d="M52 26C38 4 14-2 6 6s-4 32 6 36 30-4 40-16Z" fill="#FFD067"/><path d="M52 26C66 4 90-2 98 6s4 32-6 36-30-4-40-16Z" fill="#FFD067"/><path d="M50 26C38 16 24 12 16 18c8 0 18 4 34 8ZM54 26c12-10 26-14 34-8-8 0-18 4-34 8Z" fill="#C98718"/><rect x="42" y="16" width="20" height="21" rx="8" fill="#FFE39B"/></svg>
+          <svg class="spotlight-spider only-halloween" viewBox="0 0 44 210" aria-hidden="true"><path d="M22 0v170" stroke="#B9A8E8" stroke-width="1.4"/><g fill="none" stroke="#0B0820" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M16 180 6 172 2 182M15 186H4l-3 9M16 191l-9 5-1 9M28 180l10-8 4 10M29 186h11l3 9M28 191l9 5 1 9"/></g><circle cx="22" cy="187" r="11" fill="#0B0820"/><circle cx="22" cy="174" r="6.5" fill="#0B0820"/><path d="M22 181l4 6-4 6-4-6Z" fill="#FF8A2B"/></svg>
+          <div class="spotlight-inner" id="spotlightContent"></div>
+        </aside>
       </section>
 
-      <nav class="category-rail" aria-label="Explorar categorías">
-        <a href="#combos">🎁 Recomendados</a><a href="#catalogo">📺 Plataformas</a><a href="#combos">🍿 Combos</a><a href="#catalogo">🎧 Catálogo</a><a href="https://page.wa.link/colflixoficial?utm_source=ig&amp;utm_medium=social&amp;utm_content=link_in_bio&amp;fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk0MzMzOTI0NTkAAacmAXd0O3zqayGWy5bhCXsiR68bpbsmmb5bYohxML4AmqtHh3MmL8OI_5hehQ_aem_RMhP1BJlW6C8BzgRUB9PZg" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
-      </nav>
+      <div class="rail-shell">
+        <div class="rail-trim only-christmas" aria-hidden="true"></div><div class="rail-trim only-halloween" aria-hidden="true"></div>
+        <nav class="category-rail" id="categoryRail" aria-label="Explorar secciones">
+          <a href="#combos"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg> Combos</a><a href="#catalogo"><svg class="ic" aria-hidden="true"><use href="#i-tv"/></svg> Plataformas</a><a href="#recomendaciones"><svg class="ic" aria-hidden="true"><use href="#i-popcorn"/></svg> Recomendaciones</a><a href="#clientes"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg> Clientes</a><a href="#comunidad"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg> Comunidad</a><a href="#faq"><svg class="ic" aria-hidden="true"><use href="#i-circle-question-mark"/></svg> Preguntas</a>
+        </nav>
+      </div>
 
       <section class="section" id="combos">
-        <div class="section-heading"><div><h2 class="section-title"><span class="section-icon">🔥</span> Combos recomendados</h2><p class="section-caption">Tus favoritos juntos en un solo plan.</p></div><span class="heading-line" aria-hidden="true"></span></div>
+        <div class="section-heading"><div><h2 class="section-title">Combos recomendados</h2><p class="section-caption">Tus favoritos juntos en un solo plan.</p></div></div>
         <div class="grid" id="comboGrid"></div>
       </section>
 
       <section class="section" id="catalogo">
-        <div class="section-heading">
-          <div><h2 class="section-title"><span class="section-icon">📺</span> Explora el catálogo</h2><p class="section-caption">Elige el entretenimiento que va contigo.</p></div>
-          <span class="section-caption" id="catalogCount" aria-live="polite">Combos y productos disponibles</span>
-        </div>
+        <div class="section-heading"><div><h2 class="section-title">Elige tu plataforma</h2><p class="section-caption">El entretenimiento que va contigo, por 30 días.</p></div><span class="section-count" id="catalogCount" aria-live="polite"></span></div>
         <div class="grid" id="itemGrid" aria-live="polite"></div>
+      </section>
+
+      <section class="section" id="recomendaciones" aria-labelledby="recTitle">
+        <div class="section-heading">
+          <div><h2 class="section-title" id="recTitle">¿Qué ver hoy?</h2><p class="section-caption">Elige tu próxima maratón y te activamos la plataforma.</p></div>
+          <div class="carousel-controls"><button class="carousel-control" data-scroll="recTrack" data-dir="-1" type="button" aria-label="Recomendaciones anteriores"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg></button><button class="carousel-control" data-scroll="recTrack" data-dir="1" type="button" aria-label="Más recomendaciones"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></button></div>
+        </div>
+        <div class="rec-tabs" id="recTabs" role="group" aria-label="Tipo de recomendación"></div>
+        <div class="rec-track" id="recTrack" tabindex="0" aria-label="Series y películas recomendadas"></div>
       </section>
 
       <section class="section" id="clientes" aria-labelledby="customersTitle">
         <div class="section-heading">
-          <div><h2 class="section-title" id="customersTitle"><span class="section-icon">💙</span> Más de 7000 clientes felices</h2><p class="section-caption">Mensajes y activaciones compartidas por nuestra comunidad.</p></div>
-          <div class="carousel-controls" aria-label="Controles del carrusel">
-            <button class="carousel-control" id="customersPrev" type="button" aria-label="Ver imágenes anteriores">←</button>
-            <button class="carousel-control" id="customersNext" type="button" aria-label="Ver más imágenes">→</button>
-          </div>
+          <div><h2 class="section-title" id="customersTitle">Más de 7000 clientes felices</h2><p class="section-caption">Mensajes y activaciones compartidas por nuestra comunidad.</p></div>
+          <div class="carousel-controls"><button class="carousel-control" data-scroll="customerTrack" data-dir="-1" type="button" aria-label="Ver imágenes anteriores"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg></button><button class="carousel-control" data-scroll="customerTrack" data-dir="1" type="button" aria-label="Ver más imágenes"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></button></div>
         </div>
-        <div class="customer-carousel"><div class="customer-track" id="customerTrack" tabindex="0" aria-label="Carrusel de mensajes de clientes">
+        <div class="customer-track" id="customerTrack" tabindex="0" aria-label="Carrusel de mensajes de clientes">
           <article class="customer-card"><img src="clientes1.jpg" alt="Captura completa de un mensaje de cliente que activó su plan" loading="lazy"></article>
           <article class="customer-card"><img src="clientes2.jpg" alt="Captura completa de un mensaje de cliente" loading="lazy"></article>
           <article class="customer-card"><img src="clientes3.jpg" alt="Captura completa de un mensaje sobre la activación de un servicio" loading="lazy"></article>
           <article class="customer-card"><img src="clientes4.jpg" alt="Captura completa de un mensaje sobre activación el mismo día" loading="lazy"></article>
           <article class="customer-card"><img src="clientes5.jpg" alt="Captura completa de un mensaje de activación de servicios" loading="lazy"></article>
-        </div></div>
+        </div>
+      </section>
+
+      <section class="section" id="comunidad" aria-labelledby="communityTitle">
+        <div class="section-heading"><div><h2 class="section-title" id="communityTitle">Únete a la comunidad Colflix</h2><p class="section-caption">Novedades, recomendaciones y conversación con la comunidad.</p></div></div>
+        <div class="support-banner"><div><h3>Nos vemos en WhatsApp</h3><p>Entra al grupo de la comunidad y mantente al día.</p></div><a class="button" href="https://chat.whatsapp.com/JH9FFzKDO08L2xtuOJGy0a" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg> Ir a la comunidad</a></div>
       </section>
 
       <section class="section" id="nosotros">
-        <div class="section-heading"><div><h2 class="section-title"><span class="section-icon">💙</span> Una compra sencilla</h2><p class="section-caption">Te acompañamos antes y después de activar tu plan.</p></div><span class="heading-line" aria-hidden="true"></span></div>
+        <div class="section-heading"><div><h2 class="section-title">Una compra sencilla</h2><p class="section-caption">Te acompañamos antes y después de activar tu plan.</p></div></div>
         <div class="why-grid">
-          <article class="why-card"><span class="why-icon" aria-hidden="true">🛡️</span><div><h3>Compra con tranquilidad</h3><p>Tu plan cuenta con garantía por 30 días.</p></div></article>
-          <article class="why-card"><span class="why-icon" aria-hidden="true">⚡</span><div><h3>Activación rápida</h3><p>Coordinamos la entrega por WhatsApp después del pago.</p></div></article>
-          <article class="why-card"><span class="why-icon" aria-hidden="true">💬</span><div><h3>Estamos para ayudarte</h3><p>Si surge una duda, nuestro equipo te acompaña.</p></div></article>
+          <article class="why-card"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg><h3>Compra con tranquilidad</h3><p>Tu plan cuenta con garantía por 30 días.</p></article>
+          <article class="why-card"><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg><h3>Activación rápida</h3><p>Coordinamos la entrega por WhatsApp después del pago.</p></article>
+          <article class="why-card"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg><h3>Estamos para ayudarte</h3><p>Si surge una duda, nuestro equipo te acompaña.</p></article>
         </div>
-        <div class="support-banner"><div><h3>¿Necesitas una mano?</h3><p>Escríbenos y te ayudamos con tu compra o tu cuenta.</p></div><a class="button button-ghost" id="supportLink" href="https://page.wa.link/colflixoficial?utm_source=ig&amp;utm_medium=social&amp;utm_content=link_in_bio&amp;fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAacmAXd0O3zqayGWy5bhCXsiR68bpbsmmb5bYohxML4AmqtHh3MmL8OI_5hehQ_aem_RMhP1BJlW6C8BzgRUB9PZg" target="_blank" rel="noopener noreferrer">💬 Contactar soporte</a></div>
+        <div class="support-banner"><div><h3>¿Necesitas una mano?</h3><p>Escríbenos y te ayudamos con tu compra o tu cuenta.</p></div><a class="button" id="supportLink" href="https://page.wa.link/colflixoficial?utm_source=ig&amp;utm_medium=social&amp;utm_content=link_in_bio&amp;fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAacmAXd0O3zqayGWy5bhCXsiR68bpbsmmb5bYohxML4AmqtHh3MmL8OI_5hehQ_aem_RMhP1BJlW6C8BzgRUB9PZg" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg> Contactar soporte</a></div>
       </section>
 
       <section class="section" id="faq">
-        <div class="section-heading"><div><h2 class="section-title"><span class="section-icon">🤔</span> Preguntas frecuentes</h2><p class="section-caption">Lo esencial antes de elegir tu plan.</p></div><span class="heading-line" aria-hidden="true"></span></div>
+        <div class="section-heading"><div><h2 class="section-title">Preguntas frecuentes</h2><p class="section-caption">Lo esencial antes de elegir tu plan.</p></div></div>
         <div class="faq-list">
           <details><summary>¿Cuánto tarda la entrega?</summary><p>La entrega se coordina por WhatsApp después de confirmar el pago. Normalmente toma entre 10 y 30 minutos dentro del horario de atención.</p></details>
           <details><summary>¿Qué pasa si hay una falla?</summary><p>Tu plan incluye garantía durante 30 días. Escríbenos por WhatsApp para que revisemos el inconveniente contigo.</p></details>
@@ -691,25 +713,25 @@
 
   <footer>
     <div class="wrap footer-inner">
-      <a class="brand" id="adminLaunch" href="#admin" aria-label="Colflix, acceso de administración"><img class="brand-logo" src="logo.png" alt="Colflix"></a>
+      <a class="brand" id="adminLaunch" href="#admin" aria-label="Colflix, acceso de administración"><span class="logo"><img src="logo-colflix.webp" alt="Colflix" width="640" height="595"><svg class="hat hat-santa only-christmas" viewBox="0 0 200 150" aria-hidden="true"><use href="#hat-santa"/></svg><svg class="hat hat-witch only-halloween" viewBox="0 0 240 190" aria-hidden="true"><use href="#hat-witch"/></svg></span></a>
       <p class="footer-copy">© 2026 Colflix. Todos los derechos reservados.</p>
-      <a class="footer-note" href="https://page.wa.link/colflixoficial?utm_source=ig&amp;utm_medium=social&amp;utm_content=link_in_bio&amp;fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAacmAXd0O3zqayGWy5bhCXsiR68bpbsmmb5bYohxML4AmqtHh3MmL8OI_5hehQ_aem_RMhP1BJlW6C8BzgRUB9PZg" target="_blank" rel="noopener noreferrer">💬 Escríbenos por WhatsApp</a>
+      <a class="footer-note" href="https://page.wa.link/colflixoficial?utm_source=ig&amp;utm_medium=social&amp;utm_content=link_in_bio&amp;fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAacmAXd0O3zqayGWy5bhCXsiR68bpbsmmb5bYohxML4AmqtHh3MmL8OI_5hehQ_aem_RMhP1BJlW6C8BzgRUB9PZg" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg> Escríbenos por WhatsApp</a>
     </div>
   </footer>
 
-  <button class="button float-cart" id="floatCart" type="button" aria-controls="cartPanel" aria-expanded="false">🛒 Carrito <span class="cart-count" id="floatCount">0</span></button>
+  <button class="button float-cart" id="floatCart" type="button" aria-controls="cartPanel" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="#i-shopping-cart"/></svg> Carrito <span class="cart-count" id="floatCount">0</span></button>
   <aside class="cart-panel" id="cartPanel" role="dialog" aria-modal="false" aria-labelledby="cartTitle" aria-hidden="true">
-    <div class="cart-head"><h2 id="cartTitle">Tu carrito</h2><button class="close-cart" id="closeCart" type="button" aria-label="Cerrar carrito">✕</button></div>
+    <div class="cart-head"><h2 id="cartTitle">Tu carrito</h2><button class="close-cart" id="closeCart" type="button" aria-label="Cerrar carrito"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
     <div class="cart-list" id="cartList"></div>
-    <div class="cart-summary"><div class="cart-total"><span>Total</span><strong id="cartTotal">$0</strong></div><p class="cart-hint">Al continuar se abrirá WhatsApp con el resumen de tu pedido ya escrito. Solo pulsa Enviar.</p><button class="button" id="sendOrder" type="button">Continuar por WhatsApp ↗</button><button class="clear-cart" id="clearCart" type="button">Vaciar carrito</button></div>
+    <div class="cart-summary"><div class="cart-total"><span>Total</span><strong id="cartTotal">$0</strong></div><p class="cart-hint">Al continuar se abrirá WhatsApp con el resumen de tu pedido ya escrito. Solo pulsa Enviar.</p><button class="button" id="sendOrder" type="button">Continuar por WhatsApp <svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button><button class="clear-cart" id="clearCart" type="button">Vaciar carrito</button></div>
   </aside>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <section class="admin-overlay" id="adminGate" aria-label="Acceso a Colflix" hidden>
     <div class="admin-gate-dialog" id="adminGateDialog" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
-      <button class="admin-close gate-close" type="button" data-close-gate aria-label="Cerrar acceso">✕</button>
+      <button class="admin-close gate-close" type="button" data-close-gate aria-label="Cerrar acceso"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
       <div class="gate-brand">
-        <img src="logo.png" alt="">
+        <img src="favicon.png" alt="">
         <div><h2 id="gateTitle">Administración Colflix</h2><p>Acceso privado del equipo</p></div>
       </div>
       <form class="admin-form" id="codeForm">
@@ -734,20 +756,20 @@
   <section class="admin-app" id="adminApp" aria-label="Administración de Colflix" hidden>
     <header class="admin-topbar">
       <div class="admin-topbar-brand">
-        <img class="brand-logo" src="logo.png" alt="Colflix">
+        <img class="brand-logo" src="favicon.png" alt="Colflix">
         <div><strong>Panel de administración</strong><span id="adminSyncStatus">Cargando catálogo...</span></div>
       </div>
       <div class="admin-topbar-actions">
-        <button class="button button-ghost button-small" id="adminRefresh" type="button">↻ Recargar</button>
-        <button class="button button-small" id="closeAdmin" type="button">Ver tienda ↗</button>
+        <button class="button button-ghost button-small" id="adminRefresh" type="button"><svg class="ic" aria-hidden="true"><use href="#i-refresh-cw"/></svg> Recargar</button>
+        <button class="button button-small" id="closeAdmin" type="button">Ver tienda <svg class="ic" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button>
       </div>
     </header>
     <div class="admin-layout">
       <aside class="admin-sidebar">
         <nav class="admin-nav" aria-label="Apartados de administración">
-          <button class="admin-tab" type="button" data-admin-tab="catalog" aria-selected="true">🛍️ <span>Catálogo</span><span class="admin-tab-count" id="adminTabCount">0</span></button>
-          <button class="admin-tab" type="button" data-admin-tab="banner" aria-selected="false">🖼️ <span>Banner</span></button>
-          <button class="admin-tab" type="button" data-admin-tab="mode" aria-selected="false">🎨 <span>Apariencia</span></button>
+          <button class="admin-tab" type="button" data-admin-tab="catalog" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-shopping-bag"/></svg> <span>Catálogo</span><span class="admin-tab-count" id="adminTabCount">0</span></button>
+          <button class="admin-tab" type="button" data-admin-tab="banner" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg> <span>Banner</span></button>
+          <button class="admin-tab" type="button" data-admin-tab="mode" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg> <span>Apariencia</span></button>
         </nav>
         <div class="admin-sidebar-foot"><strong>Publicación inmediata</strong><p>Los cambios que guardes aquí se muestran al instante en la tienda.</p></div>
       </aside>
@@ -756,7 +778,7 @@
           <section class="admin-panel" data-admin-panel="catalog">
             <div class="admin-page-head">
               <div><h3>Catálogo</h3><p class="admin-panel-intro">Consulta, edita y elimina los productos y combos publicados.</p></div>
-              <button class="button" id="newItemButton" type="button">＋ Nuevo producto</button>
+              <button class="button" id="newItemButton" type="button"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> Nuevo producto</button>
             </div>
             <div class="admin-stats">
               <div class="admin-stat"><span>Productos</span><strong id="statProducts">0</strong></div>
@@ -790,9 +812,9 @@
           <section class="admin-panel" data-admin-panel="mode" hidden>
             <h3>Apariencia de la tienda</h3><p class="admin-panel-intro">Elige el ambiente de la tienda. Se guarda para todos los visitantes.</p>
             <div class="theme-options" role="group" aria-label="Modo de la tienda">
-              <button class="theme-choice" type="button" data-theme-choice="christmas" aria-pressed="false"><span class="theme-choice-icon">❄️</span><strong>Navidad</strong><span>Luces, regalos, nieve animada y ambiente navideño</span></button>
-              <button class="theme-choice" type="button" data-theme-choice="normal" aria-pressed="false"><span class="theme-choice-icon">✨</span><strong>Normal</strong><span>Estilo Colflix azul</span></button>
-              <button class="theme-choice" type="button" data-theme-choice="halloween" aria-pressed="false"><span class="theme-choice-icon">🎃</span><strong>Halloween</strong><span>Murciélagos, calabazas, telarañas y niebla</span></button>
+              <button class="theme-choice" type="button" data-theme-choice="christmas" aria-pressed="false"><span class="theme-choice-icon"><svg class="ic" aria-hidden="true"><use href="#i-snowflake"/></svg></span><strong>Navidad</strong><span>Gorro en el logo, guirnalda de luces y nieve</span></button>
+              <button class="theme-choice" type="button" data-theme-choice="normal" aria-pressed="false"><span class="theme-choice-icon"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg></span><strong>Normal</strong><span>Estilo Colflix azul</span></button>
+              <button class="theme-choice" type="button" data-theme-choice="halloween" aria-pressed="false"><span class="theme-choice-icon"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></span><strong>Halloween</strong><span>Gorro de bruja, luna, murciélagos y calabazas</span></button>
             </div>
           </section>
         </div>
@@ -803,7 +825,7 @@
       <div class="admin-editor" role="dialog" aria-modal="true" aria-labelledby="itemEditorTitle">
         <div class="admin-editor-head">
           <div><h2 id="itemEditorTitle">Nuevo producto</h2><p class="admin-hint" id="itemEditorHint">Completa los datos para publicarlo en la tienda.</p></div>
-          <button class="admin-close" id="closeItemEditor" type="button" aria-label="Cerrar formulario">✕</button>
+          <button class="admin-close" id="closeItemEditor" type="button" aria-label="Cerrar formulario"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
         </div>
         <form class="admin-form" id="catalogForm">
           <div class="admin-form-row">
@@ -847,9 +869,106 @@
     const $ = id => document.getElementById(id);
     const money = value => "$" + Number(value).toLocaleString("es-CO");
     const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
+    /* Recomendaciones: para cambiar una, edita título, plataforma, texto o imagen (carpeta posters/).
+       "en" indica en qué pestañas sale: series, peliculas, joyas, christmas o halloween. */
+    const RECOMMENDATIONS = [
+      { title: "Stranger Things", platform: "Netflix", img: "stranger-things", en: ["series"], text: "Un niño desaparece y un pueblo entero descubre lo que hay al otro lado." },
+      { title: "The Last of Us", platform: "HBO Max", img: "the-last-of-us", en: ["series"], text: "Joel y Ellie cruzan un país en ruinas donde lo peor no son los infectados." },
+      { title: "Cien años de soledad", platform: "Netflix", img: "cien-anos", en: ["series"], text: "Macondo y los Buendía cobran vida en la adaptación de la novela de Gabo." },
+      { title: "The Boys", platform: "Prime Video", img: "the-boys", en: ["series"], text: "¿Y si los superhéroes fueran los villanos? Un grupo decide ponerles freno." },
+      { title: "Merlina", platform: "Netflix", img: "merlina", en: ["series", "halloween"], text: "La hija de los Addams investiga crímenes y monstruos en Nunca Más." },
+      { title: "La casa del dragón", platform: "HBO Max", img: "la-casa-del-dragon", en: ["series"], text: "Los Targaryen se disputan el trono y los dragones deciden la guerra." },
+      { title: "El juego del calamar", platform: "Netflix", img: "el-juego-del-calamar", en: ["series"], text: "Juegos de niños, un premio millonario y una sola forma de perder." },
+      { title: "Jujutsu Kaisen", platform: "Crunchyroll", img: "jujutsu-kaisen", en: ["series"], text: "Yuji se traga una maldición y entra a una escuela de hechiceros." },
+      { title: "Fallout", platform: "Prime Video", img: "fallout", en: ["series"], text: "Una habitante del refugio sale por primera vez a un desierto nuclear." },
+      { title: "The Mandalorian", platform: "Disney+", img: "the-mandalorian", en: ["series"], text: "Un cazarrecompensas solitario termina protegiendo a un pequeño muy buscado." },
+      { title: "Severance", platform: "Apple TV", img: "severance", en: ["series"], text: "Una cirugía separa tu vida laboral de la personal. Algo no cuadra." },
+      { title: "Arcane", platform: "Netflix", img: "arcane", en: ["series"], text: "Dos hermanas quedan en bandos opuestos de una ciudad a punto de estallar." },
+      { title: "Duna: Parte dos", platform: "HBO Max", img: "duna-2", en: ["peliculas"], text: "Paul Atreides se une a los Fremen para vengar a su familia." },
+      { title: "Las guerreras K-pop", platform: "Netflix", img: "kpop", en: ["peliculas"], text: "Llenan estadios de día y cazan demonios de noche." },
+      { title: "Superman", platform: "HBO Max", img: "superman", en: ["peliculas"], text: "Clark Kent intenta ser bueno en un mundo que ya no confía en nadie." },
+      { title: "Intensamente 2", platform: "Disney+", img: "intensamente-2", en: ["peliculas"], text: "Riley llega a la adolescencia y Ansiedad se toma el control." },
+      { title: "Deadpool & Wolverine", platform: "Disney+", img: "deadpool-wolverine", en: ["peliculas"], text: "El dúo menos compatible de Marvel se junta para salvar un universo." },
+      { title: "Frankenstein", platform: "Netflix", img: "frankenstein", en: ["peliculas", "halloween"], text: "Guillermo del Toro revive al monstruo más humano de todos." },
+      { title: "Avengers: Endgame", platform: "Disney+", img: "endgame", en: ["peliculas"], text: "Los que quedaron tienen una última oportunidad para revertirlo todo." },
+      { title: "Coco", platform: "Disney+", img: "coco", en: ["peliculas"], text: "Miguel cruza a la Tierra de los Muertos buscando su música y su familia." },
+      { title: "Todo en todas partes al mismo tiempo", platform: "Para descubrir", img: "everything-everywhere", ext: "svg", en: ["peliculas", "joyas"], text: "Una lavandería, universos paralelos y una familia que debe salvarlos todos." },
+      { title: "The Lobster", platform: "Para descubrir", img: "the-lobster", ext: "svg", en: ["peliculas", "joyas"], text: "En un mundo donde estar soltero es delito, escapar también es una locura." },
+      { title: "Coherence", platform: "Para descubrir", img: "coherence", ext: "svg", en: ["peliculas", "joyas"], text: "Una cena entre amigos se tuerce cuando un cometa empieza a alterar la realidad." },
+      { title: "Sorry to Bother You", platform: "Para descubrir", img: "sorry-to-bother-you", ext: "svg", en: ["peliculas", "joyas"], text: "Un telemercader encuentra una llave absurda para abrirse paso en su trabajo." },
+      { title: "Paprika", platform: "Para descubrir", img: "paprika", ext: "svg", en: ["peliculas", "joyas"], text: "Una máquina permite entrar en los sueños, hasta que las fronteras desaparecen." },
+      { title: "Perfect Blue", platform: "Para descubrir", img: "perfect-blue", ext: "svg", en: ["peliculas", "joyas"], text: "Una cantante cambia de rumbo y pierde la frontera entre su vida y su personaje." },
+      { title: "El gran hotel Budapest", platform: "Para descubrir", img: "grand-budapest", ext: "svg", en: ["peliculas", "joyas"], text: "Un conserje y su joven ayudante se meten en una aventura elegante y disparatada." },
+      { title: "Eterno resplandor de una mente sin recuerdos", platform: "Para descubrir", img: "eternal-sunshine", ext: "svg", en: ["peliculas", "joyas"], text: "Una pareja intenta borrar sus recuerdos, pero el amor deja huella." },
+      { title: "Breaking Bad", platform: "Netflix", img: "breaking-bad", en: ["joyas"], text: "Un profesor de química sin nada que perder se vuelve un imperio." },
+      { title: "El padrino", platform: "Paramount+", img: "el-padrino", en: ["joyas"], text: "La familia Corleone y el hijo que no quería heredar el negocio." },
+      { title: "Juego de tronos", platform: "HBO Max", img: "juego-de-tronos", en: ["joyas"], text: "Siete reinos, un trono y nadie a salvo hasta el último capítulo." },
+      { title: "El caballero de la noche", platform: "HBO Max", img: "batman", en: ["joyas"], text: "El Guasón quiere ver arder Ciudad Gótica y Batman debe elegir." },
+      { title: "Chernobyl", platform: "HBO Max", img: "chernobyl", en: ["joyas"], text: "Cinco episodios sobre el desastre nuclear y las mentiras que lo causaron." },
+      { title: "El señor de los anillos", platform: "HBO Max", img: "lotr", en: ["joyas"], text: "Nueve compañeros, un anillo y el viaje más grande de la fantasía." },
+      { title: "Los Soprano", platform: "HBO Max", img: "los-soprano", en: ["joyas"], text: "Un jefe de la mafia va a terapia. Así cambió la televisión." },
+      { title: "Matrix", platform: "HBO Max", img: "matrix", en: ["joyas"], text: "Neo descubre que su mundo es una simulación. ¿Pastilla roja o azul?" },
+      { title: "Mi pobre angelito", platform: "Disney+", img: "mi-pobre-angelito", en: ["christmas"], text: "Kevin se queda solo en Navidad y convierte su casa en una trampa." },
+      { title: "Klaus", platform: "Netflix", img: "klaus", en: ["christmas"], text: "Un cartero caprichoso y un juguetero dan origen a una leyenda." },
+      { title: "El expreso polar", platform: "HBO Max", img: "polar", en: ["christmas"], text: "Un tren mágico recoge a un niño que ya empezaba a dudar de Santa." },
+      { title: "El extraño mundo de Jack", platform: "Disney+", img: "jack", en: ["christmas", "halloween"], text: "El rey de Halloween descubre la Navidad y decide hacerla a su manera." },
+      { title: "It", platform: "HBO Max", img: "it", en: ["halloween"], text: "Siete amigos se enfrentan al payaso que acecha en las alcantarillas." },
+      { title: "El conjuro", platform: "HBO Max", img: "el-conjuro", en: ["halloween"], text: "Los Warren visitan la granja que nadie debería haber comprado." },
+      { title: "Beetlejuice Beetlejuice", platform: "HBO Max", img: "beetlejuice2", en: ["halloween"], text: "Alguien volvió a decir su nombre tres veces." },
+      { title: "Abracadabra", platform: "Disney+", img: "hocus-pocus", en: ["halloween"], text: "Tres brujas de Salem despiertan 300 años después con hambre." }
+    ];
+    const PLATFORM_COLORS = { "Netflix": "#E50914", "HBO Max": "#8B5CFF", "Prime Video": "#1FA8FF", "Disney+": "#2C6BFF", "Apple TV": "#E8EDF5", "Crunchyroll": "#FF7A1A", "Paramount+": "#0A6CFF" };
+    const SEASONS = {
+      christmas: { icon: "snowflake", eyebrow: "Temporada navideña", script: "Feliz Navidad", tab: "Especial de Navidad" },
+      normal: { icon: "sparkles", eyebrow: "Tu entretenimiento favorito", script: "", tab: "" },
+      halloween: { icon: "moon", eyebrow: "Especial de Halloween", script: "Noche de sustos", tab: "Para no dormir" }
+    };
+    const icon = name => `<svg class="ic" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let recTab = "";
+
+    const revealer = "IntersectionObserver" in window && !reducedMotion ? new IntersectionObserver(entries => {
+      entries.filter(entry => entry.isIntersecting).forEach((entry, index) => {
+        entry.target.style.setProperty("--d", `${Math.min(index, 5) * 70}ms`);
+        entry.target.classList.add("in");
+        revealer.unobserve(entry.target);
+        /* Al terminar se quita la clase para no pisar la transición del hover */
+        setTimeout(() => entry.target.classList.remove("reveal", "in"), 1200);
+      });
+    }, { rootMargin: "0px 0px -6% 0px" }) : null;
+    function reveal(elements) {
+      if (revealer) elements.forEach(element => { element.classList.add("reveal"); revealer.observe(element); });
+    }
+    async function hideLoader() {
+      /* Espera a que la palabra termine de llenarse antes de abrir la tienda */
+      const fill = document.querySelector(".loader-fill").getAnimations?.()[0];
+      if (fill) await Promise.race([fill.finished, new Promise(resolve => setTimeout(resolve, 2500))]).catch(() => {});
+      setTimeout(() => { $("loader").classList.add("done"); document.body.classList.remove("booting"); }, 260);
+    }
+    function recPool(tab) { return RECOMMENDATIONS.filter(item => item.en.includes(tab)); }
+    function recWhatsApp(item) {
+      const message = item.platform === "Para descubrir"
+        ? `Hola Colflix 👋, me interesa "${item.title}". ¿Me ayudan a encontrar una opción para verla?`
+        : `Hola Colflix 👋, quiero ver "${item.title}" en ${item.platform}. ¿Me ayudan a activar la plataforma?`;
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    }
+    function renderRecommendations() {
+      const season = SEASONS[state.theme];
+      const tabs = [["series", "tv", "Series"], ["peliculas", "clapperboard", "Películas"], ["joyas", "trophy", "Obras maestras"]];
+      if (season?.tab) tabs.unshift([state.theme, season.icon, season.tab]);
+      if (!tabs.some(tab => tab[0] === recTab)) recTab = tabs[0][0];
+      $("recTabs").innerHTML = tabs.map(([id, symbol, label]) => `<button class="rec-tab" type="button" data-rec-tab="${id}" aria-pressed="${id === recTab}">${icon(symbol)}${label}</button>`).join("");
+      $("recTrack").innerHTML = recPool(recTab).map(item => `<article class="rec-card">
+        <div class="rec-poster"><img src="posters/${item.img}.${item.ext || "webp"}" alt="Arte de recomendación para ${escapeHTML(item.title)}" width="480" height="720" loading="lazy" decoding="async"></div>
+        <span class="rec-platform" style="--platform:${PLATFORM_COLORS[item.platform] || "#2F8BFF"}">${escapeHTML(item.platform)}</span>
+        <div class="rec-body"><h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.text)}</p><a class="button button-light button-small" href="${escapeHTML(recWhatsApp(item))}" target="_blank" rel="noopener noreferrer" aria-label="Quiero ver ${escapeHTML(item.title)}, abre WhatsApp">${icon("play")} Quiero verla</a></div>
+      </article>`).join("");
+      $("recTrack").scrollLeft = 0;
+      reveal([...$("recTrack").children].slice(0, 6));
+    }
     let toastTimer;
     let cart = [];
-    let state = { ...DEFAULT_STATE, items: [] };
+    let state = { ...DEFAULT_STATE, theme: document.body.dataset.theme, items: [] };
     let storeStatus = "loading";
     let storeError = "";
     let storeRequest = 0;
@@ -884,8 +1003,9 @@
       return date.toLocaleDateString("es-CO", { day: "2-digit", month: "short", year: "numeric" });
     }
     function fromCatalogRow(row) {
-      const image = row.image_path ? supabaseClient.storage.from(IMAGE_BUCKET).getPublicUrl(row.image_path).data.publicUrl : "";
-      return { id: row.id, type: row.item_type, tag: row.tag, title: row.title, description: row.description, price: Number(row.price), image, imagePath: row.image_path, createdAt: row.created_at || "" };
+      const directImage = /^https?:\/\//i.test(row.image_path || "") || (row.image_path || "").startsWith("/");
+      const image = row.image_path ? (directImage ? row.image_path : supabaseClient.storage.from(IMAGE_BUCKET).getPublicUrl(row.image_path).data.publicUrl) : "";
+      return { id: row.id, type: row.item_type, tag: row.tag, title: row.title, description: row.description, price: Number(row.price), image, imagePath: directImage ? "" : row.image_path, createdAt: row.created_at || "" };
     }
     async function saveSettings(changes) {
       const { data, error } = await supabaseClient.from("store_settings").update(changes).eq("id", 1).select("id");
@@ -940,43 +1060,46 @@
     function productCard(item) {
       const isCombo = item.type === "combo";
       const title = escapeHTML(item.title);
-      const photo = item.image ? `<img class="card-photo" src="${escapeHTML(item.image)}" alt="${title}" loading="lazy">` : "";
-      const fallback = item.image ? "" : `<span class="service-icon" aria-hidden="true">${escapeHTML((item.title || "C").trim().charAt(0).toUpperCase())}</span>`;
-      return `<article class="product-card${isCombo ? " combo-card" : ""}">
-        ${photo}<div class="card-top">${fallback}<span class="tag">${escapeHTML(item.tag || (isCombo ? "Combo" : "Producto"))}</span></div>
+      const visual = item.image
+        ? `<img class="card-photo" src="${escapeHTML(item.image)}" alt="${title}" loading="lazy" decoding="async">`
+        : `<span class="service-icon" aria-hidden="true">${escapeHTML((item.title || "C").trim().charAt(0).toUpperCase())}</span>`;
+      return `<article class="product-card${item.image ? " has-photo" : ""}">
+        ${visual}<span class="tag">${escapeHTML(item.tag || (isCombo ? "Combo" : "Producto"))}</span>
         <h3>${title}</h3><p>${escapeHTML(item.description)}</p>
-        <div class="card-divider"></div><div class="card-price-row"><span class="card-price">${money(item.price)}</span><span class="price-period">COP</span></div>
-        <button class="button button-small ${isCombo ? "" : "outline-order"}" type="button" data-add="${escapeHTML(item.id)}">Agregar al carrito <span aria-hidden="true">→</span></button>
+        <div class="card-price">${money(item.price)} <small>COP</small></div>
+        <button class="button button-small ${isCombo ? "" : "outline-order"}" type="button" data-add="${escapeHTML(item.id)}">Agregar al carrito</button>
       </article>`;
     }
+    function renderGrid(grid, items, loading, emptyText) {
+      grid.classList.toggle("few", items.length > 0 && items.length < 3);
+      grid.innerHTML = items.length ? items.map(productCard).join("")
+        : loading ? '<div class="skeleton" aria-hidden="true"></div>'.repeat(4)
+        : `<p class="empty-filter">${emptyText}</p>`;
+      if (items.length) reveal([...grid.children]);
+    }
     function renderCatalog() {
-      const allProducts = products();
-      const allCombos = combos();
       const loading = storeStatus === "loading" && !state.items.length;
       const failed = storeStatus === "error" && !state.items.length;
-      $("itemGrid").innerHTML = allProducts.length
-        ? allProducts.map(productCard).join("")
-        : `<p class="empty-filter">${loading ? "Cargando productos..." : failed ? "No se pudo cargar el catálogo. Actualiza la página para reintentar." : "Aún no hay productos. El catálogo se actualizará cuando se publiquen."}</p>`;
-      $("comboGrid").innerHTML = allCombos.length
-        ? allCombos.map(productCard).join("")
-        : `<p class="empty-filter">${loading ? "Cargando combos..." : failed ? "No se pudo cargar el catálogo. Actualiza la página para reintentar." : "Aún no hay combos disponibles."}</p>`;
+      const failText = "No se pudo cargar el catálogo. Actualiza la página para reintentar.";
+      renderGrid($("itemGrid"), products(), loading, failed ? failText : "Aún no hay plataformas publicadas. Escríbenos por WhatsApp y te contamos qué hay disponible.");
+      renderGrid($("comboGrid"), combos(), loading, failed ? failText : "Aún no hay combos publicados. Escríbenos por WhatsApp y armamos uno para ti.");
       $("catalogCount").textContent = loading ? "Cargando catálogo..." : failed ? "Catálogo no disponible" : `${state.items.length} ${state.items.length === 1 ? "opción disponible" : "opciones disponibles"}`;
       renderFeatured();
     }
     function renderFeatured() {
       const item = findItem(state.featuredId);
-      const spotlight = $("spotlight");
       if (!item || item.type !== "combo") {
-        spotlight.classList.remove("has-photo");
-        $("spotlightContent").innerHTML = `<div class="spotlight-top"><span class="spotlight-label">✦ Plan para ti</span><span class="spotlight-bow" aria-hidden="true">✦</span></div><div class="spotlight-empty"><span class="spotlight-empty-icon" aria-hidden="true">✦</span><h2 class="poster-title">Encuentra tu favorito</h2><p>Explora nuestros planes y elige el que va contigo.</p></div><div class="spotlight-bottom"><a class="button" href="#combos">Explorar combos <span aria-hidden="true">→</span></a></div>`;
+        /* Sin combo destacado se muestra una recomendación de la temporada */
+        const pick = recPool(SEASONS[state.theme]?.tab ? state.theme : "series")[0];
+        $("spotlightContent").innerHTML = `<img class="spotlight-photo poster" src="posters/${pick.img}.webp" alt=""><span class="spotlight-label">${icon("popcorn")} Para ver hoy</span><div class="spotlight-bottom"><h2 class="poster-title">${escapeHTML(pick.title)}</h2><p class="poster-copy">Disponible en ${escapeHTML(pick.platform)}</p><a class="button" href="#recomendaciones">Ver recomendaciones</a></div>`;
         return;
       }
-      const title = escapeHTML(item.title);
-      spotlight.classList.toggle("has-photo", Boolean(item.image));
-      $("spotlightContent").innerHTML = `${item.image ? `<img class="spotlight-photo" src="${escapeHTML(item.image)}" alt="" aria-hidden="true">` : ""}<div class="spotlight-top"><span class="spotlight-label">✦ ${escapeHTML(item.tag || "Plan destacado")}</span><span class="spotlight-bow" aria-hidden="true">✦</span></div><div class="spotlight-bottom"><div class="poster-kicker">Combo recomendado</div><h2 class="poster-title">${title}</h2><p class="poster-copy">${escapeHTML(item.description)}</p><button class="button" type="button" data-add="${escapeHTML(item.id)}"><span>Agregar combo</span><span class="price">${money(item.price)}</span></button></div>`;
+      $("spotlightContent").innerHTML = `${item.image ? `<img class="spotlight-photo" src="${escapeHTML(item.image)}" alt="">` : ""}<span class="spotlight-label">${icon("flame")} Combo destacado</span><div class="spotlight-bottom"><h2 class="poster-title">${escapeHTML(item.title)}</h2><p class="poster-copy">${escapeHTML(item.description)}</p><button class="button" type="button" data-add="${escapeHTML(item.id)}"><span>Agregar combo</span><span class="price">${money(item.price)}</span></button></div>`;
     }
     function renderCart() {
+      if (Number($("cartCount").textContent) < cart.length) [$("cartCount"), $("floatCount")].forEach(badge => { badge.classList.remove("bump"); void badge.offsetWidth; badge.classList.add("bump"); });
       $("cartCount").textContent = cart.length;
+      $("floatCart").classList.toggle("has-items", cart.length > 0);
       $("floatCount").textContent = cart.length;
       $("cartTotal").textContent = money(cart.reduce((sum, item) => sum + item.price, 0));
       $("cartList").innerHTML = cart.length
@@ -1020,38 +1143,38 @@
     function makeSnow() {
       const layer = $("snowLayer");
       layer.replaceChildren();
-      if (state.theme !== "christmas") { layer.hidden = true; return; }
-      layer.hidden = false;
-      const total = 58;
+      layer.hidden = state.theme !== "christmas";
+      if (layer.hidden) return;
+      const total = innerWidth < 760 ? 26 : 46;
       for (let i = 0; i < total; i++) {
         const flake = document.createElement("span");
         flake.className = "snowflake";
         const core = document.createElement("span");
         core.className = "snow-core";
         flake.style.left = `${Math.random() * 100}%`;
-        flake.style.setProperty("--flake-size", `${(1.8 + Math.random() * 2.6).toFixed(1)}px`);
-        flake.style.setProperty("--snow-duration", `${(9 + Math.random() * 15).toFixed(2)}s`);
-        flake.style.setProperty("--snow-delay", `${(-Math.random() * 24).toFixed(2)}s`);
+        flake.style.setProperty("--flake-size", `${(1.8 + Math.random() * 2.8).toFixed(1)}px`);
+        flake.style.setProperty("--snow-duration", `${(10 + Math.random() * 15).toFixed(2)}s`);
+        flake.style.setProperty("--snow-delay", `${(-Math.random() * 25).toFixed(2)}s`);
         flake.style.setProperty("--drift", `${((Math.random() * 2 - 1) * 90).toFixed(1)}px`);
-        flake.style.setProperty("--spin", `${(Math.random() > 0.5 ? 1 : -1) * (180 + Math.random() * 360)}deg`);
-        flake.style.setProperty("--sway-duration", `${(2.4 + Math.random() * 3.2).toFixed(2)}s`);
-        flake.style.setProperty("--sway-delay", `${(-Math.random() * 3).toFixed(2)}s`);
-        flake.style.setProperty("--flake-opacity", `${(0.3 + Math.random() * 0.5).toFixed(2)}`);
+        flake.style.setProperty("--flake-opacity", `${(0.25 + Math.random() * 0.5).toFixed(2)}`);
         flake.append(core);
         layer.append(flake);
       }
     }
+    let paintedTheme = "";
     function applyTheme() {
+      const season = SEASONS[state.theme] || SEASONS.normal;
       document.body.dataset.theme = state.theme;
-      const seasonalText = {
-        christmas: ["❄ Temporada de buenos planes", "Felices fiestas"],
-        normal: ["✦ Tu entretenimiento favorito", ""],
-        halloween: ["🎃 Especial de Halloween", "Noche de sustos"]
-      }[state.theme] || ["✦ Tu entretenimiento favorito", ""];
-      $("seasonEyebrow").textContent = seasonalText[0];
-      $("seasonScript").textContent = seasonalText[1];
-      $("seasonScript").hidden = !seasonalText[1];
       document.querySelectorAll("[data-theme-choice]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.themeChoice === state.theme)));
+      if (paintedTheme === state.theme) return;
+      paintedTheme = state.theme;
+      try { localStorage.setItem("colflix-theme", state.theme); } catch {}
+      $("seasonEyebrow").innerHTML = icon(season.icon) + season.eyebrow;
+      $("seasonScript").textContent = season.script;
+      $("seasonScript").hidden = !season.script;
+      recTab = "";
+      renderRecommendations();
+      renderFeatured();
       makeSnow();
     }
     function updateBannerForm() {
@@ -1094,7 +1217,7 @@
         $("adminListStatus").textContent = items.length ? `Mostrando ${filtered.length} de ${items.length} ${items.length === 1 ? "elemento" : "elementos"}` : "";
       }
       if (!items.length) {
-        list.innerHTML = `<div class="admin-empty"><strong>Aún no hay productos ni combos</strong><p>Crea tu primer producto o combo para que aparezca en la tienda y puedas destacarlo en el banner.</p><button class="button button-small" type="button" data-open-editor>＋ Crear primer producto</button></div>`;
+        list.innerHTML = `<div class="admin-empty"><strong>Aún no hay productos ni combos</strong><p>Crea tu primer producto o combo para que aparezca en la tienda y puedas destacarlo en el banner.</p><button class="button button-small" type="button" data-open-editor>Crear primer producto</button></div>`;
         return;
       }
       if (!filtered.length) {
@@ -1105,7 +1228,7 @@
         const isCombo = item.type === "combo";
         const created = formatDate(item.createdAt);
         return `<div class="admin-product-row">
-          <div class="admin-product-thumb">${item.image ? `<img src="${escapeHTML(item.image)}" alt="" loading="lazy">` : `<span aria-hidden="true">${isCombo ? "✦" : escapeHTML((item.title || "?").trim().charAt(0).toUpperCase())}</span>`}</div>
+          <div class="admin-product-thumb">${item.image ? `<img src="${escapeHTML(item.image)}" alt="" loading="lazy">` : `<span aria-hidden="true">${isCombo ? icon("gift") : escapeHTML((item.title || "?").trim().charAt(0).toUpperCase())}</span>`}</div>
           <div class="admin-product-info">
             <strong>${escapeHTML(item.title)}</strong>
             <div class="admin-product-sub"><span class="admin-type-badge${isCombo ? " combo" : ""}">${isCombo ? "Combo" : "Producto"}</span>${item.tag ? `<span class="tag">${escapeHTML(item.tag)}</span>` : ""}</div>
@@ -1240,7 +1363,8 @@
     loadStore().catch(error => {
       console.error("No se pudo cargar el catálogo de Colflix", error);
       showToast("No se pudo conectar con el catálogo. Actualiza la página para reintentar.");
-    });
+    }).finally(hideLoader);
+    setTimeout(hideLoader, 3500);
 
     $("adminLaunch").addEventListener("click", event => { event.preventDefault(); openGate(); });
     document.querySelectorAll("[data-close-gate]").forEach(button => button.addEventListener("click", () => closeGate()));
@@ -1528,9 +1652,37 @@
       if (!cart.length) { showToast("Agrega un plan al carrito para continuar"); return; }
       window.open(buildOrderWhatsAppUrl(), "_blank", "noopener,noreferrer");
     });
-    const customerTrack = $("customerTrack");
-    $("customersPrev").addEventListener("click", () => customerTrack.scrollBy({ left: -customerTrack.clientWidth * .82, behavior: "smooth" }));
-    $("customersNext").addEventListener("click", () => customerTrack.scrollBy({ left: customerTrack.clientWidth * .82, behavior: "smooth" }));
+    document.querySelectorAll("[data-scroll]").forEach(button => button.addEventListener("click", () => {
+      const track = $(button.dataset.scroll);
+      track.scrollBy({ left: Number(button.dataset.dir) * track.clientWidth * .8, behavior: reducedMotion ? "auto" : "smooth" });
+    }));
+    $("recTabs").addEventListener("click", event => {
+      const tab = event.target.closest("[data-rec-tab]");
+      if (!tab || tab.dataset.recTab === recTab) return;
+      recTab = tab.dataset.recTab;
+      renderRecommendations();
+      document.querySelector(`[data-rec-tab="${recTab}"]`).focus({ preventScroll: true });
+    });
+    reveal([...document.querySelectorAll(".section-heading, .customer-card, .why-card, .support-banner, .faq-list details")]);
+
+    /* Marca en la barra la sección que se está viendo */
+    const rail = $("categoryRail");
+    const railLinks = [...rail.querySelectorAll("a")];
+    const railSections = railLinks.map(link => document.querySelector(link.hash));
+    let railCurrent = null;
+    function updateRail() {
+      const line = innerHeight * .4;
+      let index = -1;
+      railSections.forEach((section, i) => { if (section.getBoundingClientRect().top < line) index = i; });
+      const link = railLinks[index] || null;
+      if (link === railCurrent) return;
+      railCurrent = link;
+      railLinks.forEach(item => item.setAttribute("aria-current", String(item === link)));
+      if (link) rail.scrollTo({ left: link.offsetLeft - (rail.clientWidth - link.offsetWidth) / 2, behavior: reducedMotion ? "auto" : "smooth" });
+    }
+    let railFrame = 0;
+    addEventListener("scroll", () => { if (!railFrame) railFrame = requestAnimationFrame(() => { railFrame = 0; updateRail(); }); }, { passive: true });
+    updateRail();
   </script>
 </body>
 </html>
