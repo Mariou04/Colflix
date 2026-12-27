@@ -185,7 +185,7 @@
     .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
     .product-card { position: relative; display: flex; flex-direction: column; overflow: hidden; padding: 20px; border: 1px solid var(--line); border-radius: 24px; background: linear-gradient(180deg, #101929, #0A101B); transition: transform .3s var(--ease), border-color .3s; }
     .product-card:hover { transform: translateY(-5px); border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
-    .card-photo { display: block; width: calc(100% + 40px); max-width: none; aspect-ratio: 16 / 10; margin: -20px -20px 18px; object-fit: cover; }
+    .card-photo { display: block; width: 56px; height: 56px; flex: 0 0 auto; aspect-ratio: 1; margin: 0 0 16px; padding: 6px; overflow: hidden; border: 1px solid #ffffff18; border-radius: 16px; object-fit: contain; background: #F5F8FC; }
     .service-icon { width: 54px; height: 54px; display: grid; place-items: center; margin-bottom: 16px; border-radius: 16px; color: white; background: var(--gradient); font: 800 1.3rem var(--display); }
     .tag { align-self: flex-start; padding: 4px 10px; border-radius: 99px; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); font-size: .78rem; font-weight: 700; }
     .product-card h3 { margin: 11px 0 6px; font: 700 1.14rem/1.25 var(--display); letter-spacing: -.01em; }
@@ -196,11 +196,21 @@
     /* Con pocos productos las tarjetas se acuestan para no dejar un hueco */
     @media (min-width: 761px) {
       .grid.few { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .grid.few .product-card.has-photo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); column-gap: 22px; grid-template-rows: auto auto 1fr auto auto; }
-      .grid.few .has-photo .card-photo { grid-row: 1 / -1; width: calc(100% + 20px); height: calc(100% + 40px); min-height: 262px; aspect-ratio: auto; margin: -20px 0 -20px -20px; }
-      .grid.few .has-photo > :not(.card-photo) { grid-column: 2; }
-      .grid.few .has-photo .tag { justify-self: start; }
     }
+    .catalog-categories { display: grid; gap: 38px; }
+    .catalog-category { min-width: 0; }
+    .catalog-category .section-heading { margin-bottom: 17px; }
+    .catalog-category .section-title { font-size: clamp(1.35rem, 2.2vw, 1.8rem); }
+    .catalog-category .grid { scroll-margin-top: 150px; }
+    .category-manager { display: grid; gap: 12px; margin: 0 0 20px; padding: 16px; border: 1px solid #ffffff17; border-radius: 16px; background: #0B1119aa; }
+    .category-manager-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .category-manager-head strong { font-size: .88rem; }
+    .category-manager-head span { color: var(--muted); font-size: .75rem; }
+    .category-create-form { display: flex; gap: 9px; }
+    .category-create-form .admin-field { flex: 1 1 auto; min-width: 0; }
+    .category-list { display: flex; flex-wrap: wrap; gap: 7px; }
+    .category-chip { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border: 1px solid #354C68; border-radius: 99px; color: #DCE7F5; background: #111B29; font-size: .74rem; }
+    .category-chip small { color: #94A6BC; }
     .empty-filter { grid-column: 1/-1; margin: 0; padding: 34px; border: 1px dashed #2A3E5C; border-radius: 22px; color: var(--muted); text-align: center; }
     .skeleton { height: 330px; border-radius: 24px; background: linear-gradient(100deg, #0C1422 30%, #16233A 50%, #0C1422 70%) 0 0 / 250% 100%; animation: shimmer 1.4s linear infinite; }
     @keyframes shimmer { from { background-position: 125% 0; } to { background-position: -125% 0; } }
@@ -434,7 +444,7 @@
       .section-count { display: none; }
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
       .product-card { padding: 13px; border-radius: 20px; }
-      .card-photo { width: calc(100% + 26px); margin: -13px -13px 13px; }
+      .card-photo { width: 46px; height: 46px; margin: 0 0 11px; padding: 5px; border-radius: 13px; }
       .service-icon { width: 44px; height: 44px; margin-bottom: 11px; border-radius: 13px; font-size: 1.1rem; }
       .tag { font-size: .72rem; }
       .product-card h3 { margin: 9px 0 4px; font-size: 1rem; }
@@ -477,6 +487,8 @@
       .admin-product-meta small { margin-top: 0; }
       .admin-row-actions { grid-column: 2; justify-content: flex-start; }
       .admin-split { grid-template-columns: 1fr; }
+      .category-create-form { align-items: stretch; flex-direction: column; }
+      .category-create-form .button { width: 100%; }
     }
     @media (max-width: 380px) {
       .social-links { gap: 0; padding-left: 0; }
@@ -656,7 +668,7 @@
 
       <section class="section" id="catalogo">
         <div class="section-heading"><div><h2 class="section-title">Elige tu plataforma</h2><p class="section-caption">El entretenimiento que va contigo, por 30 días.</p></div><span class="section-count" id="catalogCount" aria-live="polite"></span></div>
-        <div class="grid" id="itemGrid" aria-live="polite"></div>
+        <div class="catalog-categories" id="itemGrid" aria-live="polite"></div>
       </section>
 
       <section class="section" id="recomendaciones" aria-labelledby="recTitle">
@@ -793,6 +805,15 @@
                 <button type="button" data-admin-filter="combo" aria-pressed="false">Combos</button>
               </div>
             </div>
+            <div class="category-manager">
+              <div class="category-manager-head"><strong>Categorías de la tienda</strong><span>Organiza los productos por tema</span></div>
+              <form class="category-create-form" id="categoryForm">
+                <input class="admin-field" id="categoryName" maxlength="48" placeholder="Ej. Series y películas" aria-label="Nombre de la categoría" required>
+                <button class="button button-small" id="categorySubmit" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> Crear categoría</button>
+              </form>
+              <p class="admin-error" id="categoryError" hidden></p>
+              <div class="category-list" id="categoryList" aria-live="polite"></div>
+            </div>
             <p class="admin-list-status" id="adminListStatus" aria-live="polite"></p>
             <div class="admin-list" id="adminItemList" aria-live="polite"></div>
           </section>
@@ -838,6 +859,7 @@
             <label for="itemPrice">Precio en COP<input id="itemPrice" type="number" min="1" step="1" inputmode="numeric" placeholder="Ej. 25000" required></label>
             <label for="itemImage">Fotografía (opcional)<input id="itemImage" type="file" accept="image/jpeg,image/png,image/webp"></label>
           </div>
+          <label for="itemCategory">Categoría<select id="itemCategory"><option value="">Sin categoría</option></select></label>
           <div class="image-preview" id="imagePreview" hidden><img id="previewImage" alt="Vista previa de la fotografía"><div><strong id="imagePreviewTitle">Fotografía seleccionada</strong><small id="imagePreviewNote">JPG, PNG o WebP hasta 5 MB.</small></div></div>
           <p class="admin-hint" id="imageHint">Formatos permitidos: JPG, PNG o WebP. Tamaño máximo: 5 MB.</p>
           <p class="admin-error" id="catalogError" hidden></p>
@@ -864,8 +886,8 @@
     const ADMIN_CODE = "colflix";
     const IMAGE_BUCKET = "catalog-images";
     const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
-    const DEFAULT_STATE = { theme: "christmas", headline: "Tu próxima historia empieza aquí.", description: "Disfruta tu entretenimiento favorito sin pagar de más.", featuredId: "", items: [] };
-    const CATALOG_COLUMNS = "id,item_type,tag,title,description,price,image_path,sort_order,created_at";
+    const DEFAULT_STATE = { theme: "christmas", headline: "Tu próxima historia empieza aquí.", description: "Disfruta tu entretenimiento favorito sin pagar de más.", featuredId: "", categories: [], items: [] };
+    const CATALOG_COLUMNS = "id,item_type,tag,title,description,price,image_path,category_id,sort_order,created_at";
     const $ = id => document.getElementById(id);
     const money = value => "$" + Number(value).toLocaleString("es-CO");
     const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
@@ -1005,7 +1027,7 @@
     function fromCatalogRow(row) {
       const directImage = /^https?:\/\//i.test(row.image_path || "") || (row.image_path || "").startsWith("/");
       const image = row.image_path ? (directImage ? row.image_path : supabaseClient.storage.from(IMAGE_BUCKET).getPublicUrl(row.image_path).data.publicUrl) : "";
-      return { id: row.id, type: row.item_type, tag: row.tag, title: row.title, description: row.description, price: Number(row.price), image, imagePath: directImage ? "" : row.image_path, createdAt: row.created_at || "" };
+      return { id: row.id, type: row.item_type, tag: row.tag, title: row.title, description: row.description, price: Number(row.price), image, imagePath: directImage ? "" : row.image_path, categoryId: row.category_id || "", createdAt: row.created_at || "" };
     }
     async function saveSettings(changes) {
       const { data, error } = await supabaseClient.from("store_settings").update(changes).eq("id", 1).select("id");
@@ -1026,20 +1048,23 @@
       storeError = "";
       updateAdminStatus();
       renderAdminList();
-      const [settingsResult, itemsResult] = await Promise.all([
+      const [settingsResult, itemsResult, categoriesResult] = await Promise.all([
         supabaseClient.from("store_settings").select("theme,banner_headline,banner_description,featured_combo_id").eq("id", 1).maybeSingle(),
-        supabaseClient.from("catalog_items").select(CATALOG_COLUMNS).eq("is_active", true).order("sort_order").order("created_at", { ascending: false })
+        supabaseClient.from("catalog_items").select(CATALOG_COLUMNS).eq("is_active", true).order("sort_order").order("created_at", { ascending: false }),
+        supabaseClient.from("catalog_categories").select("id,name,sort_order").order("sort_order").order("name")
       ]);
       if (requestId !== storeRequest) return;
       try {
         if (settingsResult.error) throw settingsResult.error;
         if (itemsResult.error) throw itemsResult.error;
+        if (categoriesResult.error) throw categoriesResult.error;
         const settings = settingsResult.data;
         state = {
           theme: settings?.theme || DEFAULT_STATE.theme,
           headline: settings?.banner_headline || DEFAULT_STATE.headline,
           description: settings?.banner_description || DEFAULT_STATE.description,
           featuredId: settings?.featured_combo_id || "",
+          categories: categoriesResult.data || [],
           items: (itemsResult.data || []).map(fromCatalogRow)
         };
         storeStatus = "ready";
@@ -1049,7 +1074,7 @@
         renderCatalog(); renderAdminList(); updateAdminStatus();
         throw error;
       }
-      renderCatalog(); renderAdminList(); updateBannerForm(); applyTheme();
+      renderCatalog(); renderAdminList(); renderCategoryManager(); updateBannerForm(); applyTheme();
       updateAdminStatus();
       $("heroHeadline").textContent = state.headline;
       $("heroDescription").textContent = state.description;
@@ -1057,6 +1082,7 @@
     function products() { return state.items.filter(item => item.type === "product"); }
     function combos() { return state.items.filter(item => item.type === "combo"); }
     function findItem(id) { return state.items.find(item => item.id === id); }
+    function categoryName(id) { return state.categories.find(category => category.id === id)?.name || "Sin categoría"; }
     function productCard(item) {
       const isCombo = item.type === "combo";
       const title = escapeHTML(item.title);
@@ -1077,11 +1103,45 @@
         : `<p class="empty-filter">${emptyText}</p>`;
       if (items.length) reveal([...grid.children]);
     }
+    function renderCategoryManager() {
+      const list = $("categoryList");
+      if (!list) return;
+      list.innerHTML = state.categories.length
+        ? state.categories.map(category => {
+            const count = state.items.filter(item => item.categoryId === category.id).length;
+            return `<span class="category-chip">${escapeHTML(category.name)} <small>${count}</small></span>`;
+          }).join("")
+        : '<span class="admin-hint">Todavía no hay categorías.</span>';
+    }
+    function updateItemCategoryOptions(selectedId = "") {
+      const select = $("itemCategory");
+      select.innerHTML = `<option value="">Sin categoría</option>${state.categories.map(category => `<option value="${escapeHTML(category.id)}">${escapeHTML(category.name)}</option>`).join("")}`;
+      select.value = state.categories.some(category => category.id === selectedId) ? selectedId : "";
+    }
     function renderCatalog() {
       const loading = storeStatus === "loading" && !state.items.length;
       const failed = storeStatus === "error" && !state.items.length;
       const failText = "No se pudo cargar el catálogo. Actualiza la página para reintentar.";
-      renderGrid($("itemGrid"), products(), loading, failed ? failText : "Aún no hay plataformas publicadas. Escríbenos por WhatsApp y te contamos qué hay disponible.");
+      const itemGrid = $("itemGrid");
+      const productItems = products();
+      if (loading) {
+        itemGrid.innerHTML = `<div class="grid">${'<div class="skeleton" aria-hidden="true"></div>'.repeat(4)}</div>`;
+      } else if (!productItems.length) {
+        itemGrid.innerHTML = `<p class="empty-filter">${failed ? failText : "Aún no hay plataformas publicadas. Escríbenos por WhatsApp y te contamos qué hay disponible."}</p>`;
+      } else {
+        const groups = state.categories.map(category => ({
+          id: category.id,
+          name: category.name,
+          items: productItems.filter(item => item.categoryId === category.id)
+        })).filter(group => group.items.length);
+        const uncategorized = productItems.filter(item => !state.categories.some(category => category.id === item.categoryId));
+        if (uncategorized.length) groups.push({ id: "uncategorized", name: "Sin categoría", items: uncategorized });
+        itemGrid.innerHTML = groups.map((group, index) => `<section class="catalog-category" aria-labelledby="catalogCategory${index}">
+          <div class="section-heading"><div><h3 class="section-title" id="catalogCategory${index}">${escapeHTML(group.name)}</h3></div><span class="section-count">${group.items.length} ${group.items.length === 1 ? "opción" : "opciones"}</span></div>
+          <div class="grid${group.items.length < 3 ? " few" : ""}">${group.items.map(productCard).join("")}</div>
+        </section>`).join("");
+        reveal([...itemGrid.querySelectorAll(".product-card")]);
+      }
       renderGrid($("comboGrid"), combos(), loading, failed ? failText : "Aún no hay combos publicados. Escríbenos por WhatsApp y armamos uno para ti.");
       $("catalogCount").textContent = loading ? "Cargando catálogo..." : failed ? "Catálogo no disponible" : `${state.items.length} ${state.items.length === 1 ? "opción disponible" : "opciones disponibles"}`;
       renderFeatured();
@@ -1209,7 +1269,7 @@
       const filtered = items.filter(item => {
         if (adminFilter !== "all" && item.type !== adminFilter) return false;
         if (!query) return true;
-        return [item.title, item.tag, item.description, item.type === "combo" ? "combo" : "producto"].some(value => String(value || "").toLowerCase().includes(query));
+        return [item.title, item.tag, item.description, categoryName(item.categoryId), item.type === "combo" ? "combo" : "producto"].some(value => String(value || "").toLowerCase().includes(query));
       });
       if (storeStatus === "error" && items.length) {
         $("adminListStatus").textContent = "No se pudo actualizar el catálogo. Se muestran los últimos datos cargados.";
@@ -1231,7 +1291,7 @@
           <div class="admin-product-thumb">${item.image ? `<img src="${escapeHTML(item.image)}" alt="" loading="lazy">` : `<span aria-hidden="true">${isCombo ? icon("gift") : escapeHTML((item.title || "?").trim().charAt(0).toUpperCase())}</span>`}</div>
           <div class="admin-product-info">
             <strong>${escapeHTML(item.title)}</strong>
-            <div class="admin-product-sub"><span class="admin-type-badge${isCombo ? " combo" : ""}">${isCombo ? "Combo" : "Producto"}</span>${item.tag ? `<span class="tag">${escapeHTML(item.tag)}</span>` : ""}</div>
+            <div class="admin-product-sub"><span class="admin-type-badge${isCombo ? " combo" : ""}">${isCombo ? "Combo" : "Producto"}</span>${item.tag ? `<span class="tag">${escapeHTML(item.tag)}</span>` : ""}<span class="admin-type-badge">${escapeHTML(categoryName(item.categoryId))}</span></div>
             <small>${escapeHTML(item.description)}</small>
           </div>
           <div class="admin-product-meta"><strong>${money(item.price)}</strong><small>COP${created ? ` · ${escapeHTML(created)}` : ""}</small></div>
@@ -1319,6 +1379,7 @@
       $("itemEditorTitle").textContent = item ? `Editar ${isCombo ? "combo" : "producto"}` : "Nuevo producto";
       $("itemEditorHint").textContent = item ? "Modifica los datos y guarda para actualizar la tienda." : "Completa los datos para publicarlo en la tienda.";
       $("catalogSubmit").textContent = item ? "Guardar cambios" : "Publicar en la tienda";
+      updateItemCategoryOptions(item?.categoryId || "");
       if (item) {
         $("itemType").value = item.type;
         $("itemTag").value = item.tag;
@@ -1430,6 +1491,36 @@
       adminQuery = $("adminSearch").value;
       renderAdminList();
     });
+    $("categoryForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const name = $("categoryName").value.trim();
+      const errorEl = $("categoryError");
+      const submit = $("categorySubmit");
+      errorEl.hidden = true;
+      if (!name) return;
+      if (state.categories.some(category => category.name.toLocaleLowerCase("es") === name.toLocaleLowerCase("es"))) {
+        errorEl.textContent = "Ya existe una categoría con ese nombre.";
+        errorEl.hidden = false;
+        return;
+      }
+      submit.disabled = true;
+      try {
+        const sortOrder = Math.max(0, ...state.categories.map(category => Number(category.sort_order) || 0)) + 10;
+        const { data, error } = await supabaseClient.from("catalog_categories").insert({ name, sort_order: sortOrder }).select("id,name,sort_order").single();
+        if (error) throw error;
+        state.categories.push(data);
+        state.categories.sort((a, b) => a.sort_order - b.sort_order || a.name.localeCompare(b.name, "es"));
+        $("categoryForm").reset();
+        renderCategoryManager();
+        renderCatalog();
+        showToast("Categoría creada");
+      } catch (reason) {
+        errorEl.textContent = friendlyError(reason);
+        errorEl.hidden = false;
+      } finally {
+        submit.disabled = false;
+      }
+    });
     $("newItemButton").addEventListener("click", () => openItemEditor());
     $("closeItemEditor").addEventListener("click", () => closeItemEditor());
     $("cancelItemEditor").addEventListener("click", () => closeItemEditor());
@@ -1526,7 +1617,8 @@
           tag: $("itemTag").value.trim(),
           title: $("itemTitle").value.trim(),
           description: $("itemDescription").value.trim(),
-          price: Number($("itemPrice").value)
+          price: Number($("itemPrice").value),
+          category_id: $("itemCategory").value || null
         };
         if (!payload.tag || !payload.title || !payload.description) throw new Error("Completa el tipo, la etiqueta, el título y la descripción.");
         if (!Number.isInteger(payload.price) || payload.price <= 0) throw new Error("El precio debe ser un número entero mayor que cero.");
@@ -1556,7 +1648,7 @@
           state.items.unshift(created);
           showToast(`${created.type === "combo" ? "Combo" : "Producto"} publicado en la tienda`);
         }
-        renderCatalog(); renderAdminList(); updateBannerForm();
+        renderCatalog(); renderAdminList(); renderCategoryManager(); updateBannerForm();
         closeItemEditor(false);
       } catch (reason) {
         if (uploadedPath && !saved) await supabaseClient.storage.from(IMAGE_BUCKET).remove([uploadedPath]).catch(() => {});
@@ -1603,7 +1695,7 @@
         if (!data || !data.length) throw new Error("La base de datos no permitió eliminar este elemento (permisos de administrador).");
         state.items = state.items.filter(item => item.id !== removed.id);
         if (state.featuredId === removed.id) state.featuredId = "";
-        renderCatalog(); renderAdminList(); updateBannerForm();
+        renderCatalog(); renderAdminList(); renderCategoryManager(); updateBannerForm();
         if (removed.imagePath) {
           const { error: imageError } = await supabaseClient.storage.from(IMAGE_BUCKET).remove([removed.imagePath]);
           showToast(imageError ? "Elemento eliminado; no se pudo borrar su foto" : "Elemento eliminado");
