@@ -58,11 +58,11 @@ from public.catalog_categories as category
 where category.name = case
   when item.item_type = 'combo'
     or item.title ilike any (array[
-      'Netflix %', 'Disney+ %', 'Amazon Prime %', 'HBO Max %', 'Universal+ %',
-      'Apple TV %', 'Plex %', 'Paramount+ %', 'Viki Rakuten %', 'Crunchyroll %', 'ViX+ %'
+      'Netflix%', 'Disney+%', 'Amazon Prime%', 'HBO Max%', 'Universal+%',
+      'Apple TV%', 'Plex%', 'Paramount+%', 'Viki%', 'Crunchyroll%', 'ViX+%', 'Mubi%'
     ]) then 'Series y películas'
   when item.title ilike 'YouTube %' or item.title ilike 'Spotify %' then 'Música'
-  when item.title ilike 'IPTV %' or item.title ilike 'Magis TV %' or item.title ilike 'DirecTV GO %' then 'TV en vivo y deportes'
+  when item.title ilike 'IPTV%' or item.title ilike 'Magis TV%' or item.title ilike 'DirecTV GO%' or item.title ilike 'Flujo TV%' then 'TV en vivo y deportes'
   when item.title ilike 'Canva %' then 'Diseño y creatividad'
   when item.title ilike 'Office 365 %' then 'Trabajo y productividad'
   when item.title ilike 'ChatGPT %' then 'Inteligencia artificial'
