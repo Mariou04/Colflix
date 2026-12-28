@@ -1,14 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
-  <defs>
-    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#111B2C"/><stop offset="1" stop-color="#080D17"/></linearGradient>
-    <radialGradient id="glow"><stop stop-color="#E96937" stop-opacity=".58"/><stop offset="1" stop-color="#E96937" stop-opacity="0"/></radialGradient>
-  </defs>
-  <rect width="1200" height="750" fill="url(#bg)"/>
-  <circle cx="935" cy="210" r="385" fill="url(#glow)"/>
-  <rect x="28" y="28" width="1144" height="694" rx="48" fill="none" stroke="#E96937" stroke-opacity=".38" stroke-width="3"/>
-  <circle cx="600" cy="310" r="142" fill="#E96937" fill-opacity=".16" stroke="#E96937" stroke-opacity=".7" stroke-width="3"/>
-  <path d="M566 244v132l112-66z" fill="#E96937"/>
-  <text x="600" y="535" text-anchor="middle" fill="#F6F8FC" font-family="Arial, sans-serif" font-size="82" font-weight="700" letter-spacing="1">Office 365</text>
-  <path d="M390 592h420" stroke="#E96937" stroke-width="3" stroke-linecap="round" opacity=".75"/>
-  <text x="600" y="650" text-anchor="middle" fill="#9BAAC0" font-family="Arial, sans-serif" font-size="27" font-weight="600" letter-spacing="6">COLFLIX · APPS Y SERVICIOS</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f46a3a"/><stop offset="1" stop-color="#b72c48"/></linearGradient></defs>
+  <rect x="5" y="5" width="118" height="118" rx="30" fill="url(#bg)"/>
+  <path d="M35 40 63 28l31 12v48L63 100 35 88V40Zm13 8v32l15 7 18-7V48l-18-7-15 7Z" fill="#fff" fill-opacity=".95" fill-rule="evenodd"/>
+  <path d="M63 41v46l18-7V48l-18-7Z" fill="#fff" fill-opacity=".5"/>
+  <rect x="43" y="84" width="42" height="22" rx="11" fill="#fff"/>
+  <text x="64" y="100" text-anchor="middle" fill="#b72c48" font-family="Arial,sans-serif" font-size="13" font-weight="800">365</text>
 </svg>

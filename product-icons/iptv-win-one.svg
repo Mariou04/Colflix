@@ -1,14 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
-  <defs>
-    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#111B2C"/><stop offset="1" stop-color="#080D17"/></linearGradient>
-    <radialGradient id="glow"><stop stop-color="#27A3F2" stop-opacity=".58"/><stop offset="1" stop-color="#27A3F2" stop-opacity="0"/></radialGradient>
-  </defs>
-  <rect width="1200" height="750" fill="url(#bg)"/>
-  <circle cx="935" cy="210" r="385" fill="url(#glow)"/>
-  <rect x="28" y="28" width="1144" height="694" rx="48" fill="none" stroke="#27A3F2" stroke-opacity=".38" stroke-width="3"/>
-  <circle cx="600" cy="310" r="142" fill="#27A3F2" fill-opacity=".16" stroke="#27A3F2" stroke-opacity=".7" stroke-width="3"/>
-  <path d="M566 244v132l112-66z" fill="#27A3F2"/>
-  <text x="600" y="535" text-anchor="middle" fill="#F6F8FC" font-family="Arial, sans-serif" font-size="80" font-weight="700" letter-spacing="1">IPTV · WIN+</text>
-  <path d="M390 592h420" stroke="#27A3F2" stroke-width="3" stroke-linecap="round" opacity=".75"/>
-  <text x="600" y="650" text-anchor="middle" fill="#9BAAC0" font-family="Arial, sans-serif" font-size="27" font-weight="600" letter-spacing="6">COLFLIX · TV EN VIVO</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#244f80"/><stop offset="1" stop-color="#101e39"/></linearGradient></defs>
+  <rect x="5" y="5" width="118" height="118" rx="30" fill="url(#bg)"/>
+  <path d="m45 28 19 17 19-17" fill="none" stroke="#8fcaff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="25" y="44" width="78" height="50" rx="12" fill="#eaf6ff"/>
+  <path d="M57 57v24l21-12-21-12Z" fill="#2877bf"/>
+  <rect x="43" y="98" width="42" height="19" rx="9.5" fill="#62b5ff"/>
+  <text x="64" y="112" text-anchor="middle" fill="#102744" font-family="Arial,sans-serif" font-size="12" font-weight="800">1 MES</text>
 </svg>

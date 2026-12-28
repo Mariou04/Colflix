@@ -1,14 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
-  <defs>
-    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#111B2C"/><stop offset="1" stop-color="#080D17"/></linearGradient>
-    <radialGradient id="glow"><stop stop-color="#F90" stop-opacity=".58"/><stop offset="1" stop-color="#F90" stop-opacity="0"/></radialGradient>
-  </defs>
-  <rect width="1200" height="750" fill="url(#bg)"/>
-  <circle cx="935" cy="210" r="385" fill="url(#glow)"/>
-  <rect x="28" y="28" width="1144" height="694" rx="48" fill="none" stroke="#F90" stroke-opacity=".38" stroke-width="3"/>
-  <circle cx="600" cy="310" r="142" fill="#F90" fill-opacity=".16" stroke="#F90" stroke-opacity=".7" stroke-width="3"/>
-  <path d="M566 244v132l112-66z" fill="#F90"/>
-  <text x="600" y="535" text-anchor="middle" fill="#F6F8FC" font-family="Arial, sans-serif" font-size="66" font-weight="700" letter-spacing="1">Pornhub Premium</text>
-  <path d="M390 592h420" stroke="#F90" stroke-width="3" stroke-linecap="round" opacity=".75"/>
-  <text x="600" y="650" text-anchor="middle" fill="#9BAAC0" font-family="Arial, sans-serif" font-size="27" font-weight="600" letter-spacing="6">COLFLIX · APPS Y SERVICIOS</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#242424"/><stop offset="1" stop-color="#090909"/></linearGradient></defs>
+  <rect x="5" y="5" width="118" height="118" rx="30" fill="url(#bg)"/>
+  <circle cx="64" cy="64" r="43" fill="#fff"/>
+  <path d="M49 43h22c17 0 27 8 27 22s-10 22-27 22H62v13H49V43Zm22 32c8 0 13-4 13-10s-5-10-13-10H62v20h9Z" fill="#171717"/>
+  <rect x="72" y="72" width="40" height="23" rx="6" fill="#ff9b00"/>
+  <text x="92" y="89" text-anchor="middle" fill="#151515" font-family="Arial,sans-serif" font-size="16" font-weight="800">hub</text>
+  <path d="m96 25 3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Z" fill="#ffb334"/>
 </svg>

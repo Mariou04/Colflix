@@ -1025,9 +1025,12 @@
       return date.toLocaleDateString("es-CO", { day: "2-digit", month: "short", year: "numeric" });
     }
     function fromCatalogRow(row) {
-      const directImage = /^https?:\/\//i.test(row.image_path || "") || (row.image_path || "").startsWith("/");
-      const image = row.image_path ? (directImage ? row.image_path : supabaseClient.storage.from(IMAGE_BUCKET).getPublicUrl(row.image_path).data.publicUrl) : "";
-      return { id: row.id, type: row.item_type, tag: row.tag, title: row.title, description: row.description, price: Number(row.price), image, imagePath: directImage ? "" : row.image_path, categoryId: row.category_id || "", createdAt: row.created_at || "" };
+      const titleKey = String(row.title || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      const isHboNetflixCombo = row.item_type === "combo" && titleKey.includes("hbo") && titleKey.includes("netflix");
+      const imagePath = isHboNetflixCombo ? "/product-icons/combo-hbo-netflix.svg" : row.image_path;
+      const directImage = /^https?:\/\//i.test(imagePath || "") || (imagePath || "").startsWith("/");
+      const image = imagePath ? (directImage ? imagePath : supabaseClient.storage.from(IMAGE_BUCKET).getPublicUrl(imagePath).data.publicUrl) : "";
+      return { id: row.id, type: row.item_type, tag: row.tag, title: row.title, description: row.description, price: Number(row.price), image, imagePath: directImage ? "" : imagePath, categoryId: row.category_id || "", createdAt: row.created_at || "" };
     }
     async function saveSettings(changes) {
       const { data, error } = await supabaseClient.from("store_settings").update(changes).eq("id", 1).select("id");

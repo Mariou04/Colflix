@@ -1,14 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
-  <defs>
-    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#111B2C"/><stop offset="1" stop-color="#080D17"/></linearGradient>
-    <radialGradient id="glow"><stop stop-color="#2E7CF6" stop-opacity=".58"/><stop offset="1" stop-color="#2E7CF6" stop-opacity="0"/></radialGradient>
-  </defs>
-  <rect width="1200" height="750" fill="url(#bg)"/>
-  <circle cx="935" cy="210" r="385" fill="url(#glow)"/>
-  <rect x="28" y="28" width="1144" height="694" rx="48" fill="none" stroke="#2E7CF6" stroke-opacity=".38" stroke-width="3"/>
-  <circle cx="600" cy="310" r="142" fill="#2E7CF6" fill-opacity=".16" stroke="#2E7CF6" stroke-opacity=".7" stroke-width="3"/>
-  <path d="M566 244v132l112-66z" fill="#2E7CF6"/>
-  <text x="600" y="535" text-anchor="middle" fill="#F6F8FC" font-family="Arial, sans-serif" font-size="76" font-weight="700" letter-spacing="1">DIRECTV GO</text>
-  <path d="M390 592h420" stroke="#2E7CF6" stroke-width="3" stroke-linecap="round" opacity=".75"/>
-  <text x="600" y="650" text-anchor="middle" fill="#9BAAC0" font-family="Arial, sans-serif" font-size="27" font-weight="600" letter-spacing="6">COLFLIX · TV EN VIVO</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#143c81"/><stop offset="1" stop-color="#07172f"/></linearGradient><linearGradient id="play" x2="1" y2="1"><stop stop-color="#59ccff"/><stop offset="1" stop-color="#3881ff"/></linearGradient></defs>
+  <rect x="5" y="5" width="118" height="118" rx="30" fill="url(#bg)"/>
+  <circle cx="64" cy="59" r="38" fill="#fff" fill-opacity=".08" stroke="#92c9ff" stroke-opacity=".44" stroke-width="2"/>
+  <path d="M54 39 82 59 54 79V39Z" fill="url(#play)"/>
+  <rect x="42" y="91" width="44" height="20" rx="10" fill="#eaf5ff"/>
+  <text x="64" y="105" text-anchor="middle" fill="#12346c" font-family="Arial,sans-serif" font-size="12" font-weight="800" letter-spacing="1">GO</text>
 </svg>
