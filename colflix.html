@@ -139,6 +139,10 @@
     body[data-theme="halloween"] .spotlight-inner { border-color: #6B4A8F; background: linear-gradient(180deg, #2A1B52, #0A0916 72%); box-shadow: 0 30px 70px #000a, 0 0 0 9px #FF9A3D12; }
     .spotlight-photo { position: absolute; inset: 0 0 auto; width: 100%; height: 68%; object-fit: cover; -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
     .spotlight-photo.poster { height: 100%; -webkit-mask-image: linear-gradient(#000 45%, #0003 82%); mask-image: linear-gradient(#000 45%, #0003 82%); }
+    .spotlight-combo-visual { position: absolute; inset: 0 0 auto; display: flex; align-items: center; justify-content: center; height: 68%; overflow: hidden; padding: 20px 18px 28px; -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
+    .spotlight-combo-visual img { position: relative; width: 47%; max-width: 154px; height: 66%; min-height: 150px; padding: 12px; border: 2px solid #ffffffc9; border-radius: 22px; object-fit: contain; background: #F5F8FC; box-shadow: 0 20px 38px #0008; }
+    .spotlight-combo-visual img:first-child { transform: translateY(-6px) rotate(-5deg); }
+    .spotlight-combo-visual img + img { margin-left: -22px; transform: translateY(13px) rotate(5deg); }
     .spotlight-label { position: relative; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 9px; color: var(--accent); font-size: .82rem; font-weight: 700; }
     .spotlight-label .ic { color: var(--accent); }
     .spotlight-bottom { position: relative; }
@@ -186,6 +190,10 @@
     .product-card { position: relative; display: flex; flex-direction: column; overflow: hidden; padding: 20px; border: 1px solid var(--line); border-radius: 24px; background: linear-gradient(180deg, #101929, #0A101B); transition: transform .3s var(--ease), border-color .3s; }
     .product-card:hover { transform: translateY(-5px); border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
     .card-photo { display: block; width: 56px; height: 56px; flex: 0 0 auto; aspect-ratio: 1; margin: 0 0 16px; padding: 6px; overflow: hidden; border: 1px solid #ffffff18; border-radius: 16px; object-fit: contain; background: #F5F8FC; }
+    .combo-card-visual { position: relative; display: block; width: 78px; height: 62px; flex: 0 0 auto; margin: 0 0 10px; }
+    .combo-card-visual img { position: absolute; top: 0; left: 0; width: 50px; height: 50px; padding: 5px; border: 2px solid #101722; border-radius: 14px; object-fit: contain; background: #F5F8FC; box-shadow: 0 4px 12px #0007; }
+    .combo-card-visual img + img { top: 10px; left: 27px; z-index: 1; }
+    .combo-card-visual .service-icon { position: absolute; top: 0; left: 0; width: 50px; height: 50px; margin: 0; border-radius: 14px; font-size: 1rem; }
     .service-icon { width: 54px; height: 54px; display: grid; place-items: center; margin-bottom: 16px; border-radius: 16px; color: white; background: var(--gradient); font: 800 1.3rem var(--display); }
     .tag { align-self: flex-start; padding: 4px 10px; border-radius: 99px; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); font-size: .78rem; font-weight: 700; }
     .product-card h3 { margin: 11px 0 6px; font: 700 1.14rem/1.25 var(--display); letter-spacing: -.01em; }
@@ -354,6 +362,7 @@
     .admin-close:hover { border-color: #78AEF4; background: #1A2A3F; }
     .admin-form { display: grid; gap: 14px; }
     .admin-form label, .admin-label { display: grid; gap: 7px; color: #DCE7F5; font-size: .8rem; font-weight: 700; }
+    .admin-form label[hidden] { display: none; }
     .admin-form input, .admin-form textarea, .admin-form select, .admin-field { width: 100%; min-height: 45px; padding: 11px 13px; border: 1px solid #354C68; border-radius: 12px; outline: 0; color: #F9FBFF; background: #0B1119; font: inherit; font-size: .88rem; }
     .admin-form textarea { min-height: 104px; resize: vertical; }
     .admin-form input::placeholder, .admin-field::placeholder { color: #7E8DA2; }
@@ -408,6 +417,8 @@
     .admin-product-row:hover { border-color: #405F89; }
     .admin-product-thumb { width: 66px; height: 54px; display: grid; place-items: center; overflow: hidden; border-radius: 11px; color: #D6E8FF; background: linear-gradient(145deg, #24416A, #142337); font-size: 1.35rem; }
     .admin-product-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .admin-product-thumb .combo-card-visual { margin: 0; transform: scale(.7); }
+    .admin-product-thumb .combo-card-visual img { width: 50px; height: 50px; object-fit: contain; }
     .admin-product-info { min-width: 0; }
     .admin-product-info strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .93rem; }
     .admin-product-info small { display: block; margin-top: 4px; overflow: hidden; color: #A9B6C7; font-size: .74rem; text-overflow: ellipsis; white-space: nowrap; }
@@ -439,6 +450,7 @@
     .theme-choice-icon { font-size: 1.55rem !important; }
     .image-preview { display: flex; align-items: center; gap: 13px; padding: 10px; border: 1px solid #ffffff20; border-radius: 13px; background: #0B1119; }
     .image-preview img { width: 84px; height: 66px; flex: 0 0 auto; object-fit: cover; border: 1px solid #ffffff24; border-radius: 10px; }
+    .combo-image-preview img { padding: 4px; object-fit: contain; background: #F5F8FC; }
     .image-preview strong { display: block; font-size: .8rem; }
     .image-preview small { display: block; margin-top: 3px; color: var(--muted); font-size: .72rem; overflow-wrap: anywhere; }
     .admin-editor-overlay { position: fixed; z-index: 70; inset: 0; display: flex; justify-content: flex-end; background: #03060bcc; backdrop-filter: blur(6px); }
@@ -485,6 +497,9 @@
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
       .product-card { padding: 13px; border-radius: 20px; }
       .card-photo { width: 46px; height: 46px; margin: 0 0 11px; padding: 5px; border-radius: 13px; }
+      .combo-card-visual { width: 66px; height: 52px; margin-bottom: 9px; }
+      .combo-card-visual img { width: 43px; height: 43px; padding: 4px; border-radius: 12px; }
+      .combo-card-visual img + img { top: 8px; left: 23px; }
       .service-icon { width: 44px; height: 44px; margin-bottom: 11px; border-radius: 13px; font-size: 1.1rem; }
       .tag { font-size: .72rem; }
       .product-card h3 { margin: 9px 0 4px; font-size: 1rem; }
@@ -908,10 +923,12 @@
           <label for="itemDescription">Descripción<textarea id="itemDescription" maxlength="220" placeholder="¿Qué incluye este plan?" required></textarea></label>
           <div class="admin-form-row">
             <label for="itemPrice">Precio en COP<input id="itemPrice" type="number" min="1" step="1" inputmode="numeric" placeholder="Ej. 25000" required></label>
-            <label for="itemImage">Fotografía (opcional)<input id="itemImage" type="file" accept="image/jpeg,image/png,image/webp"></label>
+            <label for="itemImage">Fotografía principal<input id="itemImage" type="file" accept="image/jpeg,image/png,image/webp"></label>
           </div>
+          <label for="itemImage2" id="itemImage2Field" hidden>Segunda fotografía del combo<input id="itemImage2" type="file" accept="image/jpeg,image/png,image/webp"></label>
           <label for="itemCategory">Categoría<select id="itemCategory"><option value="">Sin categoría</option></select></label>
           <div class="image-preview" id="imagePreview" hidden><img id="previewImage" alt="Vista previa de la fotografía"><div><strong id="imagePreviewTitle">Fotografía seleccionada</strong><small id="imagePreviewNote">JPG, PNG o WebP hasta 5 MB.</small></div></div>
+          <div class="image-preview combo-image-preview" id="imagePreview2" hidden><img id="previewImage2" alt="Vista previa de la segunda fotografía"><div><strong id="imagePreviewTitle2">Segunda fotografía</strong><small id="imagePreviewNote2">JPG, PNG o WebP hasta 5 MB.</small></div></div>
           <p class="admin-hint" id="imageHint">Formatos permitidos: JPG, PNG o WebP. Tamaño máximo: 5 MB.</p>
           <p class="admin-error" id="catalogError" hidden></p>
           <div class="admin-editor-foot">
@@ -1049,7 +1066,9 @@
     let adminQuery = "";
     let editingItemId = null;
     let selectedImageFile = null;
+    let selectedImageFile2 = null;
     let previewObjectUrl = "";
+    let previewObjectUrl2 = "";
     let savingTheme = false;
     let categoryOrderSaving = false;
     let categoryOrderMessage = "Arrastra una categoría o usa las flechas para ajustar su posición.";
@@ -1086,12 +1105,38 @@
       return date.toLocaleDateString("es-CO", { day: "2-digit", month: "short", year: "numeric" });
     }
     function fromCatalogRow(row) {
-      const titleKey = String(row.title || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-      const isHboNetflixCombo = row.item_type === "combo" && titleKey.includes("hbo") && titleKey.includes("netflix");
-      const imagePath = isHboNetflixCombo ? "/product-icons/combo-hbo-netflix.svg" : row.image_path;
+      const imagePath = row.image_path;
       const directImage = /^https?:\/\//i.test(imagePath || "") || (imagePath || "").startsWith("/");
       const image = imagePath ? (directImage ? imagePath : supabaseClient.storage.from(IMAGE_BUCKET).getPublicUrl(imagePath).data.publicUrl) : "";
-      return { id: row.id, type: row.item_type, tag: row.tag, title: row.title, description: row.description, price: Number(row.price), image, imagePath: directImage ? "" : imagePath, categoryId: row.category_id || "", sortOrder: Number(row.sort_order) || 0, createdAt: row.created_at || "" };
+      const serviceIcons = [
+        { pattern: /netflix/i, path: "/product-icons/netflix.svg" },
+        { pattern: /hbo|\bmax\b/i, path: "/product-icons/hbo-max.svg" },
+        { pattern: /disney/i, path: "/product-icons/disney-plus.svg" },
+        { pattern: /prime|amazon/i, path: "/product-icons/amazon-prime.svg" },
+        { pattern: /paramount/i, path: "/product-icons/paramount-plus.svg" },
+        { pattern: /apple\s*tv/i, path: "/product-icons/apple-tv.svg" },
+        { pattern: /universal/i, path: "/product-icons/universal-plus.svg" },
+        { pattern: /plex/i, path: "/product-icons/plex.svg" },
+        { pattern: /viki/i, path: "/product-icons/viki-rakuten.svg" },
+        { pattern: /crunchyroll/i, path: "/product-icons/crunchyroll.svg" },
+        { pattern: /youtube/i, path: "/product-icons/youtube-premium.svg" },
+        { pattern: /spotify/i, path: "/product-icons/spotify-premium.svg" }
+      ];
+      const comboText = `${row.title || ""} ${row.tag || ""} ${row.description || ""}`;
+      const matches = row.item_type === "combo" ? serviceIcons.map(service => ({ ...service, index: comboText.search(service.pattern) })).filter(service => service.index >= 0).sort((a, b) => a.index - b.index) : [];
+      const image2Fallback = matches.length > 1 ? matches[matches.length - 1].path : (matches[0]?.path || image);
+      const image2Path = row.item_type === "combo" ? comboSecondStoragePath(row.id) : "";
+      const image2 = image2Path ? supabaseClient.storage.from(IMAGE_BUCKET).getPublicUrl(image2Path).data.publicUrl : image2Fallback;
+      return { id: row.id, type: row.item_type, tag: row.tag, title: row.title, description: row.description, price: Number(row.price), image, imagePath: directImage ? "" : imagePath, image2, image2Path, image2Fallback, categoryId: row.category_id || "", sortOrder: Number(row.sort_order) || 0, createdAt: row.created_at || "" };
+    }
+    // Keep the second image in a stable per-combo Storage path; catalog_items.image_path remains the primary image.
+    function comboSecondStoragePath(itemId) { return `combos/${itemId}/second`; }
+    function makeUuid() {
+      if (crypto.randomUUID) return crypto.randomUUID();
+      return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, character => {
+        const random = Math.random() * 16 | 0;
+        return (character === "x" ? random : (random & 3 | 8)).toString(16);
+      });
     }
     async function saveSettings(changes) {
       const { data, error } = await supabaseClient.from("store_settings").update(changes).eq("id", 1).select("id");
@@ -1147,10 +1192,22 @@
     function combos() { return state.items.filter(item => item.type === "combo"); }
     function findItem(id) { return state.items.find(item => item.id === id); }
     function categoryName(id) { return state.categories.find(category => category.id === id)?.name || "Sin categoría"; }
+    function comboVisual(item, featured = false) {
+      const title = escapeHTML(item.title);
+      const first = item.image
+        ? `<img src="${escapeHTML(item.image)}" alt="" loading="lazy" decoding="async">`
+        : `<span class="service-icon" aria-hidden="true">${escapeHTML((item.title || "C").trim().charAt(0).toUpperCase())}</span>`;
+      const second = item.image2
+        ? `<img src="${escapeHTML(item.image2)}" alt="" data-image-fallback="${escapeHTML(item.image2Fallback || item.image || "")}" loading="lazy" decoding="async">`
+        : "";
+      return `<div class="${featured ? "spotlight-combo-visual" : "combo-card-visual"}" role="img" aria-label="Dos imágenes de ${title}">${first}${second}</div>`;
+    }
     function productCard(item) {
       const isCombo = item.type === "combo";
       const title = escapeHTML(item.title);
-      const visual = item.image
+      const visual = isCombo
+        ? comboVisual(item)
+        : item.image
         ? `<img class="card-photo" src="${escapeHTML(item.image)}" alt="${title}" loading="lazy" decoding="async">`
         : `<span class="service-icon" aria-hidden="true">${escapeHTML((item.title || "C").trim().charAt(0).toUpperCase())}</span>`;
       return `<article class="product-card${item.image ? " has-photo" : ""}">
@@ -1435,7 +1492,7 @@
         $("spotlightContent").innerHTML = `<img class="spotlight-photo poster" src="posters/${pick.img}.webp" alt=""><span class="spotlight-label">${icon("popcorn")} Para ver hoy</span><div class="spotlight-bottom"><h2 class="poster-title">${escapeHTML(pick.title)}</h2><p class="poster-copy">Disponible en ${escapeHTML(pick.platform)}</p><a class="button" href="#recomendaciones">Ver recomendaciones</a></div>`;
         return;
       }
-      $("spotlightContent").innerHTML = `${item.image ? `<img class="spotlight-photo" src="${escapeHTML(item.image)}" alt="">` : ""}<span class="spotlight-label">${icon("flame")} Combo destacado</span><div class="spotlight-bottom"><h2 class="poster-title">${escapeHTML(item.title)}</h2><p class="poster-copy">${escapeHTML(item.description)}</p><button class="button" type="button" data-add="${escapeHTML(item.id)}"><span>Agregar combo</span><span class="price">${money(item.price)}</span></button></div>`;
+      $("spotlightContent").innerHTML = `${comboVisual(item, true)}<span class="spotlight-label">${icon("flame")} Combo destacado</span><div class="spotlight-bottom"><h2 class="poster-title">${escapeHTML(item.title)}</h2><p class="poster-copy">${escapeHTML(item.description)}</p><button class="button" type="button" data-add="${escapeHTML(item.id)}"><span>Agregar combo</span><span class="price">${money(item.price)}</span></button></div>`;
     }
     function renderCart() {
       if (Number($("cartCount").textContent) < cart.length) [$("cartCount"), $("floatCount")].forEach(badge => { badge.classList.remove("bump"); void badge.offsetWidth; badge.classList.add("bump"); });
@@ -1570,8 +1627,11 @@
       list.innerHTML = filtered.map(item => {
         const isCombo = item.type === "combo";
         const created = formatDate(item.createdAt);
+        const thumb = isCombo ? comboVisual(item) : item.image
+          ? `<img src="${escapeHTML(item.image)}" alt="" loading="lazy">`
+          : `<span aria-hidden="true">${escapeHTML((item.title || "?").trim().charAt(0).toUpperCase())}</span>`;
         return `<div class="admin-product-row">
-          <div class="admin-product-thumb">${item.image ? `<img src="${escapeHTML(item.image)}" alt="" loading="lazy">` : `<span aria-hidden="true">${isCombo ? icon("gift") : escapeHTML((item.title || "?").trim().charAt(0).toUpperCase())}</span>`}</div>
+          <div class="admin-product-thumb">${thumb}</div>
           <div class="admin-product-info">
             <strong>${escapeHTML(item.title)}</strong>
             <div class="admin-product-sub"><span class="admin-type-badge${isCombo ? " combo" : ""}">${isCombo ? "Combo" : "Producto"}</span>${item.tag ? `<span class="tag">${escapeHTML(item.tag)}</span>` : ""}<span class="admin-type-badge">${escapeHTML(categoryName(item.categoryId))}</span></div>
@@ -1641,6 +1701,10 @@
     }
     function revokePreviewObjectUrl() {
       if (previewObjectUrl) { URL.revokeObjectURL(previewObjectUrl); previewObjectUrl = ""; }
+      revokeSecondPreviewObjectUrl();
+    }
+    function revokeSecondPreviewObjectUrl() {
+      if (previewObjectUrl2) { URL.revokeObjectURL(previewObjectUrl2); previewObjectUrl2 = ""; }
     }
     function setImagePreview(src, title, note) {
       $("previewImage").src = src;
@@ -1652,9 +1716,40 @@
       $("imagePreview").hidden = true;
       $("previewImage").removeAttribute("src");
     }
+    function setSecondImagePreview(src, title, note, fallback = "") {
+      $("previewImage2").src = src;
+      if (fallback) $("previewImage2").dataset.imageFallback = fallback;
+      else delete $("previewImage2").dataset.imageFallback;
+      delete $("previewImage2").dataset.fallbackApplied;
+      $("imagePreviewTitle2").textContent = title;
+      $("imagePreviewNote2").textContent = note;
+      $("imagePreview2").hidden = false;
+    }
+    function hideSecondImagePreview() {
+      $("imagePreview2").hidden = true;
+      $("previewImage2").removeAttribute("src");
+      delete $("previewImage2").dataset.imageFallback;
+      delete $("previewImage2").dataset.fallbackApplied;
+    }
+    function syncComboImageFields() {
+      const isCombo = $("itemType").value === "combo";
+      $("itemImage2Field").hidden = !isCombo;
+      $("imageHint").textContent = isCombo
+        ? "Los combos nuevos requieren dos imágenes. Cada archivo debe ser JPG, PNG o WebP y pesar hasta 5 MB."
+        : "Formatos permitidos: JPG, PNG o WebP. Tamaño máximo: 5 MB.";
+      if (!isCombo) {
+        hideSecondImagePreview();
+        return;
+      }
+      const current = editingItemId ? findItem(editingItemId) : null;
+      if (!selectedImageFile2 && current?.type === "combo" && current.image2) {
+        setSecondImagePreview(current.image2, "Segunda imagen actual", "Elige otra imagen si quieres reemplazarla.", current.image2Fallback || current.image);
+      }
+    }
     function openItemEditor(item = null) {
       editingItemId = item ? item.id : null;
       selectedImageFile = null;
+      selectedImageFile2 = null;
       revokePreviewObjectUrl();
       $("catalogForm").reset();
       $("catalogError").hidden = true;
@@ -1671,9 +1766,13 @@
         $("itemPrice").value = item.price;
         if (item.image) setImagePreview(item.image, "Fotografía actual", "Elige otra imagen solo si quieres reemplazarla.");
         else hideImagePreview();
+        if (item.type === "combo" && item.image2) setSecondImagePreview(item.image2, "Segunda imagen actual", "Elige otra imagen si quieres reemplazarla.", item.image2Fallback || item.image);
+        else hideSecondImagePreview();
       } else {
         hideImagePreview();
+        hideSecondImagePreview();
       }
+      syncComboImageFields();
       $("itemEditor").hidden = false;
       document.body.style.overflow = "hidden";
       setTimeout(() => $("itemTitle").focus(), 30);
@@ -1683,10 +1782,12 @@
       $("itemEditor").hidden = true;
       editingItemId = null;
       selectedImageFile = null;
+      selectedImageFile2 = null;
       revokePreviewObjectUrl();
       $("catalogForm").reset();
       $("catalogError").hidden = true;
       hideImagePreview();
+      hideSecondImagePreview();
       if (!$("adminApp").hidden) {
         document.body.style.overflow = "hidden";
         if (wasOpen && restoreFocus) $("newItemButton").focus();
@@ -1977,6 +2078,27 @@
       previewObjectUrl = URL.createObjectURL(file);
       setImagePreview(previewObjectUrl, "Nueva fotografía seleccionada", `${file.name} · se subirá al guardar.`);
     });
+    $("itemType").addEventListener("change", () => {
+      selectedImageFile2 = null;
+      $("itemImage2").value = "";
+      revokeSecondPreviewObjectUrl();
+      syncComboImageFields();
+    });
+    $("itemImage2").addEventListener("change", () => {
+      const file = $("itemImage2").files[0] || null;
+      selectedImageFile2 = file;
+      revokeSecondPreviewObjectUrl();
+      if (!file) { syncComboImageFields(); return; }
+      previewObjectUrl2 = URL.createObjectURL(file);
+      setSecondImagePreview(previewObjectUrl2, "Nueva segunda imagen", `${file.name} · se subirá al guardar.`);
+    });
+    document.addEventListener("error", event => {
+      const img = event.target;
+      const fallback = img instanceof HTMLImageElement ? img.dataset.imageFallback : "";
+      if (!fallback || img.dataset.fallbackApplied) return;
+      img.dataset.fallbackApplied = "true";
+      img.src = fallback;
+    }, true);
 
     document.querySelectorAll("[data-theme-choice]").forEach(button => button.addEventListener("click", async () => {
       const theme = button.dataset.themeChoice;
@@ -2046,11 +2168,20 @@
       submit.disabled = true;
       submit.textContent = editingItemId ? "Guardando..." : "Publicando...";
       let uploadedPath = null;
+      let comboSecondUploadedPath = "";
       let saved = false;
+      const existing = editingItemId ? findItem(editingItemId) : null;
       try {
         const file = selectedImageFile || $("itemImage").files[0] || null;
+        const file2 = $("itemType").value === "combo" ? (selectedImageFile2 || $("itemImage2").files[0] || null) : null;
         if (file && !IMAGE_TYPES.includes(file.type)) throw new Error("Elige una fotografía JPG, PNG o WebP.");
         if (file && file.size > 5 * 1024 * 1024) throw new Error("La fotografía debe pesar 5 MB o menos.");
+        if (file2 && !IMAGE_TYPES.includes(file2.type)) throw new Error("La segunda fotografía debe ser JPG, PNG o WebP.");
+        if (file2 && file2.size > 5 * 1024 * 1024) throw new Error("La segunda fotografía debe pesar 5 MB o menos.");
+        const isCombo = $("itemType").value === "combo";
+        if (isCombo && !existing && (!file || !file2)) throw new Error("Para crear un combo, carga sus dos fotografías.");
+        if (isCombo && existing && existing.type !== "combo" && !file2) throw new Error("Para convertirlo en combo, carga la segunda fotografía.");
+        if (isCombo && existing && !existing.image && !file) throw new Error("El combo necesita una fotografía principal.");
         const payload = {
           item_type: $("itemType").value,
           tag: $("itemTag").value.trim(),
@@ -2059,6 +2190,7 @@
           price: Number($("itemPrice").value),
           category_id: $("itemCategory").value || null
         };
+        if (isCombo && !existing) payload.id = makeUuid();
         if (!payload.tag || !payload.title || !payload.description) throw new Error("Completa el tipo, la etiqueta, el título y la descripción.");
         if (!Number.isInteger(payload.price) || payload.price <= 0) throw new Error("El precio debe ser un número entero mayor que cero.");
         if (file) {
@@ -2067,7 +2199,13 @@
           if (uploadError) throw uploadError;
           payload.image_path = uploadedPath;
         }
-        const existing = editingItemId ? findItem(editingItemId) : null;
+        if (isCombo && file2) {
+          comboSecondUploadedPath = comboSecondStoragePath(existing?.id || payload.id);
+          const { error: uploadError } = await supabaseClient.storage.from(IMAGE_BUCKET).upload(comboSecondUploadedPath, file2, {
+            cacheControl: "0", contentType: file2.type, upsert: true
+          });
+          if (uploadError) throw uploadError;
+        }
         if (existing) {
           const { data, error } = await supabaseClient.from("catalog_items").update(payload).eq("id", existing.id).select(CATALOG_COLUMNS).single();
           if (error) throw error;
@@ -2077,6 +2215,10 @@
           if (existing.imagePath && existing.imagePath !== updated.imagePath) {
             const { error: imageError } = await supabaseClient.storage.from(IMAGE_BUCKET).remove([existing.imagePath]);
             if (imageError) console.warn("No se pudo borrar la imagen anterior", imageError);
+          }
+          if (existing.type === "combo" && updated.type !== "combo") {
+            const { error: imageError } = await supabaseClient.storage.from(IMAGE_BUCKET).remove([comboSecondStoragePath(existing.id)]);
+            if (imageError) console.warn("No se pudo borrar la segunda imagen del combo", imageError);
           }
           showToast(`${updated.type === "combo" ? "Combo" : "Producto"} actualizado`);
         } else {
@@ -2091,6 +2233,7 @@
         closeItemEditor(false);
       } catch (reason) {
         if (uploadedPath && !saved) await supabaseClient.storage.from(IMAGE_BUCKET).remove([uploadedPath]).catch(() => {});
+        if (comboSecondUploadedPath && !saved && !existing) await supabaseClient.storage.from(IMAGE_BUCKET).remove([comboSecondUploadedPath]).catch(() => {});
         errorEl.textContent = friendlyError(reason);
         errorEl.hidden = false;
       } finally {
@@ -2135,8 +2278,9 @@
         state.items = state.items.filter(item => item.id !== removed.id);
         if (state.featuredId === removed.id) state.featuredId = "";
         renderCatalog(); renderAdminList(); renderCategoryManager(); updateBannerForm();
-        if (removed.imagePath) {
-          const { error: imageError } = await supabaseClient.storage.from(IMAGE_BUCKET).remove([removed.imagePath]);
+        const imagePaths = [removed.imagePath, removed.type === "combo" ? comboSecondStoragePath(removed.id) : ""].filter(Boolean);
+        if (imagePaths.length) {
+          const { error: imageError } = await supabaseClient.storage.from(IMAGE_BUCKET).remove(imagePaths);
           showToast(imageError ? "Elemento eliminado; no se pudo borrar su foto" : "Elemento eliminado");
         } else {
           showToast("Elemento eliminado");
