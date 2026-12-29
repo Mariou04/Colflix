@@ -140,9 +140,12 @@
     .spotlight-photo { position: absolute; inset: 0 0 auto; width: 100%; height: 68%; object-fit: cover; -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
     .spotlight-photo.poster { height: 100%; -webkit-mask-image: linear-gradient(#000 45%, #0003 82%); mask-image: linear-gradient(#000 45%, #0003 82%); }
     .spotlight-combo-visual { position: absolute; inset: 0 0 auto; display: flex; align-items: center; justify-content: center; height: 68%; overflow: hidden; padding: 20px 18px 28px; -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
-    .spotlight-combo-visual img { position: relative; width: 47%; max-width: 154px; height: 66%; min-height: 150px; padding: 12px; border: 2px solid #ffffffc9; border-radius: 22px; object-fit: contain; background: #F5F8FC; box-shadow: 0 20px 38px #0008; }
-    .spotlight-combo-visual img:first-child { transform: translateY(-6px) rotate(-5deg); }
-    .spotlight-combo-visual img + img { margin-left: -22px; transform: translateY(13px) rotate(5deg); }
+    .spotlight-combo-visual img { position: absolute; width: 32%; max-width: 118px; height: 60%; min-height: 120px; padding: 12px; border: 2px solid #ffffffc9; border-radius: 22px; object-fit: contain; background: #F5F8FC; box-shadow: 0 20px 38px #0008; }
+    .spotlight-combo-visual .combo-image-1 { top: 10%; left: 3%; z-index: 1; transform: rotate(-8deg); }
+    .spotlight-combo-visual .combo-image-2 { top: 17%; left: 19%; z-index: 2; transform: rotate(5deg); }
+    .spotlight-combo-visual .combo-image-3 { top: 10%; left: 35%; z-index: 3; transform: rotate(-4deg); }
+    .spotlight-combo-visual .combo-image-4 { top: 17%; left: 51%; z-index: 4; transform: rotate(6deg); }
+    .spotlight-combo-visual .combo-image-5 { top: 10%; left: 67%; z-index: 5; transform: rotate(-5deg); }
     .spotlight-label { position: relative; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 9px; color: var(--accent); font-size: .82rem; font-weight: 700; }
     .spotlight-label .ic { color: var(--accent); }
     .spotlight-bottom { position: relative; }
@@ -190,9 +193,13 @@
     .product-card { position: relative; display: flex; flex-direction: column; overflow: hidden; padding: 20px; border: 1px solid var(--line); border-radius: 24px; background: linear-gradient(180deg, #101929, #0A101B); transition: transform .3s var(--ease), border-color .3s; }
     .product-card:hover { transform: translateY(-5px); border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
     .card-photo { display: block; width: 56px; height: 56px; flex: 0 0 auto; aspect-ratio: 1; margin: 0 0 16px; padding: 6px; overflow: hidden; border: 1px solid #ffffff18; border-radius: 16px; object-fit: contain; background: #F5F8FC; }
-    .combo-card-visual { position: relative; display: block; width: 78px; height: 62px; flex: 0 0 auto; margin: 0 0 10px; }
+    .combo-card-visual { position: relative; display: block; width: 118px; height: 68px; flex: 0 0 auto; margin: 0 0 10px; }
     .combo-card-visual img { position: absolute; top: 0; left: 0; width: 50px; height: 50px; padding: 5px; border: 2px solid #101722; border-radius: 14px; object-fit: contain; background: #F5F8FC; box-shadow: 0 4px 12px #0007; }
-    .combo-card-visual img + img { top: 10px; left: 27px; z-index: 1; }
+    .combo-card-visual .combo-image-1 { top: 0; left: 0; z-index: 1; }
+    .combo-card-visual .combo-image-2 { top: 9px; left: 17px; z-index: 2; }
+    .combo-card-visual .combo-image-3 { top: 0; left: 34px; z-index: 3; }
+    .combo-card-visual .combo-image-4 { top: 9px; left: 51px; z-index: 4; }
+    .combo-card-visual .combo-image-5 { top: 0; left: 68px; z-index: 5; }
     .combo-card-visual .service-icon { position: absolute; top: 0; left: 0; width: 50px; height: 50px; margin: 0; border-radius: 14px; font-size: 1rem; }
     .service-icon { width: 54px; height: 54px; display: grid; place-items: center; margin-bottom: 16px; border-radius: 16px; color: white; background: var(--gradient); font: 800 1.3rem var(--display); }
     .tag { align-self: flex-start; padding: 4px 10px; border-radius: 99px; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); font-size: .78rem; font-weight: 700; }
@@ -497,9 +504,13 @@
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
       .product-card { padding: 13px; border-radius: 20px; }
       .card-photo { width: 46px; height: 46px; margin: 0 0 11px; padding: 5px; border-radius: 13px; }
-      .combo-card-visual { width: 66px; height: 52px; margin-bottom: 9px; }
+      .combo-card-visual { width: 102px; height: 58px; margin-bottom: 9px; }
       .combo-card-visual img { width: 43px; height: 43px; padding: 4px; border-radius: 12px; }
-      .combo-card-visual img + img { top: 8px; left: 23px; }
+      .combo-card-visual .combo-image-1 { top: 0; left: 0; }
+      .combo-card-visual .combo-image-2 { top: 8px; left: 14px; }
+      .combo-card-visual .combo-image-3 { top: 0; left: 29px; }
+      .combo-card-visual .combo-image-4 { top: 8px; left: 44px; }
+      .combo-card-visual .combo-image-5 { top: 0; left: 59px; }
       .service-icon { width: 44px; height: 44px; margin-bottom: 11px; border-radius: 13px; font-size: 1.1rem; }
       .tag { font-size: .72rem; }
       .product-card h3 { margin: 9px 0 4px; font-size: 1rem; }
@@ -925,10 +936,16 @@
             <label for="itemPrice">Precio en COP<input id="itemPrice" type="number" min="1" step="1" inputmode="numeric" placeholder="Ej. 25000" required></label>
             <label for="itemImage">Fotografía principal<input id="itemImage" type="file" accept="image/jpeg,image/png,image/webp"></label>
           </div>
-          <label for="itemImage2" id="itemImage2Field" hidden>Segunda fotografía del combo<input id="itemImage2" type="file" accept="image/jpeg,image/png,image/webp"></label>
+          <label for="itemImage2" id="itemImage2Field" hidden>Imagen 2 del combo (requerida al crear)<input id="itemImage2" type="file" accept="image/jpeg,image/png,image/webp"></label>
+          <label for="itemImage3" id="itemImage3Field" hidden>Imagen 3 del combo (opcional)<input id="itemImage3" type="file" accept="image/jpeg,image/png,image/webp"></label>
+          <label for="itemImage4" id="itemImage4Field" hidden>Imagen 4 del combo (opcional)<input id="itemImage4" type="file" accept="image/jpeg,image/png,image/webp"></label>
+          <label for="itemImage5" id="itemImage5Field" hidden>Imagen 5 del combo (opcional)<input id="itemImage5" type="file" accept="image/jpeg,image/png,image/webp"></label>
           <label for="itemCategory">Categoría<select id="itemCategory"><option value="">Sin categoría</option></select></label>
           <div class="image-preview" id="imagePreview" hidden><img id="previewImage" alt="Vista previa de la fotografía"><div><strong id="imagePreviewTitle">Fotografía seleccionada</strong><small id="imagePreviewNote">JPG, PNG o WebP hasta 5 MB.</small></div></div>
           <div class="image-preview combo-image-preview" id="imagePreview2" hidden><img id="previewImage2" alt="Vista previa de la segunda fotografía"><div><strong id="imagePreviewTitle2">Segunda fotografía</strong><small id="imagePreviewNote2">JPG, PNG o WebP hasta 5 MB.</small></div></div>
+          <div class="image-preview combo-image-preview" id="imagePreview3" hidden><img id="previewImage3" alt="Vista previa de la tercera fotografía"><div><strong id="imagePreviewTitle3">Tercera fotografía</strong><small id="imagePreviewNote3">JPG, PNG o WebP hasta 5 MB.</small></div></div>
+          <div class="image-preview combo-image-preview" id="imagePreview4" hidden><img id="previewImage4" alt="Vista previa de la cuarta fotografía"><div><strong id="imagePreviewTitle4">Cuarta fotografía</strong><small id="imagePreviewNote4">JPG, PNG o WebP hasta 5 MB.</small></div></div>
+          <div class="image-preview combo-image-preview" id="imagePreview5" hidden><img id="previewImage5" alt="Vista previa de la quinta fotografía"><div><strong id="imagePreviewTitle5">Quinta fotografía</strong><small id="imagePreviewNote5">JPG, PNG o WebP hasta 5 MB.</small></div></div>
           <p class="admin-hint" id="imageHint">Formatos permitidos: JPG, PNG o WebP. Tamaño máximo: 5 MB.</p>
           <p class="admin-error" id="catalogError" hidden></p>
           <div class="admin-editor-foot">
@@ -1066,9 +1083,9 @@
     let adminQuery = "";
     let editingItemId = null;
     let selectedImageFile = null;
-    let selectedImageFile2 = null;
+    let selectedComboImageFiles = [null, null, null, null];
     let previewObjectUrl = "";
-    let previewObjectUrl2 = "";
+    let comboPreviewObjectUrls = ["", "", "", ""];
     let savingTheme = false;
     let categoryOrderSaving = false;
     let categoryOrderMessage = "Arrastra una categoría o usa las flechas para ajustar su posición.";
@@ -1125,12 +1142,21 @@
       const comboText = `${row.title || ""} ${row.tag || ""} ${row.description || ""}`;
       const matches = row.item_type === "combo" ? serviceIcons.map(service => ({ ...service, index: comboText.search(service.pattern) })).filter(service => service.index >= 0).sort((a, b) => a.index - b.index) : [];
       const image2Fallback = matches.length > 1 ? matches[matches.length - 1].path : (matches[0]?.path || image);
-      const image2Path = row.item_type === "combo" ? comboSecondStoragePath(row.id) : "";
-      const image2 = image2Path ? supabaseClient.storage.from(IMAGE_BUCKET).getPublicUrl(image2Path).data.publicUrl : image2Fallback;
-      return { id: row.id, type: row.item_type, tag: row.tag, title: row.title, description: row.description, price: Number(row.price), image, imagePath: directImage ? "" : imagePath, image2, image2Path, image2Fallback, categoryId: row.category_id || "", sortOrder: Number(row.sort_order) || 0, createdAt: row.created_at || "" };
+      const comboImagePaths = row.item_type === "combo" ? [2, 3, 4, 5].map(slot => comboImageStoragePath(row.id, slot)) : [];
+      const comboImages = comboImagePaths.map(path => supabaseClient.storage.from(IMAGE_BUCKET).getPublicUrl(path).data.publicUrl);
+      const image2 = comboImages[0] || image2Fallback;
+      return {
+        id: row.id, type: row.item_type, tag: row.tag, title: row.title, description: row.description,
+        price: Number(row.price), image, imagePath: directImage ? "" : imagePath,
+        image2, image2Path: comboImagePaths[0] || "", image2Fallback,
+        image3: comboImages[1] || "", image4: comboImages[2] || "", image5: comboImages[3] || "",
+        comboImagePaths, categoryId: row.category_id || "", sortOrder: Number(row.sort_order) || 0,
+        createdAt: row.created_at || ""
+      };
     }
-    // Keep the second image in a stable per-combo Storage path; catalog_items.image_path remains the primary image.
-    function comboSecondStoragePath(itemId) { return `combos/${itemId}/second`; }
+    // Keep additional images in stable per-combo Storage paths; catalog_items.image_path remains the primary image.
+    function comboImageStoragePath(itemId, slot) { return slot === 2 ? `combos/${itemId}/second` : `combos/${itemId}/image-${slot}`; }
+    function comboSecondStoragePath(itemId) { return comboImageStoragePath(itemId, 2); }
     function makeUuid() {
       if (crypto.randomUUID) return crypto.randomUUID();
       return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, character => {
@@ -1195,12 +1221,17 @@
     function comboVisual(item, featured = false) {
       const title = escapeHTML(item.title);
       const first = item.image
-        ? `<img src="${escapeHTML(item.image)}" alt="" loading="lazy" decoding="async">`
+        ? `<img class="combo-image combo-image-1" src="${escapeHTML(item.image)}" alt="" loading="lazy" decoding="async">`
         : `<span class="service-icon" aria-hidden="true">${escapeHTML((item.title || "C").trim().charAt(0).toUpperCase())}</span>`;
-      const second = item.image2
-        ? `<img src="${escapeHTML(item.image2)}" alt="" data-image-fallback="${escapeHTML(item.image2Fallback || item.image || "")}" loading="lazy" decoding="async">`
-        : "";
-      return `<div class="${featured ? "spotlight-combo-visual" : "combo-card-visual"}" role="img" aria-label="Dos imágenes de ${title}">${first}${second}</div>`;
+      const additionalImages = [item.image2, item.image3, item.image4, item.image5].map((src, index) => {
+        if (!src) return "";
+        const slot = index + 2;
+        const fallback = slot === 2 ? item.image2Fallback || item.image || "" : "";
+        const missingAttribute = slot > 2 ? " data-image-hide-on-error=\"true\"" : "";
+        const fallbackAttribute = fallback ? ` data-image-fallback="${escapeHTML(fallback)}"` : "";
+        return `<img class="combo-image combo-image-${slot}" src="${escapeHTML(src)}" alt=""${fallbackAttribute}${missingAttribute} loading="lazy" decoding="async">`;
+      }).join("");
+      return `<div class="${featured ? "spotlight-combo-visual" : "combo-card-visual"}" role="img" aria-label="Imágenes de ${title}">${first}${additionalImages}</div>`;
     }
     function productCard(item) {
       const isCombo = item.type === "combo";
@@ -1701,10 +1732,10 @@
     }
     function revokePreviewObjectUrl() {
       if (previewObjectUrl) { URL.revokeObjectURL(previewObjectUrl); previewObjectUrl = ""; }
-      revokeSecondPreviewObjectUrl();
     }
-    function revokeSecondPreviewObjectUrl() {
-      if (previewObjectUrl2) { URL.revokeObjectURL(previewObjectUrl2); previewObjectUrl2 = ""; }
+    function revokeComboPreviewObjectUrls() {
+      comboPreviewObjectUrls.forEach(url => { if (url) URL.revokeObjectURL(url); });
+      comboPreviewObjectUrls = ["", "", "", ""];
     }
     function setImagePreview(src, title, note) {
       $("previewImage").src = src;
@@ -1716,41 +1747,52 @@
       $("imagePreview").hidden = true;
       $("previewImage").removeAttribute("src");
     }
-    function setSecondImagePreview(src, title, note, fallback = "") {
-      $("previewImage2").src = src;
-      if (fallback) $("previewImage2").dataset.imageFallback = fallback;
-      else delete $("previewImage2").dataset.imageFallback;
-      delete $("previewImage2").dataset.fallbackApplied;
-      $("imagePreviewTitle2").textContent = title;
-      $("imagePreviewNote2").textContent = note;
-      $("imagePreview2").hidden = false;
+    function setComboImagePreview(slot, src, title, note, fallback = "", hideOnError = false) {
+      const image = $(`previewImage${slot}`);
+      image.hidden = false;
+      image.src = src;
+      if (fallback) image.dataset.imageFallback = fallback;
+      else delete image.dataset.imageFallback;
+      if (hideOnError) image.dataset.imageHideOnError = "true";
+      else delete image.dataset.imageHideOnError;
+      delete image.dataset.fallbackApplied;
+      $(`imagePreviewTitle${slot}`).textContent = title;
+      $(`imagePreviewNote${slot}`).textContent = note;
+      $(`imagePreview${slot}`).hidden = false;
     }
-    function hideSecondImagePreview() {
-      $("imagePreview2").hidden = true;
-      $("previewImage2").removeAttribute("src");
-      delete $("previewImage2").dataset.imageFallback;
-      delete $("previewImage2").dataset.fallbackApplied;
+    function hideComboImagePreview(slot) {
+      $(`imagePreview${slot}`).hidden = true;
+      $(`previewImage${slot}`).hidden = false;
+      $(`previewImage${slot}`).removeAttribute("src");
+      delete $(`previewImage${slot}`).dataset.imageFallback;
+      delete $(`previewImage${slot}`).dataset.imageHideOnError;
+      delete $(`previewImage${slot}`).dataset.fallbackApplied;
     }
     function syncComboImageFields() {
       const isCombo = $("itemType").value === "combo";
-      $("itemImage2Field").hidden = !isCombo;
+      [2, 3, 4, 5].forEach(slot => { $(`itemImage${slot}Field`).hidden = !isCombo; });
       $("imageHint").textContent = isCombo
-        ? "Los combos nuevos requieren dos imágenes. Cada archivo debe ser JPG, PNG o WebP y pesar hasta 5 MB."
+        ? "Puedes usar hasta cinco imágenes por combo. La principal y la segunda son requeridas al crear; las demás son opcionales. Cada archivo puede pesar hasta 5 MB."
         : "Formatos permitidos: JPG, PNG o WebP. Tamaño máximo: 5 MB.";
       if (!isCombo) {
-        hideSecondImagePreview();
+        [2, 3, 4, 5].forEach(hideComboImagePreview);
         return;
       }
       const current = editingItemId ? findItem(editingItemId) : null;
-      if (!selectedImageFile2 && current?.type === "combo" && current.image2) {
-        setSecondImagePreview(current.image2, "Segunda imagen actual", "Elige otra imagen si quieres reemplazarla.", current.image2Fallback || current.image);
-      }
+      const currentImages = [current?.image2, current?.image3, current?.image4, current?.image5];
+      currentImages.forEach((src, index) => {
+        const slot = index + 2;
+        if (selectedComboImageFiles[index] || current?.type !== "combo" || !src) return;
+        const fallback = slot === 2 ? current.image2Fallback || current.image : "";
+        setComboImagePreview(slot, src, `Imagen ${slot} actual`, "Elige otra imagen si quieres reemplazarla.", fallback, slot > 2);
+      });
     }
     function openItemEditor(item = null) {
       editingItemId = item ? item.id : null;
       selectedImageFile = null;
-      selectedImageFile2 = null;
+      selectedComboImageFiles = [null, null, null, null];
       revokePreviewObjectUrl();
+      revokeComboPreviewObjectUrls();
       $("catalogForm").reset();
       $("catalogError").hidden = true;
       const isCombo = item?.type === "combo";
@@ -1766,11 +1808,15 @@
         $("itemPrice").value = item.price;
         if (item.image) setImagePreview(item.image, "Fotografía actual", "Elige otra imagen solo si quieres reemplazarla.");
         else hideImagePreview();
-        if (item.type === "combo" && item.image2) setSecondImagePreview(item.image2, "Segunda imagen actual", "Elige otra imagen si quieres reemplazarla.", item.image2Fallback || item.image);
-        else hideSecondImagePreview();
+        [item.image2, item.image3, item.image4, item.image5].forEach((src, index) => {
+          const slot = index + 2;
+          if (item.type === "combo" && src) {
+            setComboImagePreview(slot, src, `Imagen ${slot} actual`, "Elige otra imagen si quieres reemplazarla.", slot === 2 ? item.image2Fallback || item.image : "", slot > 2);
+          } else hideComboImagePreview(slot);
+        });
       } else {
         hideImagePreview();
-        hideSecondImagePreview();
+        [2, 3, 4, 5].forEach(hideComboImagePreview);
       }
       syncComboImageFields();
       $("itemEditor").hidden = false;
@@ -1782,12 +1828,13 @@
       $("itemEditor").hidden = true;
       editingItemId = null;
       selectedImageFile = null;
-      selectedImageFile2 = null;
+      selectedComboImageFiles = [null, null, null, null];
       revokePreviewObjectUrl();
+      revokeComboPreviewObjectUrls();
       $("catalogForm").reset();
       $("catalogError").hidden = true;
       hideImagePreview();
-      hideSecondImagePreview();
+      [2, 3, 4, 5].forEach(hideComboImagePreview);
       if (!$("adminApp").hidden) {
         document.body.style.overflow = "hidden";
         if (wasOpen && restoreFocus) $("newItemButton").focus();
@@ -2079,22 +2126,29 @@
       setImagePreview(previewObjectUrl, "Nueva fotografía seleccionada", `${file.name} · se subirá al guardar.`);
     });
     $("itemType").addEventListener("change", () => {
-      selectedImageFile2 = null;
-      $("itemImage2").value = "";
-      revokeSecondPreviewObjectUrl();
+      selectedComboImageFiles = [null, null, null, null];
+      [2, 3, 4, 5].forEach(slot => { $(`itemImage${slot}`).value = ""; });
+      revokeComboPreviewObjectUrls();
       syncComboImageFields();
     });
-    $("itemImage2").addEventListener("change", () => {
-      const file = $("itemImage2").files[0] || null;
-      selectedImageFile2 = file;
-      revokeSecondPreviewObjectUrl();
+    [2, 3, 4, 5].forEach((slot, index) => $(`itemImage${slot}`).addEventListener("change", () => {
+      const file = $(`itemImage${slot}`).files[0] || null;
+      selectedComboImageFiles[index] = file;
+      if (comboPreviewObjectUrls[index]) URL.revokeObjectURL(comboPreviewObjectUrls[index]);
+      comboPreviewObjectUrls[index] = "";
       if (!file) { syncComboImageFields(); return; }
-      previewObjectUrl2 = URL.createObjectURL(file);
-      setSecondImagePreview(previewObjectUrl2, "Nueva segunda imagen", `${file.name} · se subirá al guardar.`);
-    });
+      comboPreviewObjectUrls[index] = URL.createObjectURL(file);
+      setComboImagePreview(slot, comboPreviewObjectUrls[index], `Nueva imagen ${slot}`, `${file.name} · se subirá al guardar.`);
+    }));
     document.addEventListener("error", event => {
       const img = event.target;
-      const fallback = img instanceof HTMLImageElement ? img.dataset.imageFallback : "";
+      if (!(img instanceof HTMLImageElement)) return;
+      if (img.dataset.imageHideOnError) {
+        img.hidden = true;
+        img.closest(".image-preview")?.setAttribute("hidden", "");
+        return;
+      }
+      const fallback = img.dataset.imageFallback;
       if (!fallback || img.dataset.fallbackApplied) return;
       img.dataset.fallbackApplied = "true";
       img.src = fallback;
@@ -2168,19 +2222,23 @@
       submit.disabled = true;
       submit.textContent = editingItemId ? "Guardando..." : "Publicando...";
       let uploadedPath = null;
-      let comboSecondUploadedPath = "";
+      const uploadedComboPaths = [];
       let saved = false;
       const existing = editingItemId ? findItem(editingItemId) : null;
       try {
         const file = selectedImageFile || $("itemImage").files[0] || null;
-        const file2 = $("itemType").value === "combo" ? (selectedImageFile2 || $("itemImage2").files[0] || null) : null;
+        const comboFiles = $("itemType").value === "combo"
+          ? [2, 3, 4, 5].map((slot, index) => selectedComboImageFiles[index] || $(`itemImage${slot}`).files[0] || null)
+          : [];
         if (file && !IMAGE_TYPES.includes(file.type)) throw new Error("Elige una fotografía JPG, PNG o WebP.");
         if (file && file.size > 5 * 1024 * 1024) throw new Error("La fotografía debe pesar 5 MB o menos.");
-        if (file2 && !IMAGE_TYPES.includes(file2.type)) throw new Error("La segunda fotografía debe ser JPG, PNG o WebP.");
-        if (file2 && file2.size > 5 * 1024 * 1024) throw new Error("La segunda fotografía debe pesar 5 MB o menos.");
+        comboFiles.forEach((comboFile, index) => {
+          if (comboFile && !IMAGE_TYPES.includes(comboFile.type)) throw new Error(`La imagen ${index + 2} debe ser JPG, PNG o WebP.`);
+          if (comboFile && comboFile.size > 5 * 1024 * 1024) throw new Error(`La imagen ${index + 2} debe pesar 5 MB o menos.`);
+        });
         const isCombo = $("itemType").value === "combo";
-        if (isCombo && !existing && (!file || !file2)) throw new Error("Para crear un combo, carga sus dos fotografías.");
-        if (isCombo && existing && existing.type !== "combo" && !file2) throw new Error("Para convertirlo en combo, carga la segunda fotografía.");
+        if (isCombo && !existing && (!file || !comboFiles[0])) throw new Error("Para crear un combo, carga la fotografía principal y la imagen 2.");
+        if (isCombo && existing && existing.type !== "combo" && !comboFiles[0]) throw new Error("Para convertirlo en combo, carga la imagen 2.");
         if (isCombo && existing && !existing.image && !file) throw new Error("El combo necesita una fotografía principal.");
         const payload = {
           item_type: $("itemType").value,
@@ -2199,12 +2257,17 @@
           if (uploadError) throw uploadError;
           payload.image_path = uploadedPath;
         }
-        if (isCombo && file2) {
-          comboSecondUploadedPath = comboSecondStoragePath(existing?.id || payload.id);
-          const { error: uploadError } = await supabaseClient.storage.from(IMAGE_BUCKET).upload(comboSecondUploadedPath, file2, {
-            cacheControl: "0", contentType: file2.type, upsert: true
-          });
-          if (uploadError) throw uploadError;
+        if (isCombo) {
+          for (let index = 0; index < comboFiles.length; index += 1) {
+            const comboFile = comboFiles[index];
+            if (!comboFile) continue;
+            const path = comboImageStoragePath(existing?.id || payload.id, index + 2);
+            const { error: uploadError } = await supabaseClient.storage.from(IMAGE_BUCKET).upload(path, comboFile, {
+              cacheControl: "0", contentType: comboFile.type, upsert: true
+            });
+            if (uploadError) throw uploadError;
+            uploadedComboPaths.push(path);
+          }
         }
         if (existing) {
           const { data, error } = await supabaseClient.from("catalog_items").update(payload).eq("id", existing.id).select(CATALOG_COLUMNS).single();
@@ -2217,8 +2280,8 @@
             if (imageError) console.warn("No se pudo borrar la imagen anterior", imageError);
           }
           if (existing.type === "combo" && updated.type !== "combo") {
-            const { error: imageError } = await supabaseClient.storage.from(IMAGE_BUCKET).remove([comboSecondStoragePath(existing.id)]);
-            if (imageError) console.warn("No se pudo borrar la segunda imagen del combo", imageError);
+            const { error: imageError } = await supabaseClient.storage.from(IMAGE_BUCKET).remove([2, 3, 4, 5].map(slot => comboImageStoragePath(existing.id, slot)));
+            if (imageError) console.warn("No se pudieron borrar las imágenes del combo", imageError);
           }
           showToast(`${updated.type === "combo" ? "Combo" : "Producto"} actualizado`);
         } else {
@@ -2233,7 +2296,7 @@
         closeItemEditor(false);
       } catch (reason) {
         if (uploadedPath && !saved) await supabaseClient.storage.from(IMAGE_BUCKET).remove([uploadedPath]).catch(() => {});
-        if (comboSecondUploadedPath && !saved && !existing) await supabaseClient.storage.from(IMAGE_BUCKET).remove([comboSecondUploadedPath]).catch(() => {});
+        if (uploadedComboPaths.length && !saved && !existing) await supabaseClient.storage.from(IMAGE_BUCKET).remove(uploadedComboPaths).catch(() => {});
         errorEl.textContent = friendlyError(reason);
         errorEl.hidden = false;
       } finally {
@@ -2278,7 +2341,7 @@
         state.items = state.items.filter(item => item.id !== removed.id);
         if (state.featuredId === removed.id) state.featuredId = "";
         renderCatalog(); renderAdminList(); renderCategoryManager(); updateBannerForm();
-        const imagePaths = [removed.imagePath, removed.type === "combo" ? comboSecondStoragePath(removed.id) : ""].filter(Boolean);
+        const imagePaths = [removed.imagePath, ...(removed.type === "combo" ? [2, 3, 4, 5].map(slot => comboImageStoragePath(removed.id, slot)) : [])].filter(Boolean);
         if (imagePaths.length) {
           const { error: imageError } = await supabaseClient.storage.from(IMAGE_BUCKET).remove(imagePaths);
           showToast(imageError ? "Elemento eliminado; no se pudo borrar su foto" : "Elemento eliminado");
