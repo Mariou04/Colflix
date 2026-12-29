@@ -828,6 +828,11 @@
               <p class="admin-hint" id="categoryOrderStatus" aria-live="polite">Arrastra una categoría o usa las flechas para ajustar su posición.</p>
               <div class="category-list" id="categoryList" aria-live="polite"></div>
             </div>
+            <div class="category-manager">
+              <div class="category-manager-head"><strong>Orden de combos</strong><span>Define cuáles aparecen primero en la tienda</span></div>
+              <p class="admin-hint" id="comboOrderStatus" aria-live="polite">Arrastra los combos o usa las flechas para cambiar su posición.</p>
+              <div class="category-list" id="comboOrderList" aria-live="polite"></div>
+            </div>
             <p class="admin-list-status" id="adminListStatus" aria-live="polite"></p>
             <div class="admin-list" id="adminItemList" aria-live="polite"></div>
           </section>
@@ -1017,6 +1022,9 @@
     let categoryOrderSaving = false;
     let categoryOrderMessage = "Arrastra una categoría o usa las flechas para ajustar su posición.";
     let draggedCategoryId = "";
+    let comboOrderSaving = false;
+    let comboOrderMessage = "Arrastra los combos o usa las flechas para cambiar su posición.";
+    let draggedComboId = "";
 
     function showToast(message) {
       $("toast").textContent = message;
@@ -1047,7 +1055,7 @@
       const imagePath = isHboNetflixCombo ? "/product-icons/combo-hbo-netflix.svg" : row.image_path;
       const directImage = /^https?:\/\//i.test(imagePath || "") || (imagePath || "").startsWith("/");
       const image = imagePath ? (directImage ? imagePath : supabaseClient.storage.from(IMAGE_BUCKET).getPublicUrl(imagePath).data.publicUrl) : "";
-      return { id: row.id, type: row.item_type, tag: row.tag, title: row.title, description: row.description, price: Number(row.price), image, imagePath: directImage ? "" : imagePath, categoryId: row.category_id || "", createdAt: row.created_at || "" };
+      return { id: row.id, type: row.item_type, tag: row.tag, title: row.title, description: row.description, price: Number(row.price), image, imagePath: directImage ? "" : imagePath, categoryId: row.category_id || "", sortOrder: Number(row.sort_order) || 0, createdAt: row.created_at || "" };
     }
     async function saveSettings(changes) {
       const { data, error } = await supabaseClient.from("store_settings").update(changes).eq("id", 1).select("id");
@@ -1145,6 +1153,79 @@
             </div>`;
           }).join("")
         : '<p class="admin-hint">Todavía no hay categorías.</p>';
+    }
+    function renderComboOrderManager() {
+      const list = $("comboOrderList");
+      const status = $("comboOrderStatus");
+      if (!list) return;
+      if (status) status.textContent = comboOrderMessage;
+      const items = combos();
+      if (storeStatus === "loading" && !state.items.length) {
+        list.innerHTML = '<p class="admin-hint">Cargando combos...</p>';
+        return;
+      }
+      if (storeStatus === "error" && !state.items.length) {
+        list.innerHTML = '<p class="admin-hint">No se pudieron cargar los combos. Usa Recargar para intentarlo de nuevo.</p>';
+        return;
+      }
+      list.innerHTML = items.length
+        ? items.map((item, index) => {
+            const id = escapeHTML(item.id);
+            return `<div class="category-order-row${comboOrderSaving ? " is-saving" : ""}" data-combo-row data-combo-id="${id}" draggable="${!comboOrderSaving}">
+              <span class="category-order-position" aria-label="Posición ${index + 1}">${index + 1}</span>
+              <span class="category-drag-handle" aria-hidden="true">⋮⋮</span>
+              <div class="category-order-info"><strong>${escapeHTML(item.title)}</strong><small>${money(item.price)} COP</small></div>
+              <div class="category-order-actions">
+                <button class="category-move" type="button" data-combo-move="up" data-combo-id="${id}" aria-label="Subir ${escapeHTML(item.title)}" ${comboOrderSaving || index === 0 ? "disabled" : ""}>↑</button>
+                <button class="category-move" type="button" data-combo-move="down" data-combo-id="${id}" aria-label="Bajar ${escapeHTML(item.title)}" ${comboOrderSaving || index === items.length - 1 ? "disabled" : ""}>↓</button>
+              </div>
+            </div>`;
+          }).join("")
+        : '<p class="admin-hint">Todavía no hay combos publicados.</p>';
+    }
+    function replaceComboOrder(items) {
+      let index = 0;
+      state.items = state.items.map(item => item.type === "combo" ? items[index++] || item : item);
+    }
+    async function saveComboOrder(items) {
+      if (comboOrderSaving || !Array.isArray(items)) return;
+      const currentIds = combos().map(item => item.id);
+      const nextIds = items.map(item => item.id);
+      if (currentIds.every((id, index) => id === nextIds[index])) return;
+      comboOrderSaving = true;
+      comboOrderMessage = "Guardando el nuevo orden…";
+      replaceComboOrder(items);
+      renderComboOrderManager();
+      renderCatalog();
+      try {
+        for (let index = 0; index < items.length; index += 1) {
+          const { error } = await supabaseClient.from("catalog_items")
+            .update({ sort_order: (index + 1) * 10 })
+            .eq("id", items[index].id)
+            .eq("item_type", "combo")
+            .select("id")
+            .single();
+          if (error) throw error;
+        }
+        replaceComboOrder(items.map((item, index) => ({ ...item, sortOrder: (index + 1) * 10 })));
+        comboOrderMessage = "Orden guardado. Así aparecerán los combos en la tienda.";
+        showToast("Orden de combos actualizado");
+      } catch (reason) {
+        const { data, error } = await supabaseClient.from("catalog_items")
+          .select(CATALOG_COLUMNS)
+          .eq("is_active", true)
+          .eq("item_type", "combo")
+          .order("sort_order")
+          .order("created_at", { ascending: false });
+        if (!error && data) replaceComboOrder(data.map(fromCatalogRow));
+        comboOrderMessage = `No se pudo guardar el orden: ${friendlyError(reason)}`;
+        showToast("No se pudo guardar el orden de combos");
+      } finally {
+        comboOrderSaving = false;
+        renderComboOrderManager();
+        renderCatalog();
+        renderAdminList();
+      }
     }
     async function saveCategoryOrder(categories) {
       if (categoryOrderSaving || !Array.isArray(categories)) return;
@@ -1319,6 +1400,7 @@
       $("bannerPreviewCombo").textContent = selected ? `Combo destacado: ${selected.title} · ${money(selected.price)} COP` : "Sin combo seleccionado";
     }
     function renderAdminList() {
+      renderComboOrderManager();
       const items = state.items;
       $("statProducts").textContent = items.filter(item => item.type === "product").length;
       $("statCombos").textContent = items.filter(item => item.type === "combo").length;
@@ -1641,6 +1723,56 @@
     $("categoryList").addEventListener("dragend", () => {
       draggedCategoryId = "";
       $("categoryList").querySelectorAll("[data-category-row]").forEach(row => row.classList.remove("is-dragging", "drop-before", "drop-after"));
+    });
+    $("comboOrderList").addEventListener("click", event => {
+      const button = event.target.closest("[data-combo-move]");
+      if (!button || comboOrderSaving) return;
+      const items = combos();
+      const index = items.findIndex(item => item.id === button.dataset.comboId);
+      const targetIndex = index + (button.dataset.comboMove === "up" ? -1 : 1);
+      if (index < 0 || targetIndex < 0 || targetIndex >= items.length) return;
+      [items[index], items[targetIndex]] = [items[targetIndex], items[index]];
+      void saveComboOrder(items);
+    });
+    $("comboOrderList").addEventListener("dragstart", event => {
+      const row = event.target.closest("[data-combo-row]");
+      if (!row || comboOrderSaving) return;
+      draggedComboId = row.dataset.comboId;
+      row.classList.add("is-dragging");
+      event.dataTransfer.effectAllowed = "move";
+      event.dataTransfer.setData("text/plain", draggedComboId);
+    });
+    $("comboOrderList").addEventListener("dragover", event => {
+      const row = event.target.closest("[data-combo-row]");
+      if (!row || !draggedComboId || comboOrderSaving) return;
+      event.preventDefault();
+      $("comboOrderList").querySelectorAll(".drop-before, .drop-after").forEach(item => item.classList.remove("drop-before", "drop-after"));
+      const after = event.clientY > row.getBoundingClientRect().top + row.getBoundingClientRect().height / 2;
+      row.classList.add(after ? "drop-after" : "drop-before");
+      event.dataTransfer.dropEffect = "move";
+    });
+    $("comboOrderList").addEventListener("drop", event => {
+      const target = event.target.closest("[data-combo-row]");
+      if (!target || !draggedComboId || comboOrderSaving) return;
+      event.preventDefault();
+      const items = combos();
+      const sourceIndex = items.findIndex(item => item.id === draggedComboId);
+      const targetIndex = items.findIndex(item => item.id === target.dataset.comboId);
+      const rect = target.getBoundingClientRect();
+      const insertAfter = event.clientY > rect.top + rect.height / 2;
+      draggedComboId = "";
+      $("comboOrderList").querySelectorAll("[data-combo-row]").forEach(row => row.classList.remove("is-dragging", "drop-before", "drop-after"));
+      if (sourceIndex < 0 || targetIndex < 0) return;
+      const reordered = [...items];
+      const [moving] = reordered.splice(sourceIndex, 1);
+      let insertIndex = targetIndex + (insertAfter ? 1 : 0);
+      if (sourceIndex < insertIndex) insertIndex -= 1;
+      reordered.splice(insertIndex, 0, moving);
+      void saveComboOrder(reordered);
+    });
+    $("comboOrderList").addEventListener("dragend", () => {
+      draggedComboId = "";
+      $("comboOrderList").querySelectorAll("[data-combo-row]").forEach(row => row.classList.remove("is-dragging", "drop-before", "drop-after"));
     });
     $("newItemButton").addEventListener("click", () => openItemEditor());
     $("closeItemEditor").addEventListener("click", () => closeItemEditor());
