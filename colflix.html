@@ -208,9 +208,22 @@
     .category-manager-head span { color: var(--muted); font-size: .75rem; }
     .category-create-form { display: flex; gap: 9px; }
     .category-create-form .admin-field { flex: 1 1 auto; min-width: 0; }
-    .category-list { display: flex; flex-wrap: wrap; gap: 7px; }
-    .category-chip { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border: 1px solid #354C68; border-radius: 99px; color: #DCE7F5; background: #111B29; font-size: .74rem; }
-    .category-chip small { color: #94A6BC; }
+    .category-list { display: grid; gap: 7px; }
+    .category-order-row { display: grid; grid-template-columns: 28px 26px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 9px; border: 1px solid #26384D; border-radius: 12px; color: #DCE7F5; background: #101925; cursor: grab; transition: border-color .16s, background .16s, opacity .16s; }
+    .category-order-row:hover { border-color: #4C719F; background: #142033; }
+    .category-order-row:active { cursor: grabbing; }
+    .category-order-row.is-dragging { opacity: .45; }
+    .category-order-row.drop-before { border-top: 2px solid #78B4FF; }
+    .category-order-row.drop-after { border-bottom: 2px solid #78B4FF; }
+    .category-order-position { display: grid; width: 27px; height: 27px; place-items: center; border: 1px solid #355173; border-radius: 8px; color: #B9D6FA; background: #1A2B41; font-size: .72rem; font-weight: 800; }
+    .category-drag-handle { color: #8DA3BD; font-size: 1rem; letter-spacing: -3px; text-align: center; user-select: none; }
+    .category-order-info { min-width: 0; }
+    .category-order-info strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .78rem; }
+    .category-order-info small { display: block; margin-top: 2px; color: #94A6BC; font-size: .68rem; }
+    .category-order-actions { display: flex; gap: 4px; }
+    .category-move { display: grid; width: 30px; height: 30px; place-items: center; border: 1px solid #334962; border-radius: 8px; color: #DCE7F5; background: #142033; cursor: pointer; font-size: 1rem; line-height: 1; }
+    .category-move:hover:not(:disabled) { border-color: #78A9E5; color: #fff; background: #203653; }
+    .category-move:disabled { opacity: .35; cursor: default; }
     .empty-filter { grid-column: 1/-1; margin: 0; padding: 34px; border: 1px dashed #2A3E5C; border-radius: 22px; color: var(--muted); text-align: center; }
     .skeleton { height: 330px; border-radius: 24px; background: linear-gradient(100deg, #0C1422 30%, #16233A 50%, #0C1422 70%) 0 0 / 250% 100%; animation: shimmer 1.4s linear infinite; }
     @keyframes shimmer { from { background-position: 125% 0; } to { background-position: -125% 0; } }
@@ -806,12 +819,13 @@
               </div>
             </div>
             <div class="category-manager">
-              <div class="category-manager-head"><strong>Categorías de la tienda</strong><span>Organiza los productos por tema</span></div>
+              <div class="category-manager-head"><strong>Categorías de la tienda</strong><span>Ordena las secciones que ven tus clientes</span></div>
               <form class="category-create-form" id="categoryForm">
                 <input class="admin-field" id="categoryName" maxlength="48" placeholder="Ej. Series y películas" aria-label="Nombre de la categoría" required>
                 <button class="button button-small" id="categorySubmit" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> Crear categoría</button>
               </form>
               <p class="admin-error" id="categoryError" hidden></p>
+              <p class="admin-hint" id="categoryOrderStatus" aria-live="polite">Arrastra una categoría o usa las flechas para ajustar su posición.</p>
               <div class="category-list" id="categoryList" aria-live="polite"></div>
             </div>
             <p class="admin-list-status" id="adminListStatus" aria-live="polite"></p>
@@ -1000,6 +1014,9 @@
     let selectedImageFile = null;
     let previewObjectUrl = "";
     let savingTheme = false;
+    let categoryOrderSaving = false;
+    let categoryOrderMessage = "Arrastra una categoría o usa las flechas para ajustar su posición.";
+    let draggedCategoryId = "";
 
     function showToast(message) {
       $("toast").textContent = message;
@@ -1108,13 +1125,63 @@
     }
     function renderCategoryManager() {
       const list = $("categoryList");
+      const status = $("categoryOrderStatus");
+      const createButton = $("categorySubmit");
       if (!list) return;
+      if (status) status.textContent = categoryOrderMessage;
+      if (createButton) createButton.disabled = categoryOrderSaving;
       list.innerHTML = state.categories.length
-        ? state.categories.map(category => {
+        ? state.categories.map((category, index) => {
             const count = state.items.filter(item => item.categoryId === category.id).length;
-            return `<span class="category-chip">${escapeHTML(category.name)} <small>${count}</small></span>`;
+            const id = escapeHTML(category.id);
+            return `<div class="category-order-row${categoryOrderSaving ? " is-saving" : ""}" data-category-row data-category-id="${id}" draggable="${!categoryOrderSaving}">
+              <span class="category-order-position" aria-label="Posición ${index + 1}">${index + 1}</span>
+              <span class="category-drag-handle" aria-hidden="true">⋮⋮</span>
+              <div class="category-order-info"><strong>${escapeHTML(category.name)}</strong><small>${count} ${count === 1 ? "producto" : "productos"}</small></div>
+              <div class="category-order-actions">
+                <button class="category-move" type="button" data-category-move="up" data-category-id="${id}" aria-label="Subir ${escapeHTML(category.name)}" ${categoryOrderSaving || index === 0 ? "disabled" : ""}>↑</button>
+                <button class="category-move" type="button" data-category-move="down" data-category-id="${id}" aria-label="Bajar ${escapeHTML(category.name)}" ${categoryOrderSaving || index === state.categories.length - 1 ? "disabled" : ""}>↓</button>
+              </div>
+            </div>`;
           }).join("")
-        : '<span class="admin-hint">Todavía no hay categorías.</span>';
+        : '<p class="admin-hint">Todavía no hay categorías.</p>';
+    }
+    async function saveCategoryOrder(categories) {
+      if (categoryOrderSaving || !Array.isArray(categories)) return;
+      const currentIds = state.categories.map(category => category.id);
+      const nextIds = categories.map(category => category.id);
+      if (currentIds.every((id, index) => id === nextIds[index])) return;
+      categoryOrderSaving = true;
+      categoryOrderMessage = "Guardando el nuevo orden…";
+      state.categories = categories;
+      renderCategoryManager();
+      renderCatalog();
+      try {
+        for (let index = 0; index < categories.length; index += 1) {
+          const { error } = await supabaseClient.from("catalog_categories")
+            .update({ sort_order: (index + 1) * 10 })
+            .eq("id", categories[index].id)
+            .select("id")
+            .single();
+          if (error) throw error;
+        }
+        state.categories = categories.map((category, index) => ({ ...category, sort_order: (index + 1) * 10 }));
+        categoryOrderMessage = "Orden guardado. Así aparecerán las secciones en la tienda.";
+        renderCategoryManager();
+        renderCatalog();
+        showToast("Orden de categorías actualizado");
+      } catch (reason) {
+        const { data, error } = await supabaseClient.from("catalog_categories").select("id,name,sort_order").order("sort_order").order("name");
+        if (!error) state.categories = data || [];
+        categoryOrderMessage = `No se pudo guardar el orden: ${friendlyError(reason)}`;
+        renderCategoryManager();
+        renderCatalog();
+        showToast("No se pudo guardar el orden");
+      } finally {
+        categoryOrderSaving = false;
+        renderCategoryManager();
+        renderCatalog();
+      }
     }
     function updateItemCategoryOptions(selectedId = "") {
       const select = $("itemCategory");
@@ -1496,6 +1563,7 @@
     });
     $("categoryForm").addEventListener("submit", async event => {
       event.preventDefault();
+      if (categoryOrderSaving) return;
       const name = $("categoryName").value.trim();
       const errorEl = $("categoryError");
       const submit = $("categorySubmit");
@@ -1513,6 +1581,7 @@
         if (error) throw error;
         state.categories.push(data);
         state.categories.sort((a, b) => a.sort_order - b.sort_order || a.name.localeCompare(b.name, "es"));
+        categoryOrderMessage = "Arrastra una categoría o usa las flechas para ajustar su posición.";
         $("categoryForm").reset();
         renderCategoryManager();
         renderCatalog();
@@ -1523,6 +1592,55 @@
       } finally {
         submit.disabled = false;
       }
+    });
+    $("categoryList").addEventListener("click", event => {
+      const button = event.target.closest("[data-category-move]");
+      if (!button || categoryOrderSaving) return;
+      const index = state.categories.findIndex(category => category.id === button.dataset.categoryId);
+      const targetIndex = index + (button.dataset.categoryMove === "up" ? -1 : 1);
+      if (index < 0 || targetIndex < 0 || targetIndex >= state.categories.length) return;
+      const reordered = [...state.categories];
+      [reordered[index], reordered[targetIndex]] = [reordered[targetIndex], reordered[index]];
+      void saveCategoryOrder(reordered);
+    });
+    $("categoryList").addEventListener("dragstart", event => {
+      const row = event.target.closest("[data-category-row]");
+      if (!row || categoryOrderSaving) return;
+      draggedCategoryId = row.dataset.categoryId;
+      row.classList.add("is-dragging");
+      event.dataTransfer.effectAllowed = "move";
+      event.dataTransfer.setData("text/plain", draggedCategoryId);
+    });
+    $("categoryList").addEventListener("dragover", event => {
+      const row = event.target.closest("[data-category-row]");
+      if (!row || !draggedCategoryId || categoryOrderSaving) return;
+      event.preventDefault();
+      $("categoryList").querySelectorAll(".drop-before, .drop-after").forEach(item => item.classList.remove("drop-before", "drop-after"));
+      const after = event.clientY > row.getBoundingClientRect().top + row.getBoundingClientRect().height / 2;
+      row.classList.add(after ? "drop-after" : "drop-before");
+      event.dataTransfer.dropEffect = "move";
+    });
+    $("categoryList").addEventListener("drop", event => {
+      const target = event.target.closest("[data-category-row]");
+      if (!target || !draggedCategoryId || categoryOrderSaving) return;
+      event.preventDefault();
+      const sourceIndex = state.categories.findIndex(category => category.id === draggedCategoryId);
+      const targetIndex = state.categories.findIndex(category => category.id === target.dataset.categoryId);
+      const rect = target.getBoundingClientRect();
+      const insertAfter = event.clientY > rect.top + rect.height / 2;
+      draggedCategoryId = "";
+      $("categoryList").querySelectorAll("[data-category-row]").forEach(row => row.classList.remove("is-dragging", "drop-before", "drop-after"));
+      if (sourceIndex < 0 || targetIndex < 0) return;
+      const reordered = [...state.categories];
+      const [moving] = reordered.splice(sourceIndex, 1);
+      let insertIndex = targetIndex + (insertAfter ? 1 : 0);
+      if (sourceIndex < insertIndex) insertIndex -= 1;
+      reordered.splice(insertIndex, 0, moving);
+      void saveCategoryOrder(reordered);
+    });
+    $("categoryList").addEventListener("dragend", () => {
+      draggedCategoryId = "";
+      $("categoryList").querySelectorAll("[data-category-row]").forEach(row => row.classList.remove("is-dragging", "drop-before", "drop-after"));
     });
     $("newItemButton").addEventListener("click", () => openItemEditor());
     $("closeItemEditor").addEventListener("click", () => closeItemEditor());
