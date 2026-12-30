@@ -239,6 +239,9 @@
     .category-move { display: grid; width: 30px; height: 30px; place-items: center; border: 1px solid #334962; border-radius: 8px; color: #DCE7F5; background: #142033; cursor: pointer; font-size: 1rem; line-height: 1; }
     .category-move:hover:not(:disabled) { border-color: #78A9E5; color: #fff; background: #203653; }
     .category-move:disabled { opacity: .35; cursor: default; }
+    .category-delete { display: grid; width: 30px; height: 30px; place-items: center; border: 1px solid #643C45; border-radius: 8px; color: #FFC0C7; background: #29171D; cursor: pointer; font-size: .95rem; line-height: 1; }
+    .category-delete:hover:not(:disabled) { border-color: #CF6674; color: #fff; background: #48212A; }
+    .category-delete:disabled { opacity: .35; cursor: default; }
     .product-priority-groups { display: grid; gap: 18px; }
     .product-priority-group { display: grid; gap: 9px; }
     .product-priority-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 0 2px; }
@@ -1107,7 +1110,7 @@
     function friendlyError(error) {
       const raw = error?.message || String(error || "");
       if (/permission denied|row-level security|violates row-level security|not authorized|JWT/i.test(raw)) {
-        return "Sin permisos de escritura en Supabase. Aplica la migración pendiente del panel (supabase/migrations).";
+        return "Supabase rechazó esta escritura. Recarga la página e inténtalo otra vez; si continúa, falta aplicar los permisos del panel en Supabase.";
       }
       if (/Failed to fetch|NetworkError|Load failed/i.test(raw)) return "No hay conexión con Supabase. Revisa tu internet e inténtalo de nuevo.";
       if (/Bucket not found/i.test(raw)) return "No se encontró el almacenamiento de imágenes (bucket catalog-images).";
@@ -1273,6 +1276,7 @@
               <div class="category-order-actions">
                 <button class="category-move" type="button" data-category-move="up" data-category-id="${id}" aria-label="Subir ${escapeHTML(category.name)}" ${categoryOrderSaving || index === 0 ? "disabled" : ""}>↑</button>
                 <button class="category-move" type="button" data-category-move="down" data-category-id="${id}" aria-label="Bajar ${escapeHTML(category.name)}" ${categoryOrderSaving || index === state.categories.length - 1 ? "disabled" : ""}>↓</button>
+                <button class="category-delete" type="button" data-category-delete="${id}" aria-label="Eliminar ${escapeHTML(category.name)}" ${categoryOrderSaving ? "disabled" : ""}>×</button>
               </div>
             </div>`;
           }).join("")
@@ -1948,13 +1952,46 @@
         renderCatalog();
         showToast("Categoría creada");
       } catch (reason) {
+        console.error("No se pudo crear la categoría", reason);
         errorEl.textContent = friendlyError(reason);
         errorEl.hidden = false;
       } finally {
         submit.disabled = false;
       }
     });
-    $("categoryList").addEventListener("click", event => {
+    $("categoryList").addEventListener("click", async event => {
+      const deleteButton = event.target.closest("[data-category-delete]");
+      if (deleteButton) {
+        if (categoryOrderSaving) return;
+        const category = state.categories.find(item => item.id === deleteButton.dataset.categoryDelete);
+        if (!category) return;
+        const itemCount = state.items.filter(item => item.categoryId === category.id).length;
+        const impact = itemCount ? ` ${itemCount} ${itemCount === 1 ? "producto quedará" : "productos quedarán"} sin categoría.` : "";
+        if (!window.confirm(`¿Eliminar la categoría “${category.name}”?${impact}`)) return;
+        categoryOrderSaving = true;
+        categoryOrderMessage = `Eliminando “${category.name}”…`;
+        renderCategoryManager();
+        try {
+          const { data, error } = await supabaseClient.from("catalog_categories").delete().eq("id", category.id).select("id").single();
+          if (error) throw error;
+          if (!data) throw new Error("La categoría no se pudo eliminar.");
+          state.categories = state.categories.filter(item => item.id !== category.id);
+          state.items = state.items.map(item => item.categoryId === category.id ? { ...item, categoryId: "" } : item);
+          categoryOrderMessage = "Categoría eliminada. Sus productos quedaron sin categoría.";
+          renderCategoryManager();
+          renderCatalog();
+          renderAdminList();
+          showToast("Categoría eliminada");
+        } catch (reason) {
+          console.error("No se pudo eliminar la categoría", reason);
+          categoryOrderMessage = `No se pudo eliminar la categoría: ${friendlyError(reason)}`;
+          showToast("No se pudo eliminar la categoría");
+        } finally {
+          categoryOrderSaving = false;
+          renderCategoryManager();
+        }
+        return;
+      }
       const button = event.target.closest("[data-category-move]");
       if (!button || categoryOrderSaving) return;
       const index = state.categories.findIndex(category => category.id === button.dataset.categoryId);
@@ -2224,6 +2261,7 @@
       let uploadedPath = null;
       const uploadedComboPaths = [];
       let saved = false;
+      let saveAction = "validar el formulario";
       const existing = editingItemId ? findItem(editingItemId) : null;
       try {
         const file = selectedImageFile || $("itemImage").files[0] || null;
@@ -2252,6 +2290,7 @@
         if (!payload.tag || !payload.title || !payload.description) throw new Error("Completa el tipo, la etiqueta, el título y la descripción.");
         if (!Number.isInteger(payload.price) || payload.price <= 0) throw new Error("El precio debe ser un número entero mayor que cero.");
         if (file) {
+          saveAction = "subir la fotografía principal";
           uploadedPath = makeUploadPath(file);
           const { error: uploadError } = await supabaseClient.storage.from(IMAGE_BUCKET).upload(uploadedPath, file, { cacheControl: "3600", upsert: false });
           if (uploadError) throw uploadError;
@@ -2261,6 +2300,7 @@
           for (let index = 0; index < comboFiles.length; index += 1) {
             const comboFile = comboFiles[index];
             if (!comboFile) continue;
+            saveAction = `subir la imagen ${index + 2} del combo`;
             const path = comboImageStoragePath(existing?.id || payload.id, index + 2);
             const { error: uploadError } = await supabaseClient.storage.from(IMAGE_BUCKET).upload(path, comboFile, {
               cacheControl: "0", contentType: comboFile.type, upsert: true
@@ -2270,6 +2310,7 @@
           }
         }
         if (existing) {
+          saveAction = "guardar los cambios del catálogo";
           const { data, error } = await supabaseClient.from("catalog_items").update(payload).eq("id", existing.id).select(CATALOG_COLUMNS).single();
           if (error) throw error;
           const updated = fromCatalogRow(data);
@@ -2285,6 +2326,7 @@
           }
           showToast(`${updated.type === "combo" ? "Combo" : "Producto"} actualizado`);
         } else {
+          saveAction = "crear el registro del catálogo";
           const { data, error } = await supabaseClient.from("catalog_items").insert(payload).select(CATALOG_COLUMNS).single();
           if (error) throw error;
           const created = fromCatalogRow(data);
@@ -2295,6 +2337,7 @@
         renderCatalog(); renderAdminList(); renderCategoryManager(); updateBannerForm();
         closeItemEditor(false);
       } catch (reason) {
+        console.error(`Falló la operación de Supabase al ${saveAction}`, reason);
         if (uploadedPath && !saved) await supabaseClient.storage.from(IMAGE_BUCKET).remove([uploadedPath]).catch(() => {});
         if (uploadedComboPaths.length && !saved && !existing) await supabaseClient.storage.from(IMAGE_BUCKET).remove(uploadedComboPaths).catch(() => {});
         errorEl.textContent = friendlyError(reason);
