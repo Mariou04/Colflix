@@ -193,14 +193,26 @@
     .product-card { position: relative; display: flex; flex-direction: column; overflow: hidden; padding: 20px; border: 1px solid var(--line); border-radius: 24px; background: linear-gradient(180deg, #101929, #0A101B); transition: transform .3s var(--ease), border-color .3s; }
     .product-card:hover { transform: translateY(-5px); border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
     .card-photo { display: block; width: 56px; height: 56px; flex: 0 0 auto; aspect-ratio: 1; margin: 0 0 16px; padding: 6px; overflow: hidden; border: 1px solid #ffffff18; border-radius: 16px; object-fit: contain; background: #F5F8FC; }
-    .combo-card-visual { position: relative; display: block; width: 118px; height: 68px; flex: 0 0 auto; margin: 0 0 10px; }
-    .combo-card-visual img { position: absolute; top: 0; left: 0; width: 50px; height: 50px; padding: 5px; border: 2px solid #101722; border-radius: 14px; object-fit: contain; background: #F5F8FC; box-shadow: 0 4px 12px #0007; }
-    .combo-card-visual .combo-image-1 { top: 0; left: 0; z-index: 1; }
-    .combo-card-visual .combo-image-2 { top: 9px; left: 17px; z-index: 2; }
-    .combo-card-visual .combo-image-3 { top: 0; left: 34px; z-index: 3; }
-    .combo-card-visual .combo-image-4 { top: 9px; left: 51px; z-index: 4; }
-    .combo-card-visual .combo-image-5 { top: 0; left: 68px; z-index: 5; }
-    .combo-card-visual .service-icon { position: absolute; top: 0; left: 0; width: 50px; height: 50px; margin: 0; border-radius: 14px; font-size: 1rem; }
+    .combo-card-visual { position: relative; display: block; width: 170px; height: 68px; flex: 0 0 auto; margin: 0 auto 10px; }
+    .combo-card-visual img { position: absolute; top: 5px; left: 0; width: 52px; height: 52px; padding: 5px; border: 2px solid #101722; border-radius: 15px; object-fit: contain; background: #F5F8FC; box-shadow: 0 5px 13px #0008; }
+    .combo-card-visual .combo-image-1 { top: 7px; left: 0; z-index: 1; transform: rotate(-7deg); }
+    .combo-card-visual .combo-image-2 { top: 0; left: 34px; z-index: 2; transform: rotate(6deg); }
+    .combo-card-visual .combo-image-3 { top: 8px; left: 68px; z-index: 3; transform: rotate(-4deg); }
+    .combo-card-visual .combo-image-4 { top: 0; left: 102px; z-index: 4; transform: rotate(5deg); }
+    .combo-card-visual .combo-image-5 { top: 8px; left: 116px; z-index: 5; transform: rotate(-3deg); }
+    .combo-card-visual.combo-count-1 { width: 60px; }
+    .combo-card-visual.combo-count-1 .combo-image-1 { left: 4px; }
+    .combo-card-visual.combo-count-2 { width: 112px; }
+    .combo-card-visual.combo-count-2 .combo-image-1 { left: 12px; }
+    .combo-card-visual.combo-count-2 .combo-image-2 { left: 48px; }
+    .combo-card-visual.combo-count-3 { width: 144px; }
+    .combo-card-visual.combo-count-3 .combo-image-2 { left: 44px; }
+    .combo-card-visual.combo-count-3 .combo-image-3 { left: 88px; }
+    .combo-card-visual.combo-count-4 { width: 156px; }
+    .combo-card-visual.combo-count-4 .combo-image-2 { left: 34px; }
+    .combo-card-visual.combo-count-4 .combo-image-3 { left: 68px; }
+    .combo-card-visual.combo-count-4 .combo-image-4 { left: 102px; }
+    .combo-card-visual .service-icon { position: absolute; top: 7px; left: 0; z-index: 1; width: 52px; height: 52px; margin: 0; border: 2px solid #101722; border-radius: 15px; font-size: 1rem; transform: rotate(-7deg); }
     .service-icon { width: 54px; height: 54px; display: grid; place-items: center; margin-bottom: 16px; border-radius: 16px; color: white; background: var(--gradient); font: 800 1.3rem var(--display); }
     .tag { align-self: flex-start; padding: 4px 10px; border-radius: 99px; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); font-size: .78rem; font-weight: 700; }
     .product-card h3 { margin: 11px 0 6px; font: 700 1.14rem/1.25 var(--display); letter-spacing: -.01em; }
@@ -258,9 +270,10 @@
     .product-priority-top { margin-bottom: 10px; }
     .product-priority-drag { color: #8DA3BD; font-size: .67rem; user-select: none; }
     .product-priority-position { display: inline-grid; min-width: 26px; height: 24px; place-items: center; padding: 0 5px; border: 1px solid #355173; border-radius: 7px; color: #B9D6FA; background: #1A2B41; font-size: .67rem; font-weight: 800; }
-    .product-priority-visual { display: grid; width: 48px; height: 48px; place-items: center; margin-bottom: 8px; overflow: hidden; border: 1px solid #ffffff18; border-radius: 13px; background: #F5F8FC; }
-    .product-priority-visual img { width: 100%; height: 100%; padding: 4px; object-fit: contain; }
-    .product-priority-visual .service-icon { width: 100%; height: 100%; margin: 0; border-radius: 0; font-size: 1rem; }
+    .product-priority-visual { display: flex; width: 100%; height: 70px; align-items: center; justify-content: center; margin-bottom: 8px; overflow: visible; }
+    .product-priority-visual > img { width: 52px; height: 52px; padding: 5px; border: 1px solid #ffffff18; border-radius: 14px; object-fit: contain; background: #F5F8FC; }
+    .product-priority-visual > .service-icon { width: 52px; height: 52px; margin: 0; border-radius: 14px; font-size: 1rem; }
+    .product-priority-visual .combo-card-visual { margin: 0; }
     .product-priority-card .tag { font-size: .64rem; }
     .product-priority-card h4 { margin: 7px 0 4px; color: #F3F7FC; font: 700 .88rem/1.25 var(--display); }
     .product-priority-card p { display: -webkit-box; min-height: 2.5em; margin: 0 0 9px; overflow: hidden; color: #AAB8C9; font-size: .7rem; line-height: 1.3; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
@@ -426,8 +439,9 @@
     .admin-product-row { display: grid; grid-template-columns: 66px minmax(0, 1fr) 170px auto; align-items: center; gap: 16px; padding: 12px 14px; border: 1px solid #ffffff17; border-radius: 16px; background: linear-gradient(145deg, #111A26, #0B1119); transition: border-color .2s; }
     .admin-product-row:hover { border-color: #405F89; }
     .admin-product-thumb { width: 66px; height: 54px; display: grid; place-items: center; overflow: hidden; border-radius: 11px; color: #D6E8FF; background: linear-gradient(145deg, #24416A, #142337); font-size: 1.35rem; }
+    .admin-product-thumb.is-combo { overflow: visible; background: transparent; }
     .admin-product-thumb img { width: 100%; height: 100%; object-fit: cover; }
-    .admin-product-thumb .combo-card-visual { margin: 0; transform: scale(.7); }
+    .admin-product-thumb .combo-card-visual { margin: 0; transform: scale(.39); transform-origin: center center; }
     .admin-product-thumb .combo-card-visual img { width: 50px; height: 50px; object-fit: contain; }
     .admin-product-info { min-width: 0; }
     .admin-product-info strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .93rem; }
@@ -507,13 +521,26 @@
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
       .product-card { padding: 13px; border-radius: 20px; }
       .card-photo { width: 46px; height: 46px; margin: 0 0 11px; padding: 5px; border-radius: 13px; }
-      .combo-card-visual { width: 102px; height: 58px; margin-bottom: 9px; }
+      .combo-card-visual { width: 146px; height: 58px; margin-bottom: 9px; }
       .combo-card-visual img { width: 43px; height: 43px; padding: 4px; border-radius: 12px; }
-      .combo-card-visual .combo-image-1 { top: 0; left: 0; }
-      .combo-card-visual .combo-image-2 { top: 8px; left: 14px; }
-      .combo-card-visual .combo-image-3 { top: 0; left: 29px; }
-      .combo-card-visual .combo-image-4 { top: 8px; left: 44px; }
-      .combo-card-visual .combo-image-5 { top: 0; left: 59px; }
+      .combo-card-visual .combo-image-1 { top: 6px; left: 0; }
+      .combo-card-visual .combo-image-2 { top: 0; left: 29px; }
+      .combo-card-visual .combo-image-3 { top: 7px; left: 58px; }
+      .combo-card-visual .combo-image-4 { top: 0; left: 87px; }
+      .combo-card-visual .combo-image-5 { top: 7px; left: 100px; }
+      .combo-card-visual.combo-count-1 { width: 48px; }
+      .combo-card-visual.combo-count-1 .combo-image-1 { left: 3px; }
+      .combo-card-visual.combo-count-2 { width: 92px; }
+      .combo-card-visual.combo-count-2 .combo-image-1 { left: 9px; }
+      .combo-card-visual.combo-count-2 .combo-image-2 { left: 40px; }
+      .combo-card-visual.combo-count-3 { width: 120px; }
+      .combo-card-visual.combo-count-3 .combo-image-2 { left: 38px; }
+      .combo-card-visual.combo-count-3 .combo-image-3 { left: 76px; }
+      .combo-card-visual.combo-count-4 { width: 140px; }
+      .combo-card-visual.combo-count-4 .combo-image-2 { left: 30px; }
+      .combo-card-visual.combo-count-4 .combo-image-3 { left: 60px; }
+      .combo-card-visual.combo-count-4 .combo-image-4 { left: 90px; }
+      .combo-card-visual .service-icon { top: 6px; width: 43px; height: 43px; border-radius: 12px; }
       .service-icon { width: 44px; height: 44px; margin-bottom: 11px; border-radius: 13px; font-size: 1.1rem; }
       .tag { font-size: .72rem; }
       .product-card h3 { margin: 9px 0 4px; font-size: 1rem; }
@@ -726,17 +753,12 @@
       <div class="rail-shell">
         <div class="rail-trim only-christmas" aria-hidden="true"></div><div class="rail-trim only-halloween" aria-hidden="true"></div>
         <nav class="category-rail" id="categoryRail" aria-label="Explorar secciones">
-          <a href="#combos"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg> Combos</a><a href="#catalogo"><svg class="ic" aria-hidden="true"><use href="#i-tv"/></svg> Plataformas</a><a href="#recomendaciones"><svg class="ic" aria-hidden="true"><use href="#i-popcorn"/></svg> Recomendaciones</a><a href="#clientes"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg> Clientes</a><a href="#comunidad"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg> Comunidad</a><a href="#faq"><svg class="ic" aria-hidden="true"><use href="#i-circle-question-mark"/></svg> Preguntas</a>
+          <a href="#catalogo"><svg class="ic" aria-hidden="true"><use href="#i-tv"/></svg> Catálogo</a><a href="#recomendaciones"><svg class="ic" aria-hidden="true"><use href="#i-popcorn"/></svg> Recomendaciones</a><a href="#clientes"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg> Clientes</a><a href="#comunidad"><svg class="ic" aria-hidden="true"><use href="#i-message-circle"/></svg> Comunidad</a><a href="#faq"><svg class="ic" aria-hidden="true"><use href="#i-circle-question-mark"/></svg> Preguntas</a>
         </nav>
       </div>
 
-      <section class="section" id="combos">
-        <div class="section-heading"><div><h2 class="section-title">Combos recomendados</h2><p class="section-caption">Tus favoritos juntos en un solo plan.</p></div></div>
-        <div class="grid" id="comboGrid"></div>
-      </section>
-
       <section class="section" id="catalogo">
-        <div class="section-heading"><div><h2 class="section-title">Elige tu plataforma</h2><p class="section-caption">El entretenimiento que va contigo, por 30 días.</p></div><span class="section-count" id="catalogCount" aria-live="polite"></span></div>
+        <div class="section-heading"><div><h2 class="section-title">Explora por categorías</h2><p class="section-caption">Plataformas, combos y servicios en un solo catálogo.</p></div><span class="section-count" id="catalogCount" aria-live="polite"></span></div>
         <div class="catalog-categories" id="itemGrid" aria-live="polite"></div>
       </section>
 
@@ -885,13 +907,8 @@
               <div class="category-list" id="categoryList" aria-live="polite"></div>
             </div>
             <div class="category-manager">
-              <div class="category-manager-head"><strong>Orden de combos</strong><span>Define cuáles aparecen primero en la tienda</span></div>
-              <p class="admin-hint" id="comboOrderStatus" aria-live="polite">Arrastra los combos o usa las flechas para cambiar su posición.</p>
-              <div class="category-list" id="comboOrderList" aria-live="polite"></div>
-            </div>
-            <div class="category-manager">
-              <div class="category-manager-head"><strong>Prioridad de productos</strong><span>Previsualiza y ordena las tarjetas dentro de cada categoría</span></div>
-              <p class="admin-hint" id="productOrderStatus" aria-live="polite">Arrastra las tarjetas o usa las flechas para cambiar su posición.</p>
+              <div class="category-manager-head"><strong>Orden del catálogo</strong><span>Previsualiza y ordena productos y combos dentro de cada categoría</span></div>
+              <p class="admin-hint" id="productOrderStatus" aria-live="polite">Arrastra las tarjetas o usa las flechas para cambiar su posición en la tienda.</p>
               <div class="product-priority-groups" id="productOrderList" aria-live="polite"></div>
             </div>
             <p class="admin-list-status" id="adminListStatus" aria-live="polite"></p>
@@ -1093,9 +1110,6 @@
     let categoryOrderSaving = false;
     let categoryOrderMessage = "Arrastra una categoría o usa las flechas para ajustar su posición.";
     let draggedCategoryId = "";
-    let comboOrderSaving = false;
-    let comboOrderMessage = "Arrastra los combos o usa las flechas para cambiar su posición.";
-    let draggedComboId = "";
     let productOrderSaving = false;
     let productOrderMessage = "Arrastra las tarjetas o usa las flechas para cambiar su posición.";
     let draggedProductId = "";
@@ -1226,7 +1240,9 @@
       const first = item.image
         ? `<img class="combo-image combo-image-1" src="${escapeHTML(item.image)}" alt="" loading="lazy" decoding="async">`
         : `<span class="service-icon" aria-hidden="true">${escapeHTML((item.title || "C").trim().charAt(0).toUpperCase())}</span>`;
-      const additionalImages = [item.image2, item.image3, item.image4, item.image5].map((src, index) => {
+      const imageSources = [item.image2, item.image3, item.image4, item.image5];
+      const imageCount = Math.min(5, 1 + imageSources.filter(Boolean).length);
+      const additionalImages = imageSources.map((src, index) => {
         if (!src) return "";
         const slot = index + 2;
         const fallback = slot === 2 ? item.image2Fallback || item.image || "" : "";
@@ -1234,7 +1250,8 @@
         const fallbackAttribute = fallback ? ` data-image-fallback="${escapeHTML(fallback)}"` : "";
         return `<img class="combo-image combo-image-${slot}" src="${escapeHTML(src)}" alt=""${fallbackAttribute}${missingAttribute} loading="lazy" decoding="async">`;
       }).join("");
-      return `<div class="${featured ? "spotlight-combo-visual" : "combo-card-visual"}" role="img" aria-label="Imágenes de ${title}">${first}${additionalImages}</div>`;
+      const visualClass = featured ? "spotlight-combo-visual" : `combo-card-visual combo-count-${imageCount}`;
+      return `<div class="${visualClass}" role="img" aria-label="Imágenes de ${title}">${first}${additionalImages}</div>`;
     }
     function productCard(item) {
       const isCombo = item.type === "combo";
@@ -1250,13 +1267,6 @@
         <div class="card-price">${money(item.price)} <small>COP</small></div>
         <button class="button button-small ${isCombo ? "" : "outline-order"}" type="button" data-add="${escapeHTML(item.id)}">Agregar al carrito</button>
       </article>`;
-    }
-    function renderGrid(grid, items, loading, emptyText) {
-      grid.classList.toggle("few", items.length > 0 && items.length < 3);
-      grid.innerHTML = items.length ? items.map(productCard).join("")
-        : loading ? '<div class="skeleton" aria-hidden="true"></div>'.repeat(4)
-        : `<p class="empty-filter">${emptyText}</p>`;
-      if (items.length) reveal([...grid.children]);
     }
     function renderCategoryManager() {
       const list = $("categoryList");
@@ -1283,81 +1293,12 @@
         : '<p class="admin-hint">Todavía no hay categorías.</p>';
       renderProductOrderManager();
     }
-    function renderComboOrderManager() {
-      const list = $("comboOrderList");
-      const status = $("comboOrderStatus");
-      if (!list) return;
-      if (status) status.textContent = comboOrderMessage;
-      const items = combos();
-      if (storeStatus === "loading" && !state.items.length) {
-        list.innerHTML = '<p class="admin-hint">Cargando combos...</p>';
-        return;
-      }
-      if (storeStatus === "error" && !state.items.length) {
-        list.innerHTML = '<p class="admin-hint">No se pudieron cargar los combos. Usa Recargar para intentarlo de nuevo.</p>';
-        return;
-      }
-      list.innerHTML = items.length
-        ? items.map((item, index) => {
-            const id = escapeHTML(item.id);
-            return `<div class="category-order-row${comboOrderSaving ? " is-saving" : ""}" data-combo-row data-combo-id="${id}" draggable="${!comboOrderSaving}">
-              <span class="category-order-position" aria-label="Posición ${index + 1}">${index + 1}</span>
-              <span class="category-drag-handle" aria-hidden="true">⋮⋮</span>
-              <div class="category-order-info"><strong>${escapeHTML(item.title)}</strong><small>${money(item.price)} COP</small></div>
-              <div class="category-order-actions">
-                <button class="category-move" type="button" data-combo-move="up" data-combo-id="${id}" aria-label="Subir ${escapeHTML(item.title)}" ${comboOrderSaving || index === 0 ? "disabled" : ""}>↑</button>
-                <button class="category-move" type="button" data-combo-move="down" data-combo-id="${id}" aria-label="Bajar ${escapeHTML(item.title)}" ${comboOrderSaving || index === items.length - 1 ? "disabled" : ""}>↓</button>
-              </div>
-            </div>`;
-          }).join("")
-        : '<p class="admin-hint">Todavía no hay combos publicados.</p>';
+    function catalogItemsInCategory(categoryId) {
+      const normalizedCategoryId = categoryId || "";
+      return state.items.filter(item => (item.categoryId || "") === normalizedCategoryId);
     }
-    function replaceComboOrder(items) {
-      let index = 0;
-      state.items = state.items.map(item => item.type === "combo" ? items[index++] || item : item);
-    }
-    async function saveComboOrder(items) {
-      if (comboOrderSaving || !Array.isArray(items)) return;
-      const currentIds = combos().map(item => item.id);
-      const nextIds = items.map(item => item.id);
-      if (currentIds.every((id, index) => id === nextIds[index])) return;
-      comboOrderSaving = true;
-      comboOrderMessage = "Guardando el nuevo orden…";
-      replaceComboOrder(items);
-      renderComboOrderManager();
-      renderCatalog();
-      try {
-        for (let index = 0; index < items.length; index += 1) {
-          const { error } = await supabaseClient.from("catalog_items")
-            .update({ sort_order: (index + 1) * 10 })
-            .eq("id", items[index].id)
-            .eq("item_type", "combo")
-            .select("id")
-            .single();
-          if (error) throw error;
-        }
-        replaceComboOrder(items.map((item, index) => ({ ...item, sortOrder: (index + 1) * 10 })));
-        comboOrderMessage = "Orden guardado. Así aparecerán los combos en la tienda.";
-        showToast("Orden de combos actualizado");
-      } catch (reason) {
-        const { data, error } = await supabaseClient.from("catalog_items")
-          .select(CATALOG_COLUMNS)
-          .eq("is_active", true)
-          .eq("item_type", "combo")
-          .order("sort_order")
-          .order("created_at", { ascending: false });
-        if (!error && data) replaceComboOrder(data.map(fromCatalogRow));
-        comboOrderMessage = `No se pudo guardar el orden: ${friendlyError(reason)}`;
-        showToast("No se pudo guardar el orden de combos");
-      } finally {
-        comboOrderSaving = false;
-        renderComboOrderManager();
-        renderCatalog();
-        renderAdminList();
-      }
-    }
-    function productOrderGroups() {
-      const items = products();
+    function catalogOrderGroups() {
+      const items = state.items;
       const groups = state.categories.map(category => ({
         categoryId: category.id,
         name: category.name,
@@ -1373,27 +1314,29 @@
       if (!list) return;
       if (status) status.textContent = productOrderMessage;
       if (storeStatus === "loading" && !state.items.length) {
-        list.innerHTML = '<p class="admin-hint">Cargando productos...</p>';
+        list.innerHTML = '<p class="admin-hint">Cargando catálogo...</p>';
         return;
       }
       if (storeStatus === "error" && !state.items.length) {
-        list.innerHTML = '<p class="admin-hint">No se pudieron cargar los productos. Usa Recargar para intentarlo de nuevo.</p>';
+        list.innerHTML = '<p class="admin-hint">No se pudo cargar el catálogo. Usa Recargar para intentarlo de nuevo.</p>';
         return;
       }
-      const groups = productOrderGroups();
-      list.innerHTML = groups.length ? groups.map(group => `<section class="product-priority-group" aria-label="Productos en ${escapeHTML(group.name)}">
-        <div class="product-priority-group-head"><strong>${escapeHTML(group.name)}</strong><span>${group.items.length} ${group.items.length === 1 ? "producto" : "productos"}</span></div>
+      const groups = catalogOrderGroups();
+      list.innerHTML = groups.length ? groups.map(group => `<section class="product-priority-group" aria-label="Elementos en ${escapeHTML(group.name)}">
+        <div class="product-priority-group-head"><strong>${escapeHTML(group.name)}</strong><span>${group.items.length} ${group.items.length === 1 ? "elemento" : "elementos"}</span></div>
         <div class="product-priority-grid">${group.items.map((item, index) => {
           const id = escapeHTML(item.id);
           const categoryId = escapeHTML(group.categoryId);
           const title = escapeHTML(item.title);
-          const visual = item.image
+          const visual = item.type === "combo"
+            ? comboVisual(item)
+            : item.image
             ? `<img src="${escapeHTML(item.image)}" alt="" loading="lazy" decoding="async">`
             : `<span class="service-icon" aria-hidden="true">${escapeHTML((item.title || "P").trim().charAt(0).toUpperCase())}</span>`;
           return `<article class="product-priority-card${productOrderSaving ? " is-saving" : ""}" data-product-row data-product-id="${id}" data-product-category="${categoryId}" draggable="${!productOrderSaving}">
             <div class="product-priority-top"><span class="product-priority-position" aria-label="Posición ${index + 1}">${index + 1}</span><span class="product-priority-drag" aria-hidden="true">⋮⋮ Arrastra para mover</span></div>
             <div class="product-priority-visual">${visual}</div>
-            <span class="tag">${escapeHTML(item.tag || "Producto")}</span>
+            <span class="tag">${escapeHTML(item.tag || (item.type === "combo" ? "Combo" : "Producto"))}</span>
             <h4>${title}</h4>
             <p>${escapeHTML(item.description || "")}</p>
             <div class="product-priority-foot"><strong class="product-priority-price">${money(item.price)} <small>COP</small></strong>
@@ -1404,19 +1347,19 @@
             </div>
           </article>`;
         }).join("")}</div>
-      </section>`).join("") : '<p class="admin-hint">Todavía no hay productos publicados para ordenar.</p>';
+        </section>`).join("") : '<p class="admin-hint">Todavía no hay elementos publicados para ordenar.</p>';
     }
     function replaceProductOrder(categoryId, items) {
       const normalizedCategoryId = categoryId || "";
       let index = 0;
-      state.items = state.items.map(item => item.type === "product" && (item.categoryId || "") === normalizedCategoryId
+      state.items = state.items.map(item => (item.categoryId || "") === normalizedCategoryId
         ? items[index++] || item
         : item);
     }
     async function saveProductOrder(categoryId, items) {
       if (productOrderSaving || !Array.isArray(items)) return;
       const normalizedCategoryId = categoryId || "";
-      const currentIds = products().filter(item => (item.categoryId || "") === normalizedCategoryId).map(item => item.id);
+      const currentIds = catalogItemsInCategory(normalizedCategoryId).map(item => item.id);
       const nextIds = items.map(item => item.id);
       if (currentIds.length === nextIds.length && currentIds.every((id, index) => id === nextIds[index])) return;
       productOrderSaving = true;
@@ -1427,21 +1370,21 @@
       try {
         for (let index = 0; index < items.length; index += 1) {
           let update = supabaseClient.from("catalog_items").update({ sort_order: (index + 1) * 10 })
-            .eq("id", items[index].id).eq("item_type", "product").eq("is_active", true);
+            .eq("id", items[index].id).eq("is_active", true);
           update = normalizedCategoryId ? update.eq("category_id", normalizedCategoryId) : update.is("category_id", null);
           const { error } = await update.select("id").single();
           if (error) throw error;
         }
         replaceProductOrder(normalizedCategoryId, items.map((item, index) => ({ ...item, sortOrder: (index + 1) * 10 })));
-        productOrderMessage = "Orden guardado. Así aparecerán los productos dentro de su categoría.";
-        showToast("Prioridad de productos actualizada");
+        productOrderMessage = "Orden guardado. Así aparecerán productos y combos dentro de su categoría.";
+        showToast("Orden del catálogo actualizado");
       } catch (reason) {
-        let query = supabaseClient.from("catalog_items").select(CATALOG_COLUMNS).eq("is_active", true).eq("item_type", "product");
+        let query = supabaseClient.from("catalog_items").select(CATALOG_COLUMNS).eq("is_active", true);
         query = normalizedCategoryId ? query.eq("category_id", normalizedCategoryId) : query.is("category_id", null);
         const { data, error } = await query.order("sort_order").order("created_at", { ascending: false });
         if (!error && data) replaceProductOrder(normalizedCategoryId, data.map(fromCatalogRow));
         productOrderMessage = `No se pudo guardar el orden: ${friendlyError(reason)}`;
-        showToast("No se pudo guardar la prioridad");
+        showToast("No se pudo guardar el orden");
       } finally {
         productOrderSaving = false;
         renderProductOrderManager();
@@ -1496,18 +1439,18 @@
       const failed = storeStatus === "error" && !state.items.length;
       const failText = "No se pudo cargar el catálogo. Actualiza la página para reintentar.";
       const itemGrid = $("itemGrid");
-      const productItems = products();
+      const catalogItems = state.items;
       if (loading) {
         itemGrid.innerHTML = `<div class="grid">${'<div class="skeleton" aria-hidden="true"></div>'.repeat(4)}</div>`;
-      } else if (!productItems.length) {
-        itemGrid.innerHTML = `<p class="empty-filter">${failed ? failText : "Aún no hay plataformas publicadas. Escríbenos por WhatsApp y te contamos qué hay disponible."}</p>`;
+      } else if (!catalogItems.length) {
+        itemGrid.innerHTML = `<p class="empty-filter">${failed ? failText : "Todavía no hay productos ni combos publicados. Escríbenos por WhatsApp y te contamos qué hay disponible."}</p>`;
       } else {
         const groups = state.categories.map(category => ({
           id: category.id,
           name: category.name,
-          items: productItems.filter(item => item.categoryId === category.id)
+          items: catalogItems.filter(item => item.categoryId === category.id)
         })).filter(group => group.items.length);
-        const uncategorized = productItems.filter(item => !state.categories.some(category => category.id === item.categoryId));
+        const uncategorized = catalogItems.filter(item => !state.categories.some(category => category.id === item.categoryId));
         if (uncategorized.length) groups.push({ id: "uncategorized", name: "Sin categoría", items: uncategorized });
         itemGrid.innerHTML = groups.map((group, index) => `<section class="catalog-category" aria-labelledby="catalogCategory${index}">
           <div class="section-heading"><div><h3 class="section-title" id="catalogCategory${index}">${escapeHTML(group.name)}</h3></div><span class="section-count">${group.items.length} ${group.items.length === 1 ? "opción" : "opciones"}</span></div>
@@ -1515,7 +1458,6 @@
         </section>`).join("");
         reveal([...itemGrid.querySelectorAll(".product-card")]);
       }
-      renderGrid($("comboGrid"), combos(), loading, failed ? failText : "Aún no hay combos publicados. Escríbenos por WhatsApp y armamos uno para ti.");
       $("catalogCount").textContent = loading ? "Cargando catálogo..." : failed ? "Catálogo no disponible" : `${state.items.length} ${state.items.length === 1 ? "opción disponible" : "opciones disponibles"}`;
       renderFeatured();
     }
@@ -1622,7 +1564,6 @@
       $("bannerPreviewCombo").textContent = selected ? `Combo destacado: ${selected.title} · ${money(selected.price)} COP` : "Sin combo seleccionado";
     }
     function renderAdminList() {
-      renderComboOrderManager();
       renderProductOrderManager();
       const items = state.items;
       $("statProducts").textContent = items.filter(item => item.type === "product").length;
@@ -1666,7 +1607,7 @@
           ? `<img src="${escapeHTML(item.image)}" alt="" loading="lazy">`
           : `<span aria-hidden="true">${escapeHTML((item.title || "?").trim().charAt(0).toUpperCase())}</span>`;
         return `<div class="admin-product-row">
-          <div class="admin-product-thumb">${thumb}</div>
+          <div class="admin-product-thumb${isCombo ? " is-combo" : ""}">${thumb}</div>
           <div class="admin-product-info">
             <strong>${escapeHTML(item.title)}</strong>
             <div class="admin-product-sub"><span class="admin-type-badge${isCombo ? " combo" : ""}">${isCombo ? "Combo" : "Producto"}</span>${item.tag ? `<span class="tag">${escapeHTML(item.tag)}</span>` : ""}<span class="admin-type-badge">${escapeHTML(categoryName(item.categoryId))}</span></div>
@@ -2040,61 +1981,11 @@
       draggedCategoryId = "";
       $("categoryList").querySelectorAll("[data-category-row]").forEach(row => row.classList.remove("is-dragging", "drop-before", "drop-after"));
     });
-    $("comboOrderList").addEventListener("click", event => {
-      const button = event.target.closest("[data-combo-move]");
-      if (!button || comboOrderSaving) return;
-      const items = combos();
-      const index = items.findIndex(item => item.id === button.dataset.comboId);
-      const targetIndex = index + (button.dataset.comboMove === "up" ? -1 : 1);
-      if (index < 0 || targetIndex < 0 || targetIndex >= items.length) return;
-      [items[index], items[targetIndex]] = [items[targetIndex], items[index]];
-      void saveComboOrder(items);
-    });
-    $("comboOrderList").addEventListener("dragstart", event => {
-      const row = event.target.closest("[data-combo-row]");
-      if (!row || comboOrderSaving) return;
-      draggedComboId = row.dataset.comboId;
-      row.classList.add("is-dragging");
-      event.dataTransfer.effectAllowed = "move";
-      event.dataTransfer.setData("text/plain", draggedComboId);
-    });
-    $("comboOrderList").addEventListener("dragover", event => {
-      const row = event.target.closest("[data-combo-row]");
-      if (!row || !draggedComboId || comboOrderSaving) return;
-      event.preventDefault();
-      $("comboOrderList").querySelectorAll(".drop-before, .drop-after").forEach(item => item.classList.remove("drop-before", "drop-after"));
-      const after = event.clientY > row.getBoundingClientRect().top + row.getBoundingClientRect().height / 2;
-      row.classList.add(after ? "drop-after" : "drop-before");
-      event.dataTransfer.dropEffect = "move";
-    });
-    $("comboOrderList").addEventListener("drop", event => {
-      const target = event.target.closest("[data-combo-row]");
-      if (!target || !draggedComboId || comboOrderSaving) return;
-      event.preventDefault();
-      const items = combos();
-      const sourceIndex = items.findIndex(item => item.id === draggedComboId);
-      const targetIndex = items.findIndex(item => item.id === target.dataset.comboId);
-      const rect = target.getBoundingClientRect();
-      const insertAfter = event.clientY > rect.top + rect.height / 2;
-      draggedComboId = "";
-      $("comboOrderList").querySelectorAll("[data-combo-row]").forEach(row => row.classList.remove("is-dragging", "drop-before", "drop-after"));
-      if (sourceIndex < 0 || targetIndex < 0) return;
-      const reordered = [...items];
-      const [moving] = reordered.splice(sourceIndex, 1);
-      let insertIndex = targetIndex + (insertAfter ? 1 : 0);
-      if (sourceIndex < insertIndex) insertIndex -= 1;
-      reordered.splice(insertIndex, 0, moving);
-      void saveComboOrder(reordered);
-    });
-    $("comboOrderList").addEventListener("dragend", () => {
-      draggedComboId = "";
-      $("comboOrderList").querySelectorAll("[data-combo-row]").forEach(row => row.classList.remove("is-dragging", "drop-before", "drop-after"));
-    });
     $("productOrderList").addEventListener("click", event => {
       const button = event.target.closest("[data-product-move]");
       if (!button || productOrderSaving) return;
       const categoryId = button.dataset.productCategory || "";
-      const items = products().filter(item => (item.categoryId || "") === categoryId);
+      const items = catalogItemsInCategory(categoryId);
       const index = items.findIndex(item => item.id === button.dataset.productId);
       const targetIndex = index + (button.dataset.productMove === "up" ? -1 : 1);
       if (index < 0 || targetIndex < 0 || targetIndex >= items.length) return;
@@ -2124,7 +2015,7 @@
       if (!target || !draggedProductId || productOrderSaving || (target.dataset.productCategory || "") !== draggedProductCategoryId) return;
       event.preventDefault();
       const categoryId = draggedProductCategoryId;
-      const items = products().filter(item => (item.categoryId || "") === categoryId);
+      const items = catalogItemsInCategory(categoryId);
       const sourceIndex = items.findIndex(item => item.id === draggedProductId);
       const targetIndex = items.findIndex(item => item.id === target.dataset.productId);
       const rect = target.getBoundingClientRect();
